@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+"""Builds kipjuniper.com: home, one page per book, free pages, privacy, 404, sitemap, robots, llms.txt."""
+import json, os, html, datetime
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://kipjuniper.com'
+TODAY = datetime.date.today().isoformat()
+PIXEL_ID = open(os.path.join(ROOT, 'tools', 'pixel_id.txt')).read().strip() if os.path.exists(os.path.join(ROOT, 'tools', 'pixel_id.txt')) else ''
+IG = 'https://www.instagram.com/hazelandjasperbooks/'
+FB = 'https://www.facebook.com/profile.php?id=61597499217147'
+ETSY = 'https://kipjuniperstudio.etsy.com'
+e = html.escape
+
+AUTH = {
+ 'Jasper Fernley': 'Writes the Explorer Club books about real animals and the Dino-Quest Club chapter books.',
+ 'Hazel Northwood': 'Draws cute, cozy colouring books with bold, thick lines for small hands.',
+}
+
+# fmt: 'ebook' or 'print'
+BOOKS = [
+ dict(k='trex', slug='t-rex-tracking-trail', fmt='ebook', series='dq', n=1, asin='B0HWYXYXSY',
+      t='The T-Rex Tracking Trail', a='Jasper Fernley', age='Ages 6 to 9',
+      d='Leo and Maya follow a real T. rex trail 66 million years in the past. Short chapters with pictures.',
+      long='Leo and Maya find a strange compass in Grandpa\'s attic, and it pulls them 66 million years into the past. To get home, they have to follow the tracks of a real Tyrannosaurus rex through a Cretaceous forest. The chapters are short, the pictures help early readers keep going, and every dinosaur fact in the story is real.',
+      pts=['Short chapters, good for reading aloud at bedtime or reading alone','Real dinosaur science woven into the adventure','Book 1 of the Dino-Quest Club series','Ends with a link to the next adventure']),
+ dict(k='sea', slug='mystery-of-the-giant-sea-monsters', fmt='ebook', series='dq', n=2, asin='B0HWZMJQL1',
+      t='Mystery of the Giant Sea Monsters', a='Jasper Fernley', age='Ages 6 to 9',
+      d='A raft trip across a prehistoric ocean full of giant sea reptiles.',
+      long='The compass glows again, and this time Leo and Maya land on a beach at the edge of a prehistoric sea. They build a raft and cross waters full of mosasaurs, plesiosaurs and giant sea turtles. Kids learn what really lived in the oceans when dinosaurs walked the land.',
+      pts=['Mosasaurs, plesiosaurs and giant sea turtles, all real','Short chapters with pictures','Book 2 of the Dino-Quest Club series','Can be read on its own']),
+ dict(k='sky', slug='flight-of-the-sky-giants', fmt='ebook', series='dq', n=3, asin='B0HWZSDJ11',
+      t='Flight of the Sky Giants', a='Jasper Fernley', age='Ages 6 to 9',
+      d='Helping a baby pterosaur get home, and learning that kindness is a superpower.',
+      long='High on a cliff, Leo and Maya find a lost baby pterosaur. Getting it back to its colony means climbing, gliding and dodging a hungry hunter, and finding out that pterosaurs were not dinosaurs at all. A warm story about courage, kindness and real prehistoric flyers.',
+      pts=['Pterosaurs like Quetzalcoatlus, with real facts','A gentle story about kindness and courage','Book 3 of the Dino-Quest Club series','Short chapters with pictures']),
+ dict(k='real', slug='dinosaur-coloring-book', fmt='print', series='ex', asin='B0HSL7NTP3', flag='Best seller',
+      t='Dinosaur Coloring Book', a='Jasper Fernley', age='Ages 4 to 8',
+      d='50 real dinosaurs to colour, each with its name, size and a fun fact.',
+      long='Fifty real dinosaurs, from T. rex and Triceratops to lesser-known favourites, drawn true to life for kids to colour. Every page shows the dinosaur\'s name, how big it was and a fun fact, so colouring time turns into learning time. One picture per page, so markers don\'t ruin the next drawing.',
+      pts=['50 real dinosaurs with names, sizes and facts','One picture per page','Large 8.5 x 11 inch paperback','Good for home, car trips and quiet time']),
+ dict(k='big', slug='dinosaur-big-activity-book', fmt='print', series='ex', asin='B0HX228XZ3', flag='New',
+      t='Dinosaur Big Activity Book', a='Jasper Fernley', age='Ages 4 to 8',
+      d='88 pages of mazes, word searches, dot-to-dot, colour by number and spot the difference.',
+      long='A big book of dinosaur puzzles and games: mazes, word searches, dot-to-dot, colour by number, spot the difference and plain colouring pages. Answers are in the back. It keeps kids busy on rainy days, long drives and flights.',
+      pts=['88 pages of mixed dinosaur activities','Mazes, word searches, dot-to-dot, colour by number','Answer key in the back','Large 8.5 x 11 inch paperback']),
+ dict(k='activity', slug='dinosaur-activity-book', fmt='print', series='ex', asin='B0HVZBS6NS',
+      t='Dinosaur Activity Book', a='Jasper Fernley', age='Ages 4 to 8',
+      d='Mazes, dot-to-dot and colouring pages with fun facts, for home and travel.',
+      long='Mazes, dot-to-dot puzzles and colouring pages, all about dinosaurs, with a fun fact to read along the way. A good first activity book for kids who are just starting puzzles.',
+      pts=['Mazes, dot-to-dot and colouring pages','Dinosaur facts throughout','Easy enough for beginners','Large 8.5 x 11 inch paperback']),
+ dict(k='sharks', slug='sharks-and-ocean-animals-coloring-book', fmt='print', series='ex', asin='B0HSRL18SC',
+      t='Sharks & Ocean Animals Coloring Book', a='Jasper Fernley', age='Ages 4 to 8',
+      d='50 real sea creatures to colour, with names, sizes and facts.',
+      long='Great white sharks, hammerheads, whales, octopuses, sea turtles and more: fifty real ocean animals drawn for kids to colour. Each page has the animal\'s name, size and a fact kids can share at the dinner table.',
+      pts=['50 real sharks and sea animals','Names, sizes and fun facts on every page','One picture per page','Large 8.5 x 11 inch paperback']),
+ dict(k='bugs', slug='bugs-and-insects-coloring-book', fmt='print', series='ex', asin='B0HV4ZKZ2X',
+      t='Bugs & Insects Coloring Book', a='Jasper Fernley', age='Ages 4 to 8',
+      d='50 real bugs, butterflies, beetles and spiders to colour.',
+      long='A field guide kids can colour: fifty real butterflies, beetles, bees, ants, dragonflies and spiders, each with its name and a fact. Good for nature lovers and for taking outside on a bug hunt.',
+      pts=['50 real bugs, butterflies and spiders','A fact on every page','One picture per page','Large 8.5 x 11 inch paperback']),
+ dict(k='cozy', slug='cozy-dinosaurs-coloring-book', fmt='print', series='kj', asin='B0HSL7NLD3',
+      t='Cozy Dinosaurs Coloring Book', a='Hazel Northwood', age='Ages 4 to 8',
+      d='50 cute, bold and easy dinosaurs with a fun fact on every page.',
+      long='Fifty chubby, smiling dinosaurs doing cozy things: baking, reading, napping and playing. Thick lines and big shapes make them easy to colour, and every page has a short dinosaur fact plus a tip for grown-ups.',
+      pts=['50 cute dinosaur pictures with bold lines','A fun fact and a grown-up tip on every page','Colour test pages so markers don\'t bleed onto the next picture','Large 8.5 x 11 inch paperback']),
+ dict(k='bold', slug='bold-and-easy-dinosaur-coloring-book', fmt='print', series='kj', asin='B0HVHPLNZK', flag='Toddlers',
+      t='Bold & Easy Dinosaur Coloring Book', a='Hazel Northwood', age='Ages 2 to 4',
+      d='Big, simple shapes with thick lines for little hands.',
+      long='Made for toddlers and preschoolers: big, simple dinosaurs with extra-thick lines and almost no small details, so little hands can stay inside the picture and feel proud of what they made.',
+      pts=['Extra-thick lines and big shapes','One simple dinosaur per page','Made for ages 2 to 4','Large 8.5 x 11 inch paperback']),
+ dict(k='mom', slug='i-love-you-mom-coloring-book', fmt='print', series='kj', asin='B0HW9TWYTB',
+      t='I Love You, Mom Coloring Book', a='Hazel Northwood', age='Ages 4 to 8',
+      d='50 cozy mama and baby animal pictures. A sweet gift for Mom.',
+      long='Fifty sweet pictures of mama and baby animals: bears, bunnies, elephants, penguins and more. Kids can colour a page together with Mom, or colour one as a gift for Mother\'s Day or her birthday.',
+      pts=['50 mama and baby animal pictures','Good gift for Mother\'s Day and birthdays','Bold, easy lines','Large 8.5 x 11 inch paperback']),
+ dict(k='valentine', slug='cozy-valentine-friends-coloring-book', fmt='print', series='kj', asin='B0HSRK9H9F',
+      t='Cozy Valentine Friends', a='Hazel Northwood', age='Ages 4 to 8',
+      d='Hearts, hugs and friendly animals for Valentine\'s Day.',
+      long='Hearts, hugs, cards and cupcakes with friendly animals, ready for Valentine\'s Day colouring at home or in class. A sweet, screen-free gift in place of candy.',
+      pts=['Valentine\'s Day pictures with cute animals','Bold, easy lines','Classroom friendly','Large 8.5 x 11 inch paperback']),
+ dict(k='spring', slug='cozy-spring-rainbows-st-patricks-day-coloring-book', fmt='print', series='kj', asin='B0HTD5RCY4',
+      t='Cozy Spring Rainbows & St. Patrick\'s Day', a='Hazel Northwood', age='Ages 4 to 8',
+      d='Rainbows, clovers and spring animals to colour.',
+      long='Rainbows, four-leaf clovers, pots of gold, rain boots and spring animals. A bright book for St. Patrick\'s Day and the first warm weeks of spring.',
+      pts=['St. Patrick\'s Day and spring pictures','Rainbows that use every crayon in the box','Bold, easy lines','Large 8.5 x 11 inch paperback']),
+ dict(k='easter', slug='cozy-easter-bunnies-coloring-book', fmt='print', series='kj', asin='B0HTDCQ38T',
+      t='Cozy Easter Bunnies & Friends', a='Hazel Northwood', age='Ages 4 to 8',
+      d='Bunnies, chicks and Easter eggs for the spring break basket.',
+      long='Bunnies, chicks, lambs and baskets full of Easter eggs to decorate. A screen-free Easter basket filler that lasts longer than chocolate.',
+      pts=['Easter bunnies, chicks and eggs','Easter basket filler','Bold, easy lines','Large 8.5 x 11 inch paperback']),
+]
+SERIES = {
+ 'dq': dict(t='The Dino-Quest Club', who='Chapter books by Jasper Fernley', c='var(--sky)',
+            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Ages 6 to 9.'),
+ 'ex': dict(t='Explorer Club', who='Colouring and activity books by Jasper Fernley', c='var(--leaf)',
+            b='Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.'),
+ 'kj': dict(t='Kip & Juniper colouring adventures', who='Colouring books by Hazel Northwood', c='var(--berry)',
+            b='Printed paperbacks, shipped by Amazon. Cute characters and bold lines, with a book for every holiday of the year.'),
+}
+FMT = {'ebook': ('Kindle eBook', 'Kindle eBook: digital, read on a Kindle, phone or tablet', 'Kindle eBook'),
+       'print': ('Print book', 'Print book: paperback, shipped to your door', 'Paperback')}
+for b in BOOKS: b['url'] = f'/books/{b["slug"]}/'
+BY = {b['k']: b for b in BOOKS}
+
+def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website'):
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (extra_ld or []))
+    return f'''<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Hazel &amp; Jasper Books">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{img}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="{typ}">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1B33">
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="preload" href="/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+{ld}
+<script src="/consent.js" defer></script>
+</head>
+'''
+
+def bar():
+    return f'''<header class="pagebar">
+  <a class="brand" href="/"><img src="/logo.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+  <nav aria-label="Main"><a href="/#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free pages</a></nav>
+</header>'''
+
+def footer():
+    return f'''<footer>
+  <div class="wrap">
+    <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
+    <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
+    <a href="{ETSY}" target="_blank" rel="noopener">Printables on Etsy</a>
+    <a href="/free-dinosaur-coloring-pages/">Free colouring pages</a>
+    <a href="/privacy/">Privacy</a>
+    <button class="linkbtn" type="button" data-consent-open>Cookie settings</button>
+    <small>© 2026 Hazel &amp; Jasper Books, Winnipeg, Canada. As an Amazon author, we earn royalties when you buy our books.</small>
+  </div>
+</footer>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie choice">
+  <p>We'd like to use a Meta (Facebook) cookie to see which of our ads bring visitors here. It's off unless you allow it. <a href="/privacy/">Privacy</a></p>
+  <div class="cta"><button class="btn yes" type="button" data-consent="yes">Allow</button><button class="btn no" type="button" data-consent="no">No thanks</button></div>
+</div>'''
+
+def shelf_item(b):
+    n = f'<span class="num">{b["n"]}</span>' if b.get('n') else ''
+    fl = f'<span class="flag">{e(b["flag"])}</span>' if b.get('flag') else ''
+    k = ' k' if b['fmt'] == 'ebook' else ''
+    return (f'<a class="book" href="{b["url"]}" data-k="{b["k"]}">{n}{fl}'
+            f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" height="250">'
+            f'<span class="fmt{k}">{FMT[b["fmt"]][0]}</span></a>')
+
+def org_ld():
+    return {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
+            "name": "Hazel & Jasper Books", "url": SITE + "/", "logo": SITE + "/logo.png",
+            "description": "Independent children's book publisher in Winnipeg, Canada: dinosaur and animal colouring books, activity books and dinosaur chapter books.",
+            "address": {"@type": "PostalAddress", "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
+            "sameAs": [IG, FB, ETSY]}
+
+def book_ld(b):
+    d = {"@context": "https://schema.org", "@type": "Book", "name": b['t'], "url": SITE + b['url'],
+         "image": f"{SITE}/c/{b['k']}.jpg", "description": b['long'], "inLanguage": "en",
+         "author": {"@type": "Person", "name": b['a']}, "publisher": {"@id": SITE + "/#org"},
+         "bookFormat": "https://schema.org/EBook" if b['fmt'] == 'ebook' else "https://schema.org/Paperback",
+         "audience": {"@type": "PeopleAudience", "suggestedMinAge": int(b['age'].split()[1]), "suggestedMaxAge": int(b['age'].split()[-1])},
+         "sameAs": [f"https://www.amazon.com/dp/{b['asin']}", f"https://www.amazon.ca/dp/{b['asin']}"]}
+    if b.get('n'):
+        d["isPartOf"] = {"@type": "BookSeries", "name": "The Dino-Quest Club"}; d["position"] = b['n']
+    if b['fmt'] == 'print':
+        d["offers"] = {"@type": "Offer", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock",
+                       "url": f"https://www.amazon.com/dp/{b['asin']}", "seller": {"@type": "Organization", "name": "Amazon"}}
+    return d
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+
+def write(path, text):
+    p = os.path.join(ROOT, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(ROOT, path.strip('/'))
+    os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(text)
+
+# ---------------- home ----------------
+shelves = ''.join(f'''
+ <div class="series" id="{sk}">
+  <div class="series-head"><h3>{e(s["t"])}</h3><span class="who">{e(s["who"])}</span></div>
+  <p class="blurb">{e(s["b"])}</p>
+  <div class="shelf">{"".join(shelf_item(b) for b in BOOKS if b["series"] == sk)}</div>
+  <div class="plank" style="--c:{s["c"]}"></div>
+ </div>''' for sk, s in SERIES.items())
+home_ld = [org_ld(),
+  {"@context": "https://schema.org", "@type": "WebSite", "name": "Hazel & Jasper Books", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-CA"},
+  {"@context": "https://schema.org", "@type": "ItemList", "name": "Children's books by Hazel & Jasper Books",
+   "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + b['url'], "name": b['t']} for i, b in enumerate(BOOKS)]},
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": "What ages are these books for?", "acceptedAnswer": {"@type": "Answer", "text": "The Bold & Easy book is for ages 2 to 4. The colouring and activity books are for ages 4 to 8. The Dino-Quest Club chapter books are for ages 6 to 9."}},
+    {"@type": "Question", "name": "Are the books printed or digital?", "acceptedAnswer": {"@type": "Answer", "text": "The colouring and activity books are printed paperbacks shipped by Amazon. The Dino-Quest Club chapter books are Kindle eBooks you can read on a Kindle, phone or tablet with the free Kindle app."}},
+    {"@type": "Question", "name": "Where can I buy them?", "acceptedAnswer": {"@type": "Answer", "text": "All books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page on this site links straight to it."}},
+    {"@type": "Question", "name": "Is there a free colouring page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download a free printable T. rex colouring page from kipjuniper.com/free-dinosaur-coloring-pages/ with no sign-up."}}]}]
+home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Jasper Books',
+            'Dinosaur and animal colouring books, activity books and Dino-Quest Club chapter books for kids 2 to 9. Free printable T. rex colouring page. Buy on Amazon.ca and Amazon.com.',
+            '/', extra_ld=home_ld) + f'''<body>
+<header class="hero" id="top">
+  <img class="poster" src="/v/hero.jpg" alt="" fetchpriority="high">
+  <video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/hero.jpg" aria-hidden="true"><source src="/v/hero.mp4" type="video/mp4"></video>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="#watch">Watch</a><a href="/free-dinosaur-coloring-pages/" class="hide-s">Free pages</a></nav>
+  </div>
+  <div class="copy">
+    <h1>Every book is an adventure.</h1>
+    <p>Dinosaur colouring books, activity books and dino chapter books for curious kids 2 to 9.</p>
+    <div class="cta"><a class="btn sun" href="#books">See all 14 books</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free colouring page</a></div>
+  </div>
+  <button class="pause" id="pz" type="button">Pause video</button>
+</header>
+
+<main>
+<section id="books">
+  <div class="wrap">
+    <h2>The bookshelf</h2>
+    <p class="sub">Three series, 14 books. Tap a cover to see inside and buy it on Amazon.</p>
+    {shelves}
+  </div>
+</section>
+
+<section id="watch" class="watch">
+  <div class="wrap">
+    <h2>Look inside before you buy</h2>
+    <p class="sub">Short videos of real pages. Tap one to play it with sound.</p>
+    <div class="phones" id="phones"></div>
+  </div>
+</section>
+
+<section id="free">
+  <div class="wrap">
+    <div class="free">
+      <div>
+        <h2>A free T. rex page to print tonight</h2>
+        <p>One full colouring page from our dinosaur books. Print it, hand over the crayons, and see if your kid likes it before you buy. No sign-up.</p>
+        <a class="btn" href="/free-dinosaur-coloring-pages/">Get the free page</a>
+      </div>
+      <img src="/free/t-rex-preview.jpg" alt="Free printable T. rex colouring page" loading="lazy" style="background:#fff">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <h2>Two authors, two kinds of fun</h2>
+    <div class="makers">
+      <div class="maker" style="--c:var(--berry)">
+        <h3>Hazel Northwood</h3>
+        <p class="tagline">Cute, cozy and easy to colour</p>
+        <p>Chubby dinosaurs, mama-and-baby animals and holiday friends drawn with bold, thick lines, so small hands stay inside the picture.</p>
+      </div>
+      <div class="maker" style="--c:var(--leaf)">
+        <h3>Jasper Fernley</h3>
+        <p class="tagline">Real animals and big adventures</p>
+        <p>Real dinosaurs, sharks and bugs with names, sizes and facts, plus the Dino-Quest Club chapter books for kids starting to read on their own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:24px">
+  <div class="wrap prose" style="padding-bottom:0">
+    <h2 style="font-size:clamp(2.1rem,4vw,3.2rem);margin-top:0">Questions parents ask</h2>
+    <h3>What ages are these books for?</h3>
+    <p>The Bold &amp; Easy book is for ages 2 to 4. The colouring and activity books are for ages 4 to 8. The Dino-Quest Club chapter books are for ages 6 to 9.</p>
+    <h3>Are the books printed or digital?</h3>
+    <p>The colouring and activity books are printed paperbacks shipped by Amazon. The Dino-Quest Club chapter books are Kindle eBooks you can read on a Kindle, phone or tablet with the free Kindle app.</p>
+    <h3>Where can I buy them?</h3>
+    <p>All our books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page here links straight to it.</p>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap">
+    <h2>Know a little dino fan?</h2>
+    <p class="sub">Send this page to a parent, grandparent or teacher. It works on any phone.</p>
+    <div class="cta"><a class="btn sun" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn line" id="copy" type="button">Copy link</button></div>
+    <span class="ok" id="ok" role="status"></span>
+  </div>
+</section>
+</main>
+{footer()}
+<script src="/app.js" defer></script>
+</body>
+</html>
+'''
+write('/index.html', home)
+
+# ---------------- book pages ----------------
+for b in BOOKS:
+    s = SERIES[b['series']]
+    f = FMT[b['fmt']]
+    fmt_word = 'Kindle eBook' if b['fmt'] == 'ebook' else 'Paperback'
+    title = f'{b["t"]} ({fmt_word}, {b["age"].replace("Ages ", "Ages ")}) | Hazel & Jasper Books'
+    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. Buy on Amazon.ca or Amazon.com.'
+    series_line = f' Book {b["n"]} of 3 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
+    rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
+    nextb = BY.get({'trex': 'sea', 'sea': 'sky'}.get(b['k'], ''))
+    nxt = f'<p class="note">Next adventure: <a href="{nextb["url"]}">{e(nextb["t"])}</a></p>' if nextb else ''
+    ld = [org_ld(), book_ld(b), crumbs_ld([('Home', '/'), (s['t'], '/#' + b['series']), (b['t'], b['url'])])]
+    page = head(title, desc, b['url'], img=f'{SITE}/c/{b["k"]}.jpg', extra_ld=ld, typ='book') + f'''<body data-book="{b["k"]}">
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#{b["series"]}">{e(s["t"])}</a> / {e(b["t"])}</p>
+  <article class="bk">
+    <img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover" width="360">
+    <div>
+      <span class="pill{"" if b["fmt"] == "ebook" else " print"}">{e(f[1])}</span>
+      <h1>{e(b["t"])}</h1>
+      <p class="meta">By {e(b["a"])}. {e(b["age"])}.{e(series_line)}</p>
+      <p class="lead">{e(b["long"])}</p>
+      <ul>{"".join(f"<li>{e(p)}</li>" for p in b["pts"])}</ul>
+      <div class="buy">
+        <a class="btn sun" data-buy="ca" href="https://www.amazon.ca/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.ca</a>
+        <a class="btn line" data-buy="com" href="https://www.amazon.com/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.com</a>
+      </div>
+      <p class="note">{"Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited." if b["fmt"] == "ebook" else "Printed and shipped by Amazon. Prime shipping where available."}</p>
+      {nxt}
+    </div>
+  </article>
+  <section class="related" aria-label="More books">
+    <h2 style="font-size:2rem">More from {e(s["t"])}</h2>
+    <div class="shelf">{"".join(shelf_item(x) for x in rel)}</div>
+    <div class="plank" style="--c:{s["c"]}"></div>
+  </section>
+</main>
+{footer()}
+</body>
+</html>
+'''
+    write(b['url'], page)
+
+# ---------------- free pages ----------------
+free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free dinosaur colouring pages', '/free-dinosaur-coloring-pages/')]),
+  {"@context": "https://schema.org", "@type": "CreativeWork", "name": "Free printable T. rex colouring page", "url": SITE + "/free-dinosaur-coloring-pages/",
+   "image": SITE + "/free/t-rex-preview.jpg", "isAccessibleForFree": True, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 9},
+   "author": {"@type": "Person", "name": "Jasper Fernley"}, "encoding": {"@type": "MediaObject", "contentUrl": SITE + "/free/t-rex-colouring-page.pdf", "encodingFormat": "application/pdf"}}]
+dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'cozy', 'bold')]
+free = head('Free Printable Dinosaur Colouring Pages for Kids (T. rex PDF) | Hazel & Jasper Books',
+            'Download a free printable T. rex dinosaur colouring page for kids, ready to print on letter paper. No sign-up. Plus tips and more dinosaur colouring books for ages 2 to 8.',
+            '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f'''<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Free dinosaur colouring pages</p>
+  <div class="prose" style="max-width:none">
+    <h1>Free printable dinosaur colouring pages</h1>
+    <p style="max-width:62ch">A free T. rex colouring page from our Explorer Club dinosaur books. It prints on standard letter paper (8.5 x 11 inches), has thick lines that are easy to colour, and needs no email or sign-up.</p>
+    <div class="freegrid">
+      <img src="/free/t-rex-preview.jpg" alt="Free T. rex colouring page with a volcano and ferns" width="300" height="388">
+      <div>
+        <h2 style="margin-top:0">T. rex in the jungle</h2>
+        <p>A smiling T. rex with ferns and a smoking volcano. Good for ages 3 to 9.</p>
+        <div class="cta" style="margin-top:20px"><a class="btn sun" id="dl" href="/free/t-rex-colouring-page.pdf" download>Download the free PDF</a></div>
+        <p class="note" style="margin-top:12px">PDF, 1 page, 360 KB. Free for home and classroom use.</p>
+      </div>
+    </div>
+    <h2>How to print it</h2>
+    <ol><li>Tap the download button above.</li><li>Open the PDF and choose Print.</li><li>Pick "Fit to page" and print on plain paper, or cardstock for markers and paint.</li></ol>
+    <h2>Fun facts to share while they colour</h2>
+    <ul><li>T. rex lived about 66 to 68 million years ago, at the very end of the age of dinosaurs.</li><li>It was about 12 metres long, as long as a school bus.</li><li>Its teeth could be as long as a banana.</li><li>Those tiny arms were still strong enough to lift heavy weights.</li></ul>
+    <h2>Want 50 more?</h2>
+    <p>If your kid loves this page, these books have dozens more like it.</p>
+  </div>
+  <section class="related" aria-label="Dinosaur colouring books">
+    <div class="shelf">{"".join(shelf_item(x) for x in dinos)}</div>
+    <div class="plank" style="--c:var(--leaf)"></div>
+  </section>
+</main>
+{footer()}
+</body>
+</html>
+'''
+write('/free-dinosaur-coloring-pages/', free)
+
+# ---------------- privacy ----------------
+priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com handles your privacy and cookies.', '/privacy/') + f'''<body>
+{bar()}
+<main class="wrap"><div class="prose">
+<h1>Privacy and cookies</h1>
+<p>Last updated {TODAY}.</p>
+<h2>What this site collects</h2>
+<p>This website does not ask for your name, email or payment details, and it has no accounts or forms. When you buy a book, you buy it on Amazon, and Amazon's own privacy notice applies there.</p>
+<h2>Cookies</h2>
+<p>We only use one optional tool: the Meta Pixel from Meta (Facebook and Instagram). It tells us which of our ads bring visitors to this site, and it lets us show our ads to people who visited. It sets cookies and sends Meta details such as the pages you view and your browser type.</p>
+<p>The Meta Pixel stays off unless you choose "Allow" in the cookie box. You can change your choice any time with "Cookie settings" at the bottom of every page. If you choose "No thanks", nothing is sent to Meta.</p>
+<p>We also remember your cookie choice in your browser's local storage, so we don't ask again on every page.</p>
+<h2>Hosting</h2>
+<p>The site is hosted by GitHub Pages, which may keep basic server logs (such as IP address and time of visit) for security. Fonts and images are served from this site, not from other companies.</p>
+<h2>Children</h2>
+<p>This site is written for parents and other adults who buy books for children. We don't knowingly collect information from children.</p>
+<h2>Your rights</h2>
+<p>Under Canadian privacy law (PIPEDA) and, where it applies, the EU GDPR, you can ask what information we hold and ask us to delete it. We hold none beyond what Meta collects with your consent. You can manage Meta's data in your Facebook or Instagram settings under "Off-Facebook activity".</p>
+<h2>Contact</h2>
+<p>Message us on <a href="{IG}">Instagram</a> or <a href="{FB}">Facebook</a>.</p>
+</div></main>
+{footer()}
+</body>
+</html>
+'''
+write('/privacy/', priv)
+
+# ---------------- 404 ----------------
+nf = head('Page not found | Hazel & Jasper Books', 'This page has moved.', '/404.html').replace('index,follow', 'noindex') + f'''<body>
+{bar()}
+<main class="wrap"><div class="prose"><h1>This page has gone extinct.</h1><p>It may have moved. Try the <a href="/">bookshelf</a> or the <a href="/free-dinosaur-coloring-pages/">free colouring pages</a>.</p></div></main>
+{footer()}
+</body>
+</html>
+'''
+write('/404.html', nf)
+
+# ---------------- sitemap, robots, llms ----------------
+urls = ['/', '/free-dinosaur-coloring-pages/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+for u in urls:
+    img = ''
+    for b in BOOKS:
+        if b['url'] == u: img = f'<image:image><image:loc>{SITE}/c/{b["k"]}.jpg</image:loc></image:image>'
+    if u.startswith('/free'): img = f'<image:image><image:loc>{SITE}/free/t-rex-preview.jpg</image:loc></image:image>'
+    sm += f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod>{img}</url>\n'
+sm += '</urlset>\n'
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
+llms = '# Hazel & Jasper Books\n\n> Independent children\'s book publisher in Winnipeg, Canada. Dinosaur and animal colouring books, activity books (ages 2 to 8, printed paperbacks) and the Dino-Quest Club dinosaur chapter books (ages 6 to 9, Kindle eBooks). All sold on Amazon.\n\n## Books\n'
+for b in BOOKS:
+    llms += f'- [{b["t"]}]({SITE}{b["url"]}): {FMT[b["fmt"]][0]} by {b["a"]}, {b["age"].lower()}. {b["d"]}\n'
+llms += f'\n## Free\n- [Free printable T. rex colouring page]({SITE}/free-dinosaur-coloring-pages/)\n'
+open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)
+print('built', len(urls), 'pages; pixel', PIXEL_ID or '(none yet)')
+
+# consent.js with pixel id
+tpl = open(os.path.join(ROOT, 'tools', 'consent.tpl.js')).read()
+open(os.path.join(ROOT, 'consent.js'), 'w').write(tpl.replace('__PIXEL__', PIXEL_ID))

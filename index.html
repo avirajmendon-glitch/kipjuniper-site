@@ -73,6 +73,9 @@ h1{font-size:clamp(3rem,6.6vw,5.6rem);line-height:.95;margin-bottom:22px;text-wr
 .book img{height:250px;width:auto;border-radius:3px 9px 9px 3px;box-shadow:-6px 0 0 rgba(0,0,0,.18) inset,0 18px 30px -12px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .book:hover img,.book:focus-visible img{transform:translateY(-14px) rotate(-1.5deg)}
 .num{position:absolute;top:-14px;left:-10px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--night);display:grid;place-items:center;font:800 1.05rem var(--serif)}
+.fmt{display:block;margin-top:10px;text-align:center;font:700 .78rem var(--body);padding:4px 10px;border-radius:999px;background:#fff;color:var(--night)}
+.fmt.k{background:var(--sun);color:var(--night)}
+.dfmt{display:inline-block;font:700 .85rem var(--body);padding:5px 12px;border-radius:999px;background:var(--sun);color:var(--night);margin-bottom:10px}
 .flag{position:absolute;top:-12px;right:-8px;z-index:2;background:var(--berry);color:#fff;font:700 .8rem var(--body);padding:5px 10px;border-radius:999px}
 @media (max-width:640px){.book img{height:200px}}
 
@@ -214,6 +217,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.15)}
   <div class="dlg">
     <img id="di" src="" alt="">
     <div>
+      <span class="dfmt" id="df"></span>
       <h3 id="dt"></h3>
       <p class="meta" id="dm"></p>
       <p id="dd"></p>
@@ -226,9 +230,9 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.15)}
 (()=>{
 /* ---------- books ---------- */
 const B={
- trex:{t:'The T-Rex Tracking Trail',a:'Jasper Fernley',age:'Ages 6–9, Kindle',d:'Leo and Maya follow a real T. rex trail 66 million years in the past. Short chapters with pictures.',asin:'B0HWYXYXSY',n:1},
- sea:{t:'Mystery of the Giant Sea Monsters',a:'Jasper Fernley',age:'Ages 6–9, Kindle',d:'A raft trip across a prehistoric ocean full of giant sea reptiles.',asin:'B0HWZMJQL1',n:2},
- sky:{t:'Flight of the Sky Giants',a:'Jasper Fernley',age:'Ages 6–9, Kindle',d:'Helping a baby pterosaur get home, and learning that kindness is a superpower.',asin:'B0HWZSDJ11',n:3},
+ trex:{t:'The T-Rex Tracking Trail',a:'Jasper Fernley',age:'Ages 6–9',d:'Leo and Maya follow a real T. rex trail 66 million years in the past. Short chapters with pictures.',asin:'B0HWYXYXSY',n:1},
+ sea:{t:'Mystery of the Giant Sea Monsters',a:'Jasper Fernley',age:'Ages 6–9',d:'A raft trip across a prehistoric ocean full of giant sea reptiles.',asin:'B0HWZMJQL1',n:2},
+ sky:{t:'Flight of the Sky Giants',a:'Jasper Fernley',age:'Ages 6–9',d:'Helping a baby pterosaur get home, and learning that kindness is a superpower.',asin:'B0HWZSDJ11',n:3},
  real:{t:'Dinosaur Coloring Book',a:'Jasper Fernley',age:'Ages 4–8',d:'50 real dinosaurs to colour, each with its name, size and a fun fact.',asin:'B0HSL7NTP3',flag:'Best seller'},
  big:{t:'Dinosaur Big Activity Book',a:'Jasper Fernley',age:'Ages 4–8',d:'88 pages of mazes, word searches, dot-to-dot, colour by number and spot the difference.',asin:'B0HX228XZ3',flag:'New'},
  activity:{t:'Dinosaur Activity Book',a:'Jasper Fernley',age:'Ages 4–8',d:'Mazes, dot-to-dot and colouring pages with fun facts, for home and travel.',asin:'B0HVZBS6NS'},
@@ -242,16 +246,16 @@ const B={
  easter:{t:'Cozy Easter Bunnies & Friends',a:'Hazel Northwood',age:'Ages 4–8',d:'Bunnies, chicks and Easter eggs for the spring break basket.',asin:'B0HTDCQ38T'}
 };
 const S=[
- {t:'The Dino-Quest Club',who:'Chapter books by Jasper Fernley',b:'Read them in order: each adventure leads into the next. Ages 6 to 9, on Kindle.',k:['trex','sea','sky'],c:'var(--sky)'},
- {t:'Explorer Club',who:'Colouring and activity books by Jasper Fernley',b:'Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.',k:['real','big','activity','sharks','bugs'],c:'var(--leaf)'},
- {t:'Kip & Juniper colouring adventures',who:'Colouring books by Hazel Northwood',b:'Cute characters and bold lines, with a book for every holiday of the year.',k:['cozy','bold','mom','valentine','spring','easter'],c:'var(--berry)'}
+ {t:'The Dino-Quest Club',who:'Chapter books by Jasper Fernley',b:'Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Ages 6 to 9.',k:['trex','sea','sky'],c:'var(--sky)'},
+ {t:'Explorer Club',who:'Colouring and activity books by Jasper Fernley',b:'Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.',k:['real','big','activity','sharks','bugs'],c:'var(--leaf)'},
+ {t:'Kip & Juniper colouring adventures',who:'Colouring books by Hazel Northwood',b:'Printed paperbacks, shipped by Amazon. Cute characters and bold lines, with a book for every holiday of the year.',k:['cozy','bold','mom','valentine','spring','easter'],c:'var(--berry)'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('shelves').innerHTML=S.map(s=>`
  <div class="series">
   <div class="series-head"><h3>${esc(s.t)}</h3><span class="who">${esc(s.who)}</span></div>
   <p class="blurb">${esc(s.b)}</p>
-  <div class="shelf">${s.k.map(k=>{const b=B[k];return `<button class="book" type="button" data-k="${k}" aria-label="${esc(b.t)}">${b.n?`<span class="num">${b.n}</span>`:''}${b.flag?`<span class="flag">${esc(b.flag)}</span>`:''}<img src="c/${k}.jpg" alt="" loading="lazy"></button>`}).join('')}</div>
+  <div class="shelf">${s.k.map(k=>{const b=B[k];return `<button class="book" type="button" data-k="${k}" aria-label="${esc(b.t)}">${b.n?`<span class="num">${b.n}</span>`:''}${b.flag?`<span class="flag">${esc(b.flag)}</span>`:''}<img src="c/${k}.jpg" alt="" loading="lazy"><span class="fmt${b.n?' k':''}">${b.n?'Kindle eBook':'Print book'}</span></button>`}).join('')}</div>
   <div class="plank" style="--c:${s.c}"></div>
  </div>`).join('');
 const dlg=document.getElementById('dlg');
@@ -261,6 +265,8 @@ document.getElementById('shelves').addEventListener('click',e=>{
   document.getElementById('dt').textContent=b.t;
   document.getElementById('dm').textContent=`${b.a}. ${b.age}.`+(b.n?` Book ${b.n} of 3.`:'');
   document.getElementById('dd').textContent=b.d;
+  const kin=!!b.n;document.getElementById('df').textContent=kin?'Kindle eBook (digital, read on Kindle, phone or tablet)':'Print book (paperback, shipped to your door)';
+  document.getElementById('dca').textContent=(kin?'Kindle eBook':'Paperback')+' on Amazon.ca';document.getElementById('dcom').textContent=(kin?'Kindle eBook':'Paperback')+' on Amazon.com';
   document.getElementById('dca').href=`https://www.amazon.ca/dp/${b.asin}`;
   document.getElementById('dcom').href=`https://www.amazon.com/dp/${b.asin}`;
   dlg.showModal();

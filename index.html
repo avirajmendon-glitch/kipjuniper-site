@@ -32,7 +32,7 @@
   <video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>
   <div class="bar">
     <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-    <nav aria-label="Main"><a href="#books">Books</a><a href="#watch">Watch</a><a href="/free-dinosaur-coloring-pages/" class="hide-s">Free pages</a></nav>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/" class="hide-s">Dino fun</a></nav>
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
@@ -40,10 +40,27 @@
     <div class="cta"><a class="btn sun" href="#books">See all 14 books</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free colouring page</a></div>
   </div>
   <button class="pause" id="pz" type="button">Pause video</button>
+  <p class="intro-line" aria-hidden="true">Enter a world of adventure and mystery, little ones…</p>
   <svg class="wave" viewBox="0 0 1500 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 55 C 190 10 430 100 690 55 S 1190 10 1560 55 L1560 110 L-60 110Z" fill="#0B4250" opacity=".5"/><path d="M-60 75 C 210 40 470 115 730 75 S 1210 40 1560 80 L1560 110 L-60 110Z" fill="#0B4250"/></svg>
 </header>
 
 <main>
+<section class="welcome" id="welcome">
+  <div class="wrap wgrid">
+    <div>
+      <h2>Welcome, mums and dads</h2>
+      <p>We're a small family in Winnipeg making the books we'd want for our own kids: real dinosaur facts, cute characters, and pages you can enjoy together. Try a free printable first, then pick a book.</p>
+      <div class="cta"><a class="btn sun" href="/free-dinosaur-coloring-pages/">Free printables by age</a><a class="btn line" href="/play/">Dino fun for kids</a></div>
+    </div>
+    <ul class="why">
+      <li><b>Ready for writing</b>Colouring and tracing build the small hand muscles kids use to hold a pencil.</li>
+      <li><b>Screen-free calm</b>Quiet focus for rainy days, car rides and wind-down time before bed.</li>
+      <li><b>Together time</b>Colouring side by side makes it easy to chat, laugh and connect.</li>
+      <li><b>Real learning</b>A real fact on every page, plus puzzles for counting, spelling and planning.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="books" class="under">
   <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="/v/under.jpg" aria-hidden="true"><source src="/v/under.mp4" type="video/mp4"></video>
   <div class="bubbles" aria-hidden="true"><i style="left:5%;width:14px;height:14px;animation-duration:14s;animation-delay:0s"></i><i style="left:12%;width:22px;height:22px;animation-duration:18s;animation-delay:4s"></i><i style="left:22%;width:10px;height:10px;animation-duration:12s;animation-delay:7s"></i><i style="left:38%;width:16px;height:16px;animation-duration:16s;animation-delay:2s"></i><i style="left:55%;width:12px;height:12px;animation-duration:13s;animation-delay:9s"></i><i style="left:68%;width:24px;height:24px;animation-duration:20s;animation-delay:5s"></i><i style="left:80%;width:14px;height:14px;animation-duration:15s;animation-delay:1s"></i><i style="left:91%;width:18px;height:18px;animation-duration:17s;animation-delay:8s"></i><i style="left:46%;width:9px;height:9px;animation-duration:11s;animation-delay:11s"></i><i style="left:30%;width:20px;height:20px;animation-duration:19s;animation-delay:13s"></i></div>
@@ -140,6 +157,21 @@
   </div>
 </section>
 
+<section class="wish" id="wish">
+  <div class="wrap wgrid">
+    <div>
+      <h2>What should we make next?</h2>
+      <p>Tell us the dinosaur, animal, holiday or puzzle your child wants. Only we see your answer; it's not a public review.</p>
+      <a class="btn sun" href="https://www.instagram.com/hazelandjasperbooks/" target="_blank" rel="noopener">Send us an idea on Instagram</a>
+    </div>
+    <div>
+      <h2>New free pages by email</h2>
+      <p>Get a new free printable about once a month, plus a heads-up when a new book comes out. No spam, and you can unsubscribe any time.</p>
+      
+    </div>
+  </div>
+</section>
+
 <section id="share" class="share">
   <div class="wrap">
     <h2>Know a little dino fan?</h2>
@@ -165,5 +197,6 @@
   <div class="cta"><button class="btn yes" type="button" data-consent="yes">Allow</button><button class="btn no" type="button" data-consent="no">No thanks</button></div>
 </div>
 <script src="/app.js" defer></script>
+<script src="/fx.js" defer></script>
 </body>
 </html>

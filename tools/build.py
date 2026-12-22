@@ -8,6 +8,8 @@ PIXEL_ID = open(os.path.join(ROOT, 'tools', 'pixel_id.txt')).read().strip() if o
 IG = 'https://www.instagram.com/hazelandjasperbooks/'
 FB = 'https://www.facebook.com/profile.php?id=61597499217147'
 ETSY = 'https://kipjuniperstudio.etsy.com'
+FORM_WISH = open(os.path.join(ROOT,'tools','form_wish.txt')).read().strip() if os.path.exists(os.path.join(ROOT,'tools','form_wish.txt')) else ''
+FORM_NEWS = open(os.path.join(ROOT,'tools','form_news.txt')).read().strip() if os.path.exists(os.path.join(ROOT,'tools','form_news.txt')) else ''
 e = html.escape
 
 AUTH = {
@@ -146,7 +148,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 def bar():
     return f'''<header class="pagebar">
   <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-  <nav aria-label="Main"><a href="/#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free pages</a></nav>
+  <nav aria-label="Main"><a href="/#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/">Dino fun</a></nav>
 </header>'''
 
 def footer():
@@ -256,7 +258,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
     <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-    <nav aria-label="Main"><a href="#books">Books</a><a href="#watch">Watch</a><a href="/free-dinosaur-coloring-pages/" class="hide-s">Free pages</a></nav>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/" class="hide-s">Dino fun</a></nav>
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
@@ -264,10 +266,27 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
     <div class="cta"><a class="btn sun" href="#books">See all 14 books</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free colouring page</a></div>
   </div>
   ''' + ('<button class="pause" id="pz" type="button">Pause video</button>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
+  <p class="intro-line" aria-hidden="true">Enter a world of adventure and mystery, little ones…</p>
   <svg class="wave" viewBox="0 0 1500 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 55 C 190 10 430 100 690 55 S 1190 10 1560 55 L1560 110 L-60 110Z" fill="#0B4250" opacity=".5"/><path d="M-60 75 C 210 40 470 115 730 75 S 1210 40 1560 80 L1560 110 L-60 110Z" fill="#0B4250"/></svg>
 </header>
 
 <main>
+<section class="welcome" id="welcome">
+  <div class="wrap wgrid">
+    <div>
+      <h2>Welcome, mums and dads</h2>
+      <p>We're a small family in Winnipeg making the books we'd want for our own kids: real dinosaur facts, cute characters, and pages you can enjoy together. Try a free printable first, then pick a book.</p>
+      <div class="cta"><a class="btn sun" href="/free-dinosaur-coloring-pages/">Free printables by age</a><a class="btn line" href="/play/">Dino fun for kids</a></div>
+    </div>
+    <ul class="why">
+      <li><b>Ready for writing</b>Colouring and tracing build the small hand muscles kids use to hold a pencil.</li>
+      <li><b>Screen-free calm</b>Quiet focus for rainy days, car rides and wind-down time before bed.</li>
+      <li><b>Together time</b>Colouring side by side makes it easy to chat, laugh and connect.</li>
+      <li><b>Real learning</b>A real fact on every page, plus puzzles for counting, spelling and planning.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="books" class="under">
   <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="/v/under.jpg" aria-hidden="true"><source src="/v/under.mp4" type="video/mp4"></video>
   <div class="bubbles" aria-hidden="true"><i style="left:5%;width:14px;height:14px;animation-duration:14s;animation-delay:0s"></i><i style="left:12%;width:22px;height:22px;animation-duration:18s;animation-delay:4s"></i><i style="left:22%;width:10px;height:10px;animation-duration:12s;animation-delay:7s"></i><i style="left:38%;width:16px;height:16px;animation-duration:16s;animation-delay:2s"></i><i style="left:55%;width:12px;height:12px;animation-duration:13s;animation-delay:9s"></i><i style="left:68%;width:24px;height:24px;animation-duration:20s;animation-delay:5s"></i><i style="left:80%;width:14px;height:14px;animation-duration:15s;animation-delay:1s"></i><i style="left:91%;width:18px;height:18px;animation-duration:17s;animation-delay:8s"></i><i style="left:46%;width:9px;height:9px;animation-duration:11s;animation-delay:11s"></i><i style="left:30%;width:20px;height:20px;animation-duration:19s;animation-delay:13s"></i></div>
@@ -346,6 +365,21 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   </div>
 </section>
 
+<section class="wish" id="wish">
+  <div class="wrap wgrid">
+    <div>
+      <h2>What should we make next?</h2>
+      <p>Tell us the dinosaur, animal, holiday or puzzle your child wants. Only we see your answer; it's not a public review.</p>
+      ''' + (f'<a class="btn sun" href="{FORM_WISH}" target="_blank" rel="noopener">Send us an idea</a>' if FORM_WISH else '<a class="btn sun" href="https://www.instagram.com/hazelandjasperbooks/" target="_blank" rel="noopener">Send us an idea on Instagram</a>') + f'''
+    </div>
+    <div>
+      <h2>New free pages by email</h2>
+      <p>Get a new free printable about once a month, plus a heads-up when a new book comes out. No spam, and you can unsubscribe any time.</p>
+      ''' + (f'<a class="btn line" href="{FORM_NEWS}" target="_blank" rel="noopener">Sign up for free pages</a>' if FORM_NEWS else '') + f'''
+    </div>
+  </div>
+</section>
+
 <section id="share" class="share">
   <div class="wrap">
     <h2>Know a little dino fan?</h2>
@@ -357,6 +391,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 </main>
 {footer()}
 <script src="/app.js" defer></script>
+<script src="/fx.js" defer></script>
 </body>
 </html>
 '''
@@ -405,46 +440,106 @@ for b in BOOKS:
     write(b['url'], page)
 
 # ---------------- free pages ----------------
-free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free dinosaur colouring pages', '/free-dinosaur-coloring-pages/')]),
-  {"@context": "https://schema.org", "@type": "CreativeWork", "name": "Free printable T. rex colouring page", "url": SITE + "/free-dinosaur-coloring-pages/",
-   "image": SITE + "/free/t-rex-preview.jpg", "isAccessibleForFree": True, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 9},
-   "author": {"@type": "Person", "name": "Jasper Fernley"}, "encoding": {"@type": "MediaObject", "contentUrl": SITE + "/free/t-rex-colouring-page.pdf", "encodingFormat": "application/pdf"}}]
-dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'cozy', 'bold')]
-free = head('Free Dinosaur Coloring Pages to Print (T. rex PDF) | Hazel & Jasper',
-            'Free printable T. rex dinosaur coloring (colouring) page for kids 3 to 9. Letter-size PDF, thick easy lines, no sign-up. Plus fun T. rex facts to share.',
-            '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f'''<body>
+PRINTS = [
+ ('t-rex-colouring-page', 't-rex-preview', 'T. rex colouring page', '3-9', 'Ages 3 to 9', 'Colouring', 'Hand control and calm focus', 'A smiling T. rex with ferns and a volcano, from our Explorer Club books.'),
+ ('dino-trace-the-lines', 'dino-trace-the-lines', 'Trace the dino tracks', '2-4', 'Ages 2 to 4', 'Tracing', 'Pre-writing lines and pencil grip', 'Four dotted paths (straight, waves, zigzag, hills) from a footprint to an egg.'),
+ ('dino-colour-by-number', 'dino-colour-by-number', 'Colour by number', '4-6', 'Ages 4 to 6', 'Numbers and colours', 'Number and colour recognition', 'Match each number to its colour to finish a friendly Stegosaurus scene.'),
+ ('dino-dot-to-dot', 'dino-dot-to-dot', 'Dino dot-to-dot (1 to 40)', '4-6', 'Ages 4 to 6', 'Counting', 'Counting to 40 in order', 'Join the dots to find the hidden dinosaur, then colour it in.'),
+ ('dino-maze', 'dino-maze', 'Help the baby dino get home', '4-6', 'Ages 4 to 6', 'Maze', 'Planning and patience', 'Find the path from the baby dinosaur to its nest.'),
+ ('dino-word-search', 'dino-word-search', 'Dino word search', '6-9', 'Ages 6 to 9', 'Word puzzle', 'Spelling and word spotting', '12 dinosaur words across, down and diagonal. Answer page included.'),
+ ('dino-quiz', 'dino-quiz', 'The big dino quiz', '6-9', 'Ages 6 to 9', 'Quiz', 'Reading and real dinosaur facts', '10 picture-free questions with a score box. Answers on page 2.'),
+ ('t-rex-tracking-trail-chapter-1', 't-rex-tracking-trail-chapter-1', 'Free story: Chapter 1 of The T-Rex Tracking Trail', '6-9', 'Ages 6 to 9', 'Story', 'Reading together at bedtime', 'Read the start of Leo and Maya\'s first Dino-Quest adventure.'),
+]
+cards = ''.join(f"""<article class="pcard" data-age="{a}"><img src="/free/{th}.jpg" alt="{e(ti)} printable preview" loading="lazy" width="275" height="356">
+<div><span class="page-age">{e(al)}</span><h3>{e(ti)}</h3><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
+<a class="btn sun" data-dl="{f}" href="/free/{f}.pdf" download>Download PDF</a>{' <a class="btn line" href="/free-story/">Read it online</a>' if f.startswith('t-rex-tracking') else ''}</div></article>""" for f, th, ti, a, al, ty, sk, de in PRINTS)
+free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free printables', '/free-dinosaur-coloring-pages/')]),
+  {"@context": "https://schema.org", "@type": "ItemList", "name": "Free dinosaur printables for kids", "itemListElement": [
+    {"@type": "ListItem", "position": i+1, "item": {"@type": "CreativeWork", "name": ti, "isAccessibleForFree": True, "url": f"{SITE}/free/{f}.pdf", "image": f"{SITE}/free/{th}.jpg", "educationalLevel": al, "learningResourceType": ty}}
+    for i, (f, th, ti, a, al, ty, sk, de) in enumerate(PRINTS)]}]
+dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'activity', 'bold')]
+free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Hazel & Jasper',
+            'Free printable dinosaur activities for kids 2 to 9: coloring page, tracing, colour by number, dot-to-dot, maze, word search, quiz and a free story. PDFs, no sign-up.',
+            '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f"""<body>
 {bar()}
 <main class="wrap">
-  <p class="crumbs"><a href="/">Home</a> / Free dinosaur colouring pages</p>
-  <div class="prose" style="max-width:none">
-    <h1>Free printable dinosaur coloring pages</h1>
-    <p style="max-width:62ch">A free T. rex colouring page from our Explorer Club dinosaur books. It prints on standard letter paper (8.5 x 11 inches), has thick lines that are easy to colour, and needs no email or sign-up.</p>
-    <div class="freegrid">
-      <img src="/free/t-rex-preview.jpg" alt="Free T. rex colouring page with a volcano and ferns" width="300" height="388">
-      <div>
-        <h2 style="margin-top:0">T. rex in the jungle</h2>
-        <p>A smiling T. rex with ferns and a smoking volcano. Good for ages 3 to 9.</p>
-        <div class="cta" style="margin-top:20px"><a class="btn sun" id="dl" href="/free/t-rex-colouring-page.pdf" download>Download the free PDF</a></div>
-        <p class="note" style="margin-top:12px">PDF, 1 page, 360 KB. Free for home and classroom use.</p>
-      </div>
-    </div>
-    <h2>How to print it</h2>
-    <ol><li>Tap the download button above.</li><li>Open the PDF and choose Print.</li><li>Pick "Fit to page" and print on plain paper, or cardstock for markers and paint.</li></ol>
-    <h2>Fun facts to share while they colour</h2>
-    <ul><li>T. rex lived about 66 to 68 million years ago, at the very end of the age of dinosaurs.</li><li>It was about 12 metres long, as long as a school bus.</li><li>Its teeth could be as long as a banana.</li><li>Those tiny arms were still strong enough to lift heavy weights.</li></ul>
-    <h2>Want 50 more?</h2>
-    <p>If your kid loves this page, these books have dozens more like it.</p>
+  <p class="crumbs"><a href="/">Home</a> / Free printables</p>
+  <div class="prose" style="max-width:none;padding-bottom:20px">
+    <h1>Free dinosaur printables for kids</h1>
+    <p style="max-width:64ch">Colouring, tracing, counting, mazes, word puzzles and a free story, sorted by age. Every page prints on standard letter paper and needs no email or sign-up. Each one says what it helps your child practise.</p>
   </div>
-  <section class="related" aria-label="Dinosaur colouring books">
-    <div class="shelf">{"".join(shelf_item(x) for x in dinos)}</div>
+  <div class="agefilter" role="group" aria-label="Filter by age">
+    <button type="button" aria-pressed="true" data-f="all">All ages</button><button type="button" aria-pressed="false" data-f="2-4">Ages 2 to 4</button><button type="button" aria-pressed="false" data-f="4-6">Ages 4 to 6</button><button type="button" aria-pressed="false" data-f="6-9">Ages 6 to 9</button>
+  </div>
+  <div class="pgrid" id="pgrid">{cards}</div>
+  <div class="prose" style="max-width:68ch">
+    <h2>How to print</h2>
+    <ol><li>Tap Download PDF.</li><li>Open the PDF and choose Print.</li><li>Pick "Fit to page". Use cardstock for markers or paint.</li></ol>
+    <h2>Make it a together moment</h2>
+    <p>Sit with them for the first few minutes. Ask what colour the dinosaur should be, count the dots out loud, or take turns reading the story. That's where the bonding happens.</p>
+    <h2>Want 50 more pages like these?</h2>
+    <p>Our colouring and activity books have dozens more, with a fun fact on every page.</p>
+  </div>
+  <section class="related" aria-label="Dinosaur books">
+    <div class="shelf">{''.join(shelf_item(x) for x in dinos)}</div>
     <div class="plank" style="--c:var(--leaf)"></div>
   </section>
 </main>
 {footer()}
+<script src="/printables.js" defer></script>
 </body>
 </html>
-'''
+"""
 write('/free-dinosaur-coloring-pages/', free)
+
+# ---------------- free story ----------------
+import json as _j
+_st = _j.load(open('/home/claude/story.json')) if os.path.exists('/home/claude/story.json') else _j.load(open(os.path.join(ROOT, 'tools', 'story.json')))
+story_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free story', '/free-story/')]), {"@context": "https://schema.org", "@type": "Chapter", "name": _st['title'], "isPartOf": {"@type": "Book", "name": "The T-Rex Tracking Trail", "url": SITE + BY['trex']['url']}, "author": {"@type": "Person", "name": "Jasper Fernley"}, "isAccessibleForFree": True}]
+story = head('Free Dinosaur Story for Kids: The T-Rex Tracking Trail, Chapter 1 | Hazel & Jasper',
+             'Read the first chapter of The T-Rex Tracking Trail free: Leo and Maya find a glowing fossil compass in Grandpa\'s attic. A dinosaur chapter book for ages 6 to 9.',
+             '/free-story/', img=SITE + '/c/trex.jpg', extra_ld=story_ld) + f"""<body data-book="trex">
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Free story</p>
+  <article class="prose story">
+    <p class="page-age">Free sample · The Dino-Quest Club, Book 1 · Ages 6 to 9</p>
+    <h1>{e(_st['title'])}</h1>
+    {''.join(f'<p>{e(x)}</p>' for x in _st['paras'])}
+    <p class="tbc">To be continued…</p>
+    <div class="cta"><a class="btn sun" href="{BY['trex']['url']}">Keep reading: get the Kindle book</a><a class="btn line" href="/free/t-rex-tracking-trail-chapter-1.pdf" download>Download this chapter (PDF)</a></div>
+  </article>
+</main>
+{footer()}
+</body>
+</html>
+"""
+write('/free-story/', story)
+
+# ---------------- play ----------------
+play = head('Dino Fun for Kids: Dino of the Week, Quiz & Online Colouring | Hazel & Jasper',
+            'Free dinosaur fun for kids: a new Dino of the Week fact, a quick dinosaur quiz, and a T. rex picture to colour right on screen.',
+            '/play/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Dino fun', '/play/')])]) + f"""<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Dino fun</p>
+  <div class="prose" style="max-width:none;padding-bottom:10px"><h1>Dino fun</h1><p>A new dinosaur every week, a quick quiz, and a page to colour right here on screen.</p></div>
+  <section class="playgrid">
+    <div class="pbox" id="dotw"><h2>Dino of the week</h2><div id="dotw-body"></div></div>
+    <div class="pbox" id="qz"><h2>Quick dino quiz</h2><div id="qz-body"></div></div>
+  </section>
+  <section class="pbox" style="margin-top:28px"><h2>Colour the T. rex</h2><p class="sub" style="margin:0 0 14px">Pick a colour, then tap a part of the picture to fill it in.</p>
+    <div class="cpal" id="cpal" role="group" aria-label="Colours"></div>
+    <canvas id="ccv" width="1020" height="1320" aria-label="T. rex picture to colour"></canvas>
+    <div class="cta" style="margin-top:14px"><button class="btn line" id="cundo" type="button">Undo</button><button class="btn line" id="cclear" type="button">Start again</button><a class="btn sun" id="csave" href="#" download="my-t-rex.png">Save my picture</a></div>
+  </section>
+</main>
+{footer()}
+<script src="/play.js" defer></script>
+</body>
+</html>
+"""
+write('/play/', play)
 
 # ---------------- privacy ----------------
 priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com handles your privacy and cookies.', '/privacy/') + f'''<body>
@@ -484,7 +579,7 @@ nf = head('Page not found | Hazel & Jasper Books', 'This page has moved.', '/404
 write('/404.html', nf)
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/', '/free-dinosaur-coloring-pages/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/', '/free-dinosaur-coloring-pages/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

@@ -265,6 +265,9 @@ home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Ja
     <h2>Look inside before you buy</h2>
     <p class="sub">Short videos of real pages. Tap one to play it with sound.</p>
     <div class="phones" id="phones"></div>
+    <h3 style="margin-top:56px">Meet the Dino-Quest gang</h3>
+    <p class="sub">Characters from our chapter books say hi. Tap one to play it with sound.</p>
+    <div class="phones" id="phones2"></div>
   </div>
 </section>
 

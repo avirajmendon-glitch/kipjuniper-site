@@ -144,3 +144,5 @@ a.book{text-decoration:none;color:inherit}
 .consent .cta .btn{padding:11px 18px}
 .consent .yes{background:var(--night);color:#fff}.consent .no{background:#fff;color:var(--night);border-color:var(--night)}
 .linkbtn{background:none;border:0;color:inherit;font:700 1rem var(--body);cursor:pointer;padding:0;text-decoration:none}.linkbtn:hover{text-decoration:underline}
+#phones2{grid-template-columns:repeat(5,1fr);gap:20px;margin-top:28px}
+@media (max-width:900px){#phones2{grid-template-columns:repeat(5,70%)}}

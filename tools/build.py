@@ -32,6 +32,16 @@ BOOKS = [
       d='Helping a baby pterosaur get home, and learning that kindness is a superpower.',
       long='High on a cliff, Leo and Maya find a lost baby pterosaur. Getting it back to its colony means climbing, gliding and dodging a hungry hunter, and finding out that pterosaurs were not dinosaurs at all. A warm story about courage, kindness and real prehistoric flyers.',
       pts=['Pterosaurs like Quetzalcoatlus, with real facts','A gentle story about kindness and courage','Book 3 of the Dino-Quest Club series','Short chapters with pictures']),
+ dict(k='b4', slug='the-stegosaurus-secret', fmt='ebook', series='dq', n=4, asin=None, soon=True,
+      t='The Stegosaurus Secret', a='Jasper Fernley', age='Ages 6 to 9',
+      d='A lost baby Stegosaurus, a prowling Allosaurus, and a lesson about honesty in the Jurassic jungle.',
+      long='Grandpa\'s Fossil Compass glows green, and Leo and Maya land 150 million years ago in the fern jungles of the Late Jurassic. Leo rushes ahead and scares a baby Stegosaurus named Bramble away from its herd. To get Bramble home past giant Brachiosaurus and a stalking Allosaurus, Leo has to own up to his mistake, slow down and listen.',
+      pts=['10 short chapters with a picture at the start of each','Real facts about Stegosaurus, its plates and its spiky tail','A gentle story about honesty and listening','Book 4 of the Dino-Quest Club series']),
+ dict(k='b5', slug='escape-from-ice-age-island', fmt='ebook', series='dq', n=5, asin=None, soon=True,
+      t='Escape from Ice Age Island', a='Jasper Fernley', age='Ages 6 to 9',
+      d='The series finale: woolly mammoths, a giant ground sloth and a rising Ice Age river.',
+      long='The last symbol on the Fossil Compass glows icy blue and sends Leo and Maya 20,000 years back to the Ice Age. Spring floods are turning their valley into an island, and they team up with a gentle giant ground sloth and a woolly mammoth herd to find a way out, while a saber-toothed cat watches from the cliffs. Everything they learned in Books 1 to 4 comes together in the finale.',
+      pts=['The series finale','Real facts about woolly mammoths, ground sloths and saber-toothed cats','A story about teamwork, courage and kindness','Book 5 of the Dino-Quest Club series']),
  dict(k='real', slug='dinosaur-coloring-book', fmt='print', series='ex', asin='B0HSL7NTP3', flag='Best seller',
       t='Dinosaur Coloring Book', a='Jasper Fernley', age='Ages 4 to 8',
       d='50 real dinosaurs to colour, each with its name, size and a fun fact.',
@@ -90,7 +100,7 @@ BOOKS = [
 ]
 SERIES = {
  'dq': dict(t='The Dino-Quest Club', who='Chapter books by Jasper Fernley', c='var(--sky)',
-            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Ages 6 to 9.'),
+            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Books 4 and 5 are coming soon, and paperbacks are on the way. Ages 6 to 9.'),
  'ex': dict(t='Explorer Club', who='Colouring and activity books by Jasper Fernley', c='var(--leaf)',
             b='Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.'),
  'kj': dict(t='Kip & Juniper colouring adventures', who='Colouring books by Hazel Northwood', c='var(--berry)',
@@ -158,7 +168,7 @@ def footer():
 
 def shelf_item(b):
     n = f'<span class="num">{b["n"]}</span>' if b.get('n') else ''
-    fl = f'<span class="flag">{e(b["flag"])}</span>' if b.get('flag') else ''
+    fl = f'<span class="flag">{e("Coming soon" if b.get("soon") else b["flag"])}</span>' if (b.get('flag') or b.get('soon')) else ''
     k = ' k' if b['fmt'] == 'ebook' else ''
     return (f'<a class="book" href="{b["url"]}" data-k="{b["k"]}">{n}{fl}'
             f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" height="250">'
@@ -177,7 +187,8 @@ def book_ld(b):
          "author": {"@type": "Person", "name": b['a']}, "publisher": {"@id": SITE + "/#org"},
          "bookFormat": "https://schema.org/EBook" if b['fmt'] == 'ebook' else "https://schema.org/Paperback",
          "audience": {"@type": "PeopleAudience", "suggestedMinAge": int(b['age'].split()[1]), "suggestedMaxAge": int(b['age'].split()[-1])},
-         "sameAs": [f"https://www.amazon.com/dp/{b['asin']}", f"https://www.amazon.ca/dp/{b['asin']}"]}
+         }
+    if b.get('asin'): d["sameAs"] = [f"https://www.amazon.com/dp/{b['asin']}", f"https://www.amazon.ca/dp/{b['asin']}"]
     if b.get('n'):
         d["isPartOf"] = {"@type": "BookSeries", "name": "The Dino-Quest Club"}; d["position"] = b['n']
     if b['fmt'] == 'print':
@@ -192,6 +203,18 @@ def crumbs_ld(items):
 def write(path, text):
     p = os.path.join(ROOT, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(ROOT, path.strip('/'))
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(text)
+
+
+def buy_html(b, fmt_word):
+    if b.get('soon'):
+        return (f'<div class="buy"><span class="btn sun" aria-disabled="true">Coming soon to Kindle</span>'
+                f'<a class="btn line" href="{IG}" target="_blank" rel="noopener">Follow for the release day</a></div>'
+                f'<p class="note">Not out yet. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
+    note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon."
+            if b['fmt'] == 'ebook' else "Printed and shipped by Amazon. Prime shipping where available.")
+    return (f'<div class="buy"><a class="btn sun" data-buy="ca" href="https://www.amazon.ca/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.ca</a>'
+            f'<a class="btn line" data-buy="com" href="https://www.amazon.com/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.com</a></div>'
+            f'<p class="note">{note}</p>')
 
 # ---------------- home ----------------
 shelves = ''.join(f'''
@@ -208,7 +231,7 @@ home_ld = [org_ld(),
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": "What ages are these books for?", "acceptedAnswer": {"@type": "Answer", "text": "The Bold & Easy book is for ages 2 to 4. The colouring and activity books are for ages 4 to 8. The Dino-Quest Club chapter books are for ages 6 to 9."}},
     {"@type": "Question", "name": "Are the books printed or digital?", "acceptedAnswer": {"@type": "Answer", "text": "The colouring and activity books are printed paperbacks shipped by Amazon. The Dino-Quest Club chapter books are Kindle eBooks you can read on a Kindle, phone or tablet with the free Kindle app."}},
-    {"@type": "Question", "name": "Where can I buy them?", "acceptedAnswer": {"@type": "Answer", "text": "All books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page on this site links straight to it."}},
+    {"@type": "Question", "name": "Where can I buy them?", "acceptedAnswer": {"@type": "Answer", "text": "All released books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page on this site links straight to it."}},
     {"@type": "Question", "name": "Is there a free colouring page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download a free printable T. rex colouring page from kipjuniper.com/free-dinosaur-coloring-pages/ with no sign-up."}}]}]
 home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Jasper Books',
             'Dinosaur and animal colouring books, activity books and Dino-Quest Club chapter books for kids 2 to 9. Free printable T. rex colouring page. Buy on Amazon.ca and Amazon.com.',
@@ -232,7 +255,7 @@ home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Ja
 <section id="books">
   <div class="wrap">
     <h2>The bookshelf</h2>
-    <p class="sub">Three series, 14 books. Tap a cover to see inside and buy it on Amazon.</p>
+    <p class="sub">Three series, 14 books out now and 2 more on the way. Tap a cover to see inside and buy it on Amazon.</p>
     {shelves}
   </div>
 </section>
@@ -309,11 +332,11 @@ for b in BOOKS:
     s = SERIES[b['series']]
     f = FMT[b['fmt']]
     fmt_word = 'Kindle eBook' if b['fmt'] == 'ebook' else 'Paperback'
-    title = f'{b["t"]} ({fmt_word}, {b["age"].replace("Ages ", "Ages ")}) | Hazel & Jasper Books'
-    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. Buy on Amazon.ca or Amazon.com.'
-    series_line = f' Book {b["n"]} of 3 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
+    title = f'{b["t"]} ({"Coming soon, " if b.get("soon") else ""}{fmt_word}, {b["age"]}) | Hazel & Jasper Books'
+    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon to Kindle.' if b.get('soon') else 'Buy on Amazon.ca or Amazon.com.')
+    series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
     rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
-    nextb = BY.get({'trex': 'sea', 'sea': 'sky'}.get(b['k'], ''))
+    nextb = BY.get({'trex': 'sea', 'sea': 'sky', 'sky': 'b4', 'b4': 'b5'}.get(b['k'], ''))
     nxt = f'<p class="note">Next adventure: <a href="{nextb["url"]}">{e(nextb["t"])}</a></p>' if nextb else ''
     ld = [org_ld(), book_ld(b), crumbs_ld([('Home', '/'), (s['t'], '/#' + b['series']), (b['t'], b['url'])])]
     page = head(title, desc, b['url'], img=f'{SITE}/c/{b["k"]}.jpg', extra_ld=ld, typ='book') + f'''<body data-book="{b["k"]}">
@@ -328,11 +351,7 @@ for b in BOOKS:
       <p class="meta">By {e(b["a"])}. {e(b["age"])}.{e(series_line)}</p>
       <p class="lead">{e(b["long"])}</p>
       <ul>{"".join(f"<li>{e(p)}</li>" for p in b["pts"])}</ul>
-      <div class="buy">
-        <a class="btn sun" data-buy="ca" href="https://www.amazon.ca/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.ca</a>
-        <a class="btn line" data-buy="com" href="https://www.amazon.com/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.com</a>
-      </div>
-      <p class="note">{"Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited." if b["fmt"] == "ebook" else "Printed and shipped by Amazon. Prime shipping where available."}</p>
+      {buy_html(b, fmt_word)}
       {nxt}
     </div>
   </article>

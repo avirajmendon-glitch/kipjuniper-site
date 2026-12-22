@@ -134,8 +134,8 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1B33">
-<link rel="icon" href="/logo.png">
-<link rel="apple-touch-icon" href="/logo.png">
+<link rel="icon" href="/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 {ld}
@@ -145,7 +145,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 
 def bar():
     return f'''<header class="pagebar">
-  <a class="brand" href="/"><img src="/logo.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+  <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
   <nav aria-label="Main"><a href="/#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free pages</a></nav>
 </header>'''
 
@@ -248,14 +248,14 @@ home_ld = [org_ld(),
     {"@type": "Question", "name": "Are the books printed or digital?", "acceptedAnswer": {"@type": "Answer", "text": "The colouring and activity books are printed paperbacks shipped by Amazon. The Dino-Quest Club chapter books are Kindle eBooks you can read on a Kindle, phone or tablet with the free Kindle app."}},
     {"@type": "Question", "name": "Where can I buy them?", "acceptedAnswer": {"@type": "Answer", "text": "All released books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page on this site links straight to it."}},
     {"@type": "Question", "name": "Is there a free colouring page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download a free printable T. rex colouring page from kipjuniper.com/free-dinosaur-coloring-pages/ with no sign-up."}}]}]
-home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Jasper Books',
-            'Dinosaur and animal colouring books, activity books and Dino-Quest Club chapter books for kids 2 to 9. Free printable T. rex colouring page. Buy on Amazon.ca and Amazon.com.',
+home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
+            'Dinosaur and animal coloring (colouring) books, activity books and dino chapter books for kids 2 to 9. Free T. rex page to print. On Amazon.ca & Amazon.com.',
             '/', extra_ld=home_ld) + f'''<body>
 <header class="hero" id="top">
   <img class="poster" src="/v/forest.jpg" alt="" fetchpriority="high">
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
-    <a class="brand" href="/"><img src="/logo.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+    <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
     <nav aria-label="Main"><a href="#books">Books</a><a href="#watch">Watch</a><a href="/free-dinosaur-coloring-pages/" class="hide-s">Free pages</a></nav>
   </div>
   <div class="copy">
@@ -300,6 +300,18 @@ home = head('Dinosaur Colouring Books & Dino Chapter Books for Kids | Hazel & Ja
         <a class="btn" href="/free-dinosaur-coloring-pages/">Get the free page</a>
       </div>
       <img src="/free/t-rex-preview.jpg" alt="Free printable T. rex colouring page" loading="lazy" style="background:#fff">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="free" style="background:#F1641E">
+      <div>
+        <h2 style="color:#fff">Printables you can download today</h2>
+        <p style="color:#FFF1E8">Colouring packs, activity sheets and holiday printables from our Etsy shop, Kip &amp; Juniper Studio. Buy, download and print at home in minutes.</p>
+        <a class="btn" href="{ETSY}" target="_blank" rel="noopener" style="background:#fff;color:#08303A">Visit our Etsy shop</a>
+      </div>
     </div>
   </div>
 </section>
@@ -355,8 +367,9 @@ for b in BOOKS:
     s = SERIES[b['series']]
     f = FMT[b['fmt']]
     fmt_word = 'Kindle eBook' if b['fmt'] == 'ebook' else 'Paperback'
-    title = f'{b["t"]} ({"Coming soon, Kindle & paperback" if b.get("soon") else fmt_word}, {b["age"]}) | Hazel & Jasper Books'
-    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon on Kindle and in paperback. Watch this space.' if b.get('soon') else 'Buy on Amazon.ca or Amazon.com.')
+    title = f'{b["t"]}{" (Coming soon)" if b.get("soon") else (" (Kindle)" if b["fmt"] == "ebook" else "")}, {b["age"].replace(" to ", "-")} | Hazel & Jasper'
+    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon on Kindle and in paperback.' if b.get('soon') else 'On Amazon.ca and Amazon.com.')
+    if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
     rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
     nextb = BY.get({'trex': 'sea', 'sea': 'sky', 'sky': 'b4', 'b4': 'b5'}.get(b['k'], ''))
@@ -397,14 +410,14 @@ free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free dinosaur colouring pages',
    "image": SITE + "/free/t-rex-preview.jpg", "isAccessibleForFree": True, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 9},
    "author": {"@type": "Person", "name": "Jasper Fernley"}, "encoding": {"@type": "MediaObject", "contentUrl": SITE + "/free/t-rex-colouring-page.pdf", "encodingFormat": "application/pdf"}}]
 dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'cozy', 'bold')]
-free = head('Free Printable Dinosaur Colouring Pages for Kids (T. rex PDF) | Hazel & Jasper Books',
-            'Download a free printable T. rex dinosaur colouring page for kids, ready to print on letter paper. No sign-up. Plus tips and more dinosaur colouring books for ages 2 to 8.',
+free = head('Free Dinosaur Coloring Pages to Print (T. rex PDF) | Hazel & Jasper',
+            'Free printable T. rex dinosaur coloring (colouring) page for kids 3 to 9. Letter-size PDF, thick easy lines, no sign-up. Plus fun T. rex facts to share.',
             '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f'''<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Free dinosaur colouring pages</p>
   <div class="prose" style="max-width:none">
-    <h1>Free printable dinosaur colouring pages</h1>
+    <h1>Free printable dinosaur coloring pages</h1>
     <p style="max-width:62ch">A free T. rex colouring page from our Explorer Club dinosaur books. It prints on standard letter paper (8.5 x 11 inches), has thick lines that are easy to colour, and needs no email or sign-up.</p>
     <div class="freegrid">
       <img src="/free/t-rex-preview.jpg" alt="Free T. rex colouring page with a volcano and ferns" width="300" height="388">

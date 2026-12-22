@@ -100,7 +100,7 @@ BOOKS = [
 ]
 SERIES = {
  'dq': dict(t='The Dino-Quest Club', who='Chapter books by Jasper Fernley', c='var(--sky)',
-            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Books 4 and 5 are coming soon, and paperbacks are on the way. Ages 6 to 9.'),
+            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Books 4 and 5 are coming soon on Kindle and in paperback, so watch this space. Ages 6 to 9.'),
  'ex': dict(t='Explorer Club', who='Colouring and activity books by Jasper Fernley', c='var(--leaf)',
             b='Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.'),
  'kj': dict(t='Kip & Juniper colouring adventures', who='Colouring books by Hazel Northwood', c='var(--berry)',
@@ -172,7 +172,7 @@ def shelf_item(b):
     k = ' k' if b['fmt'] == 'ebook' else ''
     return (f'<a class="book" href="{b["url"]}" data-k="{b["k"]}">{n}{fl}'
             f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" height="250">'
-            f'<span class="fmt{k}">{FMT[b["fmt"]][0]}</span></a>')
+            f'<span class="fmt{k}">{"Kindle + paperback" if b.get("soon") else FMT[b["fmt"]][0]}</span></a>')
 
 def org_ld():
     return {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
@@ -207,10 +207,10 @@ def write(path, text):
 
 def buy_html(b, fmt_word):
     if b.get('soon'):
-        return (f'<div class="buy"><span class="btn sun" aria-disabled="true">Coming soon to Kindle</span>'
+        return (f'<div class="buy"><span class="btn sun" aria-disabled="true">Coming soon: Kindle &amp; paperback</span>'
                 f'<a class="btn line" href="{IG}" target="_blank" rel="noopener">Follow for the release day</a></div>'
-                f'<p class="note">Not out yet. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
-    note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon."
+                f'<p class="note">Watch this space: it\'s coming as a Kindle eBook, a paperback, or both. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
+    note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon, watch this space."
             if b['fmt'] == 'ebook' else "Printed and shipped by Amazon. Prime shipping where available.")
     return (f'<div class="buy"><a class="btn sun" data-buy="ca" href="https://www.amazon.ca/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.ca</a>'
             f'<a class="btn line" data-buy="com" href="https://www.amazon.com/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.com</a></div>'
@@ -332,8 +332,8 @@ for b in BOOKS:
     s = SERIES[b['series']]
     f = FMT[b['fmt']]
     fmt_word = 'Kindle eBook' if b['fmt'] == 'ebook' else 'Paperback'
-    title = f'{b["t"]} ({"Coming soon, " if b.get("soon") else ""}{fmt_word}, {b["age"]}) | Hazel & Jasper Books'
-    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon to Kindle.' if b.get('soon') else 'Buy on Amazon.ca or Amazon.com.')
+    title = f'{b["t"]} ({"Coming soon, Kindle & paperback" if b.get("soon") else fmt_word}, {b["age"]}) | Hazel & Jasper Books'
+    desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon on Kindle and in paperback. Watch this space.' if b.get('soon') else 'Buy on Amazon.ca or Amazon.com.')
     series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
     rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
     nextb = BY.get({'trex': 'sea', 'sea': 'sky', 'sky': 'b4', 'b4': 'b5'}.get(b['k'], ''))
@@ -346,7 +346,7 @@ for b in BOOKS:
   <article class="bk">
     <img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover" width="360">
     <div>
-      <span class="pill{"" if b["fmt"] == "ebook" else " print"}">{e(f[1])}</span>
+      <span class="pill{"" if b["fmt"] == "ebook" else " print"}">{"Coming soon on Kindle and in paperback" if b.get("soon") else e(f[1])}</span>
       <h1>{e(b["t"])}</h1>
       <p class="meta">By {e(b["a"])}. {e(b["age"])}.{e(series_line)}</p>
       <p class="lead">{e(b["long"])}</p>

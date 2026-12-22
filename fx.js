@@ -2,6 +2,12 @@
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero=document.querySelector('.hero');if(!hero)return;
+  /* rotate the opening scene every 3 days: forest, reef, bears, ice age */
+  var SC=['forest','reef','bears','iceage'],day=Math.floor(Date.now()/86400000),sc=SC[Math.floor(day/3)%SC.length];
+  if(sc!=='forest'){var hv=document.getElementById('hv'),po=hero.querySelector('.poster');
+    if(po)po.src='/v/'+sc+'.jpg';
+    if(hv){hv.poster='/v/'+sc+'.jpg';var so=hv.querySelector('source');if(so){so.src='/v/'+sc+'.mp4';hv.load();hv.play&&hv.play().catch(function(){})}}}
+  hero.setAttribute('data-scene',sc);
   /* intro plays once per visit */
   var seen=false;try{seen=sessionStorage.getItem('hj-intro')==='1';sessionStorage.setItem('hj-intro','1')}catch(e){}
   if(seen||reduce)document.body.classList.add('seen');

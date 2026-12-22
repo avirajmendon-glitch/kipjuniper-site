@@ -1,6 +1,6 @@
 /* Cookie consent + Meta Pixel. Pixel loads only after "Allow". */
 (function(){
-  var PIXEL='', KEY='hj-consent';
+  var PIXEL='1974929883884634', KEY='hj-consent';
   var box=document.getElementById('consent');
   function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}

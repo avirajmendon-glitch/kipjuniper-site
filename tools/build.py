@@ -120,7 +120,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://gc.zgo.at; img-src 'self' data: https://www.facebook.com https://kipjuniper.goatcounter.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://kipjuniper.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="facebook-domain-verification" content="1trw04qd1jboz5yyhee8byetghc2jv">
 <title>{e(title)}</title>
@@ -142,6 +142,8 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 <link rel="stylesheet" href="/site.css">
 {ld}
 <script src="/consent.js" defer></script>
+<script data-goatcounter="https://kipjuniper.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/track.js" defer></script>
 </head>
 '''
 
@@ -556,6 +558,8 @@ priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com ha
 <p>We only use one optional tool: the Meta Pixel from Meta (Facebook and Instagram). It tells us which of our ads bring visitors to this site, and it lets us show our ads to people who visited. It sets cookies and sends Meta details such as the pages you view and your browser type.</p>
 <p>The Meta Pixel stays off unless you choose "Allow" in the cookie box. You can change your choice any time with "Cookie settings" at the bottom of every page. If you choose "No thanks", nothing is sent to Meta.</p>
 <p>We also remember your cookie choice in your browser's local storage, so we don't ask again on every page.</p>
+<h2>Visit counter (no cookies)</h2>
+<p>We use GoatCounter, a privacy-friendly counter, to see how many people visit, which pages they read, and which buttons (Amazon, Etsy, downloads) they tap. It sets no cookies, doesn't track you across other sites, and stores no personal information, so it doesn't need your permission.</p>
 <h2>Hosting</h2>
 <p>The site is hosted by GitHub Pages, which may keep basic server logs (such as IP address and time of visit) for security. Fonts and images are served from this site, not from other companies.</p>
 <h2>Children</h2>

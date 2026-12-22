@@ -205,6 +205,23 @@ def write(path, text):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(text)
 
 
+FLAG_CA = ('<svg class="flagi" viewBox="0 0 48 24" aria-hidden="true"><rect width="48" height="24" fill="#fff"/>'
+           '<rect width="12" height="24" fill="#D52B1E"/><rect x="36" width="12" height="24" fill="#D52B1E"/>'
+           '<path fill="#D52B1E" d="M24 3l1.6 3.2 2-1-.8 4.4 2.6-2.4.6 1.6 2.6-.4-.8 2.8 1.2.8-4 3.4.4 1.4-4-.6.2 3.6h-1.2l.2-3.6-4 .6.4-1.4-4-3.4 1.2-.8-.8-2.8 2.6.4.6-1.6 2.6 2.4-.8-4.4 2 1z"/></svg>')
+FLAG_US = ('<svg class="flagi" viewBox="0 0 48 24" aria-hidden="true"><rect width="48" height="24" fill="#fff"/>'
+           + ''.join(f'<rect y="{i*24/13*2:.2f}" width="48" height="{24/13:.2f}" fill="#B22234"/>' for i in range(7))
+           + '<rect width="20" height="12.9" fill="#3C3B6E"/>'
+           + ''.join(f'<circle cx="{2.5+x*3.75}" cy="{2.2+y*2.9}" r=".7" fill="#fff"/>' for x in range(5) for y in range(4))
+           + '</svg>')
+
+def stores_html(b, fmt_word):
+    a = b['asin']
+    return (f'<p class="storeq">Where do you live? Pick your Amazon store:</p><div class="stores">'
+            f'<a class="store" data-buy="ca" data-store="ca" href="https://www.amazon.ca/dp/{a}" target="_blank" rel="noopener">{FLAG_CA}'
+            f'<span><b>Canada</b><small>{fmt_word} on Amazon.ca</small></span><i class="rec">Your store</i></a>'
+            f'<a class="store" data-buy="com" data-store="us" href="https://www.amazon.com/dp/{a}" target="_blank" rel="noopener">{FLAG_US}'
+            f'<span><b>USA</b><small>{fmt_word} on Amazon.com</small></span><i class="rec">Your store</i></a></div>')
+
 def buy_html(b, fmt_word):
     if b.get('soon'):
         return (f'<div class="buy"><span class="btn sun" aria-disabled="true">Coming soon: Kindle &amp; paperback</span>'
@@ -212,9 +229,7 @@ def buy_html(b, fmt_word):
                 f'<p class="note">Watch this space: it\'s coming as a Kindle eBook, a paperback, or both. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
     note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon, watch this space."
             if b['fmt'] == 'ebook' else "Printed and shipped by Amazon. Prime shipping where available.")
-    return (f'<div class="buy"><a class="btn sun" data-buy="ca" href="https://www.amazon.ca/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.ca</a>'
-            f'<a class="btn line" data-buy="com" href="https://www.amazon.com/dp/{b["asin"]}" target="_blank" rel="noopener">{fmt_word} on Amazon.com</a></div>'
-            f'<p class="note">{note}</p>')
+    return stores_html(b, fmt_word) + f'<p class="note">{note}</p>'
 
 # ---------------- home ----------------
 shelves = ''.join(f'''
@@ -365,6 +380,7 @@ for b in BOOKS:
   </section>
 </main>
 {footer()}
+<script src="/store.js" defer></script>
 </body>
 </html>
 '''

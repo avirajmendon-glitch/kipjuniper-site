@@ -3,7 +3,7 @@
 @font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
 
-:root{--night:#0E1B33;--night2:#16264A;--mist:#B8C3DE;--sun:#FFC53D;--leaf:#5CC27E;--berry:#F2638C;--sky:#5AB0F0;
+:root{--night:#08303A;--night2:#0B4250;--mist:#C8E6EA;--sun:#FFC53D;--leaf:#5CC27E;--berry:#F2638C;--sky:#5AB0F0;
   --serif:'Fraunces',Georgia,serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -28,7 +28,7 @@ section{padding:88px 0}
 /* hero */
 .hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;overflow:hidden}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,27,51,.94) 0%,rgba(14,27,51,.6) 42%,rgba(14,27,51,0) 72%),linear-gradient(0deg,var(--night) 0%,rgba(14,27,51,0) 22%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,36,30,.82) 0%,rgba(6,36,30,.45) 40%,rgba(6,36,30,0) 68%)}
 .bar{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:20px 40px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 1.25rem var(--serif)}
 .brand img{width:46px;height:46px;border-radius:10px}
@@ -38,10 +38,10 @@ section{padding:88px 0}
 .copy{position:relative;z-index:3;margin-top:auto;padding:0 40px 96px;max-width:700px}
 h1{font-size:clamp(3rem,6.6vw,5.6rem);line-height:.95;margin-bottom:22px;text-wrap:balance}
 .copy p{font-size:1.3rem;color:#D8E0F2;margin:0 0 30px;max-width:34ch}
-.pause{position:absolute;z-index:3;right:28px;bottom:40px;background:rgba(14,27,51,.55);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;font:700 .9rem var(--body);cursor:pointer}
+.pause{position:absolute;z-index:3;right:28px;bottom:40px;background:rgba(8,48,58,.55);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;font:700 .9rem var(--body);cursor:pointer}
 @media (max-width:760px){
   .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,var(--night) 8%,rgba(14,27,51,.75) 45%,rgba(14,27,51,.1) 75%)}
+  .hero::after{background:linear-gradient(0deg,var(--night) 8%,rgba(8,48,58,.75) 45%,rgba(8,48,58,.1) 75%)}
   .bar{padding:16px 20px}.bar nav a.hide-s{display:none}.brand span{display:none}
   .copy{padding:0 22px 84px}.pause{right:16px;bottom:24px}
 }
@@ -78,7 +78,7 @@ h1{font-size:clamp(3rem,6.6vw,5.6rem);line-height:.95;margin-bottom:22px;text-wr
 .free{background:var(--sun);color:var(--night);border-radius:28px;padding:52px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
 .free p{max-width:44ch;margin:14px 0 26px;font-size:1.1rem}
 .free .btn{background:var(--night);color:#fff}
-.free img{width:100%;max-width:300px;justify-self:end;border-radius:14px;transform:rotate(4deg);box-shadow:0 24px 40px -18px rgba(14,27,51,.6)}
+.free img{width:100%;max-width:300px;justify-self:end;border-radius:14px;transform:rotate(4deg);box-shadow:0 24px 40px -18px rgba(8,48,58,.6)}
 @media (max-width:820px){.free{grid-template-columns:1fr;padding:32px}.free img{display:none}}
 
 /* authors */
@@ -157,3 +157,30 @@ a.book{text-decoration:none;color:inherit}
 .store .rec{display:none;position:absolute;top:-12px;right:12px;font-style:normal;font:700 .75rem var(--body);background:var(--sun);color:var(--night);padding:4px 10px;border-radius:999px}
 .store.mine{border-color:var(--sun)}.store.mine .rec{display:block}
 @media (max-width:520px){.stores{grid-template-columns:1fr}}
+
+/* forest & water theme */
+.hero{min-height:min(94vh,860px)}
+.hero video,.hero .poster{object-position:center 45%}
+.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;z-index:2;pointer-events:none}
+.wave path{animation:sway 9s ease-in-out infinite alternate}
+.wave path+path{animation-duration:7s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.under{position:relative;overflow:hidden;background:#0B4250}
+.under>.bgv,.under>.bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.under::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0B4250 0%,rgba(11,66,80,.55) 10%,rgba(6,45,60,.35) 45%,rgba(4,32,44,.75) 100%)}
+.under>.wrap{position:relative;z-index:3}
+.under .series{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:26px 28px 22px;margin-top:34px}
+.under .blurb,.under .who{color:#DDF3F6}
+.under .sub{color:#DDF3F6}
+.bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(255,255,255,.06) 60%);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(30px,-120vh);opacity:0}}
+.swimmer{position:absolute;z-index:2;font-size:0;pointer-events:none;animation:swim 26s linear infinite}
+@keyframes swim{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+@media (prefers-reduced-motion:reduce){.under>.bgv,.hero video{display:none}.bubbles,.swimmer{display:none}}
+.swimmer svg{transform:scaleX(-1);display:block}
+.hero .poster{animation:kb 28s ease-in-out infinite alternate;transform-origin:65% 60%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.hero .poster{animation:none}}
+@media (max-width:760px){.hero .poster,.hero video{object-position:64% 50%}}

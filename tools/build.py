@@ -112,6 +112,10 @@ FMT = {'ebook': ('Kindle eBook', 'Kindle eBook: digital, read on a Kindle, phone
        'print': ('Print book', 'Print book: paperback, shipped to your door', 'Paperback')}
 for b in BOOKS: b['url'] = f'/books/{b["slug"]}/'
 BY = {b['k']: b for b in BOOKS}
+import sys as _s
+_s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); _s.dont_write_bytecode = True
+from freepages import PRINTABLES, PUZZLES, PZ_KEY, BOOK_FREE
+PR = {p['slug']: p for p in PRINTABLES}; PZ = {p['slug']: p for p in PUZZLES}
 import hashlib as _h
 def V(f):
     try: return _h.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),'rb').read()).hexdigest()[:8]
@@ -166,7 +170,8 @@ def footer():
     <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
     <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
     <a href="{ETSY}" target="_blank" rel="noopener">Printables on Etsy</a>
-    <a href="/free-dinosaur-coloring-pages/">Free colouring pages</a>
+    <a href="/free-dinosaur-coloring-pages/">Free coloring pages</a>
+    <a href="/puzzles/">Free dinosaur puzzles</a>
     <a href="/privacy/">Privacy</a>
     <button class="linkbtn" type="button" data-consent-open>Cookie settings</button>
     <small>© 2026 Hazel &amp; Jasper Books, Winnipeg, Canada. As an Amazon author, we earn royalties when you buy our books.</small>
@@ -189,6 +194,18 @@ def book_cards(bs):
     return '<div class="bcards">' + ''.join(
         f'<a class="bcard" href="{b["url"]}"><img src="/c/{b["k"]}.jpg" alt="" loading="lazy" width="200" height="258">'
         f'<span class="bc-fmt">{FMT[b["fmt"]][0]}</span><b>{e(b["t"])}</b><small>{e(b["age"])} · {e(b["a"])}</small><span class="bc-go">See the book</span></a>' for b in bs) + '</div>'
+
+def free_cards(slugs, kind='p'):
+    out = ''
+    for s in slugs:
+        if kind == 'p': x, u, im = PR[s], f'/printables/{s}/', f'/free/{PR[s]["thumb"]}.jpg'
+        else: x, u, im = PZ[s], f'/puzzles/{s}/', None
+        go = 'Print it free' if kind == 'p' else 'Play it free'
+        out += f'<a class="bcard fcard" href="{u}">' + (f'<img src="{im}" alt="{e(x["alt"])}" loading="lazy" width="200" height="258">' if im else '') + f'<b>{e(x["crumb"])}</b><span class="bc-go">{go}</span></a>'
+    return '<div class="bcards fcards">' + out + '</div>'
+
+def secs_html(p):
+    return ''.join(f'<h2>{e(h)}</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in li) + '</ul>' for h, li in p['secs'])
 
 def org_ld():
     return {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
@@ -216,7 +233,14 @@ def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
+_old = os.path.join(ROOT, 'sitemap.xml')
+import re as _re
+LASTMOD = dict(_re.findall(r'<loc>' + SITE + r'([^<]*)</loc><lastmod>([^<]*)', open(_old).read())) if os.path.exists(_old) else {}
+def _core(x): return _re.sub(r'\?v=\w+', '', x)
 def write(path, text):
+    # lastmod moves only when a page's words or links really changed
+    fp = os.path.join(ROOT, path.strip('/'), 'index.html') if path.endswith('/') else None
+    if fp and not (path in LASTMOD and os.path.exists(fp) and _core(open(fp).read()) == _core(text)): LASTMOD[path] = TODAY
     p = os.path.join(ROOT, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(ROOT, path.strip('/'))
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(text)
 
@@ -277,7 +301,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
-    <p>Dinosaur colouring books, activity books and dino chapter books for curious kids 2 to 9.</p>
+    <p>Dinosaur coloring books, activity books and dino chapter books for curious kids 2 to 9.</p>
     <div class="cta"><a class="btn sun" href="#books">Shop the books</a><a class="btn line" href="#free-for-kids">Free fun for kids</a></div>
   </div>
   ''' + ('<button class="pause" id="pz" type="button">Pause video</button>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
@@ -435,6 +459,7 @@ for b in BOOKS:
     rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
     nextb = BY.get({'trex': 'sea', 'sea': 'sky', 'sky': 'b4', 'b4': 'b5'}.get(b['k'], ''))
     nxt = f'<p class="note">Next adventure: <a href="{nextb["url"]}">{e(nextb["t"])}</a></p>' if nextb else ''
+    free_block = (f'<section class="prose tryfree" style="max-width:none;padding:0 0 30px"><h2>Try a free page first</h2>{free_cards(BOOK_FREE[b["k"]])}</section>' if b['k'] in BOOK_FREE else '')
     ld = [org_ld(), book_ld(b), crumbs_ld([('Home', '/'), (s['t'], '/#' + b['series']), (b['t'], b['url'])])]
     page = head(title, desc, b['url'], img=f'{SITE}/c/{b["k"]}.jpg', extra_ld=ld, typ='book') + f'''<body data-book="{b["k"]}">
 {bar()}
@@ -452,6 +477,7 @@ for b in BOOKS:
       {nxt}
     </div>
   </article>
+  {free_block}
   <section class="related" aria-label="More books">
     <h2 style="font-size:2rem">More from {e(s["t"])}</h2>
     <div class="shelf">{"".join(shelf_item(x) for x in rel)}</div>
@@ -467,31 +493,32 @@ for b in BOOKS:
 
 # ---------------- free pages ----------------
 PRINTS = [
- ('t-rex-colouring-page', 't-rex-preview', 'T. rex colouring page', '3-9', 'Ages 3 to 9', 'Colouring', 'Hand control and calm focus', 'A smiling T. rex with ferns and a volcano, from our Explorer Club books.'),
+ ('t-rex-colouring-page', 't-rex-preview', 'T. rex coloring page', '3-9', 'Ages 3 to 9', 'Coloring', 'Hand control and calm focus', 'A smiling T. rex with ferns and a volcano, from our Explorer Club books.'),
  ('dino-trace-the-lines', 'dino-trace-the-lines', 'Trace the dino tracks', '2-4', 'Ages 2 to 4', 'Tracing', 'Pre-writing lines and pencil grip', 'Four dotted paths (straight, waves, zigzag, hills) from a footprint to an egg.'),
- ('dino-colour-by-number', 'dino-colour-by-number', 'Colour by number', '4-6', 'Ages 4 to 6', 'Numbers and colours', 'Number and colour recognition', 'Match each number to its colour to finish a friendly Stegosaurus scene.'),
- ('dino-dot-to-dot', 'dino-dot-to-dot', 'Dino dot-to-dot (1 to 40)', '4-6', 'Ages 4 to 6', 'Counting', 'Counting to 40 in order', 'Join the dots to find the hidden dinosaur, then colour it in.'),
+ ('dino-colour-by-number', 'dino-colour-by-number', 'Dinosaur color by number', '4-6', 'Ages 4 to 6', 'Numbers and colors', 'Number and color recognition', 'Match each number to its color to finish a friendly Stegosaurus scene.'),
+ ('dino-dot-to-dot', 'dino-dot-to-dot', 'Dino dot-to-dot (1 to 40)', '4-6', 'Ages 4 to 6', 'Counting', 'Counting to 40 in order', 'Join the dots to find the hidden dinosaur, then color it in.'),
  ('dino-maze', 'dino-maze', 'Help the baby dino get home', '4-6', 'Ages 4 to 6', 'Maze', 'Planning and patience', 'Find the path from the baby dinosaur to its nest.'),
  ('dino-word-search', 'dino-word-search', 'Dino word search', '6-9', 'Ages 6 to 9', 'Word puzzle', 'Spelling and word spotting', '12 dinosaur words across, down and diagonal. Answer page included.'),
  ('dino-quiz', 'dino-quiz', 'The big dino quiz', '6-9', 'Ages 6 to 9', 'Quiz', 'Reading and real dinosaur facts', '10 picture-free questions with a score box. Answers on page 2.'),
 ]
-cards = ''.join(f"""<article class="pcard" data-age="{a}"><img src="/free/{th}.jpg" alt="{e(ti)} printable preview" loading="lazy" width="275" height="356">
-<div><span class="page-age">{e(al)}</span><h3>{e(ti)}</h3><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
-<a class="btn sun" data-dl="{f}" href="/free/{f}.pdf" download>Download PDF</a>{' <a class="btn line" href="/free-story/">Read it online</a>' if f.startswith('t-rex-tracking') else ''}</div></article>""" for f, th, ti, a, al, ty, sk, de in PRINTS)
+PF = {p['file']: p for p in PRINTABLES}
+cards = ''.join(f"""<article class="pcard" data-age="{a}"><img src="/free/{th}.jpg" alt="{e(PF[f]['alt'])}" loading="lazy" width="275" height="356">
+<div><span class="page-age">{e(al)}</span><h3><a href="/printables/{PF[f]['slug']}/">{e(ti)}</a></h3><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
+<a class="btn sun" data-dl="{f}" href="/free/{f}.pdf" download>Download PDF</a> <a class="more" href="/printables/{PF[f]['slug']}/">Tips and facts</a>{' <a class="btn line" href="/free-story/">Read it online</a>' if f.startswith('t-rex-tracking') else ''}</div></article>""" for f, th, ti, a, al, ty, sk, de in PRINTS)
 free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free printables', '/free-dinosaur-coloring-pages/')]),
   {"@context": "https://schema.org", "@type": "ItemList", "name": "Free dinosaur printables for kids", "itemListElement": [
-    {"@type": "ListItem", "position": i+1, "item": {"@type": "CreativeWork", "name": ti, "isAccessibleForFree": True, "url": f"{SITE}/free/{f}.pdf", "image": f"{SITE}/free/{th}.jpg", "educationalLevel": al, "learningResourceType": ty}}
+    {"@type": "ListItem", "position": i+1, "item": {"@type": "CreativeWork", "name": ti, "isAccessibleForFree": True, "url": f"{SITE}/printables/{PF[f]['slug']}/", "image": f"{SITE}/free/{th}.jpg", "educationalLevel": al, "learningResourceType": ty}}
     for i, (f, th, ti, a, al, ty, sk, de) in enumerate(PRINTS)]}]
 dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'activity', 'bold')]
 free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Hazel & Jasper',
-            'Free printable dinosaur activities for kids 2 to 9: coloring page, tracing, colour by number, dot-to-dot, maze, word search, quiz and a free story. PDFs, no sign-up.',
+            'Free printable dinosaur activities for kids 2 to 9: coloring page, tracing, color by number, dot-to-dot, maze, word search and quiz. PDFs, no sign-up.',
             '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f"""<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Free printables</p>
   <div class="prose" style="max-width:none;padding-bottom:20px">
-    <h1>Free dinosaur printables for kids</h1>
-    <p style="max-width:64ch">Colouring, tracing, counting, mazes, word puzzles and a free story, sorted by age. Every page prints on standard letter paper and needs no email or sign-up. Each one says what it helps your child practise.</p>
+    <h1>Free dinosaur coloring pages and printables</h1>
+    <p style="max-width:64ch">Coloring (or colouring, as we say in Canada), tracing, counting, mazes and word puzzles, sorted by age. Every page prints on standard letter paper and needs no email or sign-up. Each one says what it helps your child practise.</p>
   </div>
   <div class="agefilter" role="group" aria-label="Filter by age">
     <button type="button" aria-pressed="true" data-f="all">All ages</button><button type="button" aria-pressed="false" data-f="2-4">Ages 2 to 4</button><button type="button" aria-pressed="false" data-f="4-6">Ages 4 to 6</button><button type="button" aria-pressed="false" data-f="6-9">Ages 6 to 9</button>
@@ -501,12 +528,12 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
     <h2>How to print</h2>
     <ol><li>Tap Download PDF.</li><li>Open the PDF and choose Print.</li><li>Pick "Fit to page". Use cardstock for markers or paint.</li></ol>
     <h2>Make it a together moment</h2>
-    <p>Sit with them for the first few minutes. Ask what colour the dinosaur should be, count the dots out loud, or take turns reading the story. That's where the bonding happens.</p>
+    <p>Sit with them for the first few minutes. Ask what color the dinosaur should be, count the dots out loud, or take turns reading the story. That's where the bonding happens.</p>
     <h2>Get new free pages by email</h2>
     <p>About once a month, a new printable lands in your inbox. No spam; unsubscribe any time.</p>
     <p><a class="btn sun" href="{FORM_NEWS}" target="_blank" rel="noopener">Sign up for free pages</a> <a class="btn line" href="{FORM_WISH}" target="_blank" rel="noopener">Ask us for a printable</a></p>
     <h2>Want 50 more pages like these?</h2>
-    <p>Our colouring and activity books have dozens more, with a fun fact on every page.</p>
+    <p>Our coloring and activity books have dozens more, with a fun fact on every page.</p>
     {book_cards(dinos)}
   </div>
 </main>
@@ -516,6 +543,42 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
 </html>
 """
 write('/free-dinosaur-coloring-pages/', free)
+
+# ---------------- one page per printable ----------------
+META = {f: (al, ty, sk) for f, th, ti, a, al, ty, sk, de in PRINTS}
+for p in PRINTABLES:
+    al, ty, sk = META[p['file']]; u = f"/printables/{p['slug']}/"; two = p['file'] in ('dino-quiz', 'dino-word-search')
+    im = f"{SITE}/free/{p['thumb']}.jpg"
+    ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free printables', '/free-dinosaur-coloring-pages/'), (p['crumb'], u)]),
+          {"@context": "https://schema.org", "@type": "LearningResource", "name": p['h1'], "description": p['desc'], "url": SITE + u, "image": im,
+           "learningResourceType": ty, "typicalAgeRange": al.replace('Ages ', '').replace(' to ', '-'), "isAccessibleForFree": True, "inLanguage": "en",
+           "publisher": {"@id": SITE + "/#org"}, "encoding": {"@type": "MediaObject", "contentUrl": f"{SITE}/free/{p['file']}.pdf", "encodingFormat": "application/pdf"}}]
+    online = f'<p>Rather play on a screen? Try the <a href="/puzzles/{p["online"]}/">{e(PZ[p["online"]]["h1"][0].lower() + PZ[p["online"]]["h1"][1:])}</a>.</p>' if p.get('online') else ''
+    write(u, head(p['title'], p['desc'], u, img=im, extra_ld=ld) + f"""<body data-book="printable {p['slug']}">
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/free-dinosaur-coloring-pages/">Free printables</a> / {e(p['crumb'])}</p>
+  <article class="onep">
+    <a class="sheet" data-dl="{p['file']}" href="/free/{p['file']}.pdf"><img src="/free/{p['thumb']}.jpg" alt="{e(p['alt'])}" width="510" height="660" fetchpriority="high"></a>
+    <div class="prose">
+      <span class="page-age">{e(al)}</span>
+      <h1>{e(p['h1'])}</h1>
+      <p>{e(p['intro'])}</p>
+      <p><b>Builds:</b> {e(sk[0].lower() + sk[1:])}.</p>
+      <div class="cta"><a class="btn sun" data-dl="{p['file']}" href="/free/{p['file']}.pdf" download>Download the free PDF</a></div>
+      <p class="note">{'2 pages, with answers on page 2' if two else '1 page'}. US letter size; on A4 choose "Fit to page". Free for home and classroom use, with no sign-up.</p>
+    </div>
+  </article>
+  <div class="prose">{secs_html(p)}{online}</div>
+  <section class="prose" style="max-width:none;padding-top:0"><h2>More free dinosaur printables</h2>{free_cards(p['rel'])}
+    <p><a href="/free-dinosaur-coloring-pages/">See all free dinosaur coloring pages and printables</a></p>
+    <h2>Books with more pages like this</h2>{book_cards([BY[k] for k in p['books']])}</section>
+</main>
+{footer()}
+<script src="/printables.js?v={V('printables.js')}" defer></script>
+</body>
+</html>
+""")
 
 # ---------------- free story ----------------
 import json as _j
@@ -571,7 +634,7 @@ priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com ha
 {bar()}
 <main class="wrap"><div class="prose">
 <h1>Privacy and cookies</h1>
-<p>Last updated {TODAY}.</p>
+<p>Last updated 2026-12-22.</p>
 <h2>What this site collects</h2>
 <p>This website does not ask for your name, email or payment details, and it has no accounts or forms. When you buy a book, you buy it on Amazon, and Amazon's own privacy notice applies there.</p>
 <h2>Cookies</h2>
@@ -684,25 +747,28 @@ for s in STORIES:
 def pz(i, idn, title, age, what, body, extra=''):
     return (f'<section class="pzbox" id="{idn}" {extra}><div class="pzhead"><span class="lvl">Level {i}</span><h2>{title}</h2><span class="pzage">Ages {age}</span></div>'
             f'<p class="pwhat">{what}</p>{body}<p class="pinfo" aria-live="polite"></p><div class="pwin" hidden aria-live="polite"></div></section>')
-pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture Puzzle | Hazel & Jasper',
-           'Four free dinosaur puzzles to play online, from easy to tricky: a memory match, a maze, a word search and a sliding picture puzzle. Samples of the puzzles in our activity books.',
+PZBOX = [
+  pz(1, 'pz-memory', 'Memory match', '3+', 'Turn over two cards at a time and find the matching books. Builds memory and focus.',
+      '<div class="mgrid"></div><button type="button" class="btn line small" data-size>Make it harder (6 pairs)</button>', 'data-pairs="3"'),
+  pz(2, 'pz-maze', 'Dino maze', '4+', 'Help the baby dinosaur find its egg. Builds planning and pencil-control skills.',
+      '<canvas width="540" height="540" tabindex="0" aria-label="Maze: move the dinosaur to the egg"></canvas><div class="dpad"><button type="button" data-dir="0,-1" aria-label="Up">▲</button><button type="button" data-dir="-1,0" aria-label="Left">◀</button><button type="button" data-dir="1,0" aria-label="Right">▶</button><button type="button" data-dir="0,1" aria-label="Down">▼</button></div><button type="button" class="btn line small" data-new>New maze</button>'),
+  pz(3, 'pz-words', 'Fossil word search', '6+', 'Find the hidden dinosaur words. They go across, down and diagonally. Builds spelling and reading.',
+      '<div class="wsgrid"></div><ul class="wlist"></ul><button type="button" class="btn line small" data-new>New puzzle</button>'),
+  pz(4, 'pz-slide', 'Sliding picture puzzle', '7+', 'The picture is jumbled! Slide the pieces into the gap to fix it. Builds problem solving and patience.',
+      '<div class="sboard"></div><button type="button" class="btn line small" data-new>Shuffle again</button>', 'data-img="/free/slide-real.jpg"')]
+PZBOX_HUB = [b.replace('</section>', f'<a class="more" href="/puzzles/{p["slug"]}/">{e(p["crumb"])}: tips and full page</a></section>') for b, p in zip(PZBOX, PUZZLES)]
+pzl = head('Free Dinosaur Puzzles for Kids to Play Online | Hazel & Jasper',
+           'Four free dinosaur puzzles to play online, from easy to tricky: a memory match, a maze, a word search and a sliding picture puzzle. No sign-up.',
            '/puzzles/', img=SITE + '/free/slide-real.jpg', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Puzzles', '/puzzles/')])]) + f"""<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Puzzles</p>
-  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Dino puzzles to play</h1>
+  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Free dinosaur puzzles for kids</h1>
   <p>Four free puzzles, from easy to tricky, like the ones in our activity books. Start at Level 1 and work your way up.</p></div>
   <div class="pzgrid">
-  {pz(1, 'pz-memory', 'Memory match', '3+', 'Turn over two cards at a time and find the matching books. Builds memory and focus.',
-      '<div class="mgrid"></div><button type="button" class="btn line small" data-size>Make it harder (6 pairs)</button>', 'data-pairs="3"')}
-  {pz(2, 'pz-maze', 'Dino maze', '4+', 'Help the baby dinosaur find its egg. Builds planning and pencil-control skills.',
-      '<canvas width="540" height="540" tabindex="0" aria-label="Maze: move the dinosaur to the egg"></canvas><div class="dpad"><button type="button" data-dir="0,-1" aria-label="Up">▲</button><button type="button" data-dir="-1,0" aria-label="Left">◀</button><button type="button" data-dir="1,0" aria-label="Right">▶</button><button type="button" data-dir="0,1" aria-label="Down">▼</button></div><button type="button" class="btn line small" data-new>New maze</button>')}
-  {pz(3, 'pz-words', 'Fossil word search', '6+', 'Find the hidden dinosaur words. They go across, down and diagonally. Builds spelling and reading.',
-      '<div class="wsgrid"></div><ul class="wlist"></ul><button type="button" class="btn line small" data-new>New puzzle</button>')}
-  {pz(4, 'pz-slide', 'Sliding picture puzzle', '7+', 'The picture is jumbled! Slide the pieces into the gap to fix it. Builds problem solving and patience.',
-      '<div class="sboard"></div><button type="button" class="btn line small" data-new>Shuffle again</button>', 'data-img="/free/slide-real.jpg"')}
+  {''.join(PZBOX_HUB)}
   </div>
-  <section class="pzmore"><h2>Want more puzzles on paper?</h2><p>Our activity books have mazes, dot-to-dots, word searches and colour-by-number pages.</p>
+  <section class="pzmore"><h2>Want more puzzles on paper?</h2><p>Our activity books have mazes, dot-to-dots, word searches and color-by-number pages.</p>
     <div class="cta"><a class="btn sun" href="{BY['big']['url']}">{e(BY['big']['t'])}</a><a class="btn line" href="{BY['activity']['url']}">{e(BY['activity']['t'])}</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free printables</a></div></section>
 </main>
 {footer()}
@@ -712,22 +778,45 @@ pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture 
 """
 write('/puzzles/', pzl)
 
+for i, p in enumerate(PUZZLES):
+    u = f"/puzzles/{p['slug']}/"; im = SITE + ('/free/slide-real.jpg' if i == 3 else '/thumb.jpg')
+    ld = [org_ld(), crumbs_ld([('Home', '/'), ('Puzzles', '/puzzles/'), (p['crumb'], u)]),
+          {"@context": "https://schema.org", "@type": ["WebPage", "Game"], "name": p['h1'], "description": p['desc'], "url": SITE + u, "isAccessibleForFree": True, "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}]
+    write(u, head(p['title'], p['desc'], u, img=im, extra_ld=ld) + f"""<body data-book="puzzle {p['slug']}">
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/puzzles/">Puzzles</a> / {e(p['crumb'])}</p>
+  <div class="prose" style="padding-bottom:10px"><h1>{e(p['h1'])}</h1><p>{e(p['intro'])}</p></div>
+  <div class="pzgrid onepz">{PZBOX[i]}</div>
+  <div class="prose" style="padding-bottom:0">{secs_html(p)}</div>
+  <section class="prose" style="max-width:none;padding-top:0"><h2>More dinosaur puzzles to play</h2>{free_cards([PZ_KEY[k] for k in p['rel']], 'z')}
+    <h2>Print a puzzle or coloring page</h2>{free_cards(p['prints'])}
+    <h2>Books full of dinosaurs</h2>{book_cards([BY[k] for k in p['books']])}</section>
+</main>
+{footer()}
+<script src="/puzzles.js?v={V('puzzles.js')}" defer></script>
+</body>
+</html>
+""")
+
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/puzzles/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''
     for b in BOOKS:
         if b['url'] == u: img = f'<image:image><image:loc>{SITE}/c/{b["k"]}.jpg</image:loc></image:image>'
-    if u.startswith('/free'): img = f'<image:image><image:loc>{SITE}/free/t-rex-preview.jpg</image:loc></image:image>'
-    sm += f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod>{img}</url>\n'
+    for p in PRINTABLES:
+        if u == f'/printables/{p["slug"]}/': img = f'<image:image><image:loc>{SITE}/free/{p["thumb"]}.jpg</image:loc></image:image>'
+    if u.startswith('/free-dino'): img = f'<image:image><image:loc>{SITE}/free/t-rex-preview.jpg</image:loc></image:image>'
+    sm += f'  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod>{img}</url>\n'
 sm += '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
 llms = '# Hazel & Jasper Books\n\n> Independent children\'s book publisher in Winnipeg, Canada. Dinosaur and animal colouring books, activity books (ages 2 to 8, printed paperbacks) and the Dino-Quest Club dinosaur chapter books (ages 6 to 9, Kindle eBooks). All sold on Amazon.\n\n## Books\n'
 for b in BOOKS:
     llms += f'- [{b["t"]}]({SITE}{b["url"]}): {FMT[b["fmt"]][0]} by {b["a"]}, {b["age"].lower()}. {b["d"]}\n'
-llms += f'\n## Free\n- [Free printable T. rex colouring page]({SITE}/free-dinosaur-coloring-pages/)\n'
+llms += f'\n## Free printables and puzzles\n- [All free dinosaur coloring pages and printables]({SITE}/free-dinosaur-coloring-pages/)\n' + ''.join(f'- [{p["crumb"]}]({SITE}/printables/{p["slug"]}/): {p["desc"]}\n' for p in PRINTABLES) + ''.join(f'- [{p["crumb"]}]({SITE}/puzzles/{p["slug"]}/): {p["desc"]}\n' for p in PUZZLES)
 open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)
 print('built', len(urls), 'pages; pixel', PIXEL_ID or '(none yet)')
 

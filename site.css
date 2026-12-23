@@ -343,3 +343,15 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 
 .rmode button:disabled{opacity:.5;cursor:default}
 .th-dq .spage figcaption{font-size:clamp(1.05rem,1.55vw,1.22rem);line-height:1.6}.th-dq .spage.cover figcaption{font-size:clamp(1.2rem,2vw,1.5rem)}
+
+/* ---- single printable and puzzle pages ---- */
+.onep{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start;margin-top:22px}
+.onep .sheet{display:block;background:#fff;border-radius:14px;padding:14px;box-shadow:0 24px 40px -20px rgba(0,0,0,.7)}
+.onep .sheet img{width:100%;height:auto}.onep .prose{padding:0}.onep h1{font-size:clamp(2rem,3.6vw,3rem)}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),220px))}
+.fcard img{background:#fff;object-fit:contain;border-radius:8px}.fcard .bc-go{margin-top:auto}
+.onepz{grid-template-columns:minmax(0,620px)}
+.more{color:var(--sun);font-weight:700;display:inline-block;padding:8px 2px}.pcard h3 a{text-decoration:none}.pcard h3 a:hover{text-decoration:underline}
+@media (max-width:760px){.onep{grid-template-columns:1fr;gap:22px}.onep .sheet{order:2}.fcards{grid-template-columns:1fr 1fr}}
+/* phone menu: brand on one line, links wrap below, no sideways scroll */
+@media (max-width:760px){.pagebar{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}.pagebar nav{display:flex;flex-wrap:wrap;gap:4px 16px;width:100%;margin:0}.pagebar nav a{margin:0;padding:6px 0;white-space:nowrap;font-size:.95rem}}

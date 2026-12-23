@@ -117,7 +117,7 @@ def V(f):
     try: return _h.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),'rb').read()).hexdigest()[:8]
     except Exception: return '1'
 import json as _jj
-STORIES_LIVE = False  # flip to True after Avi approves
+STORIES_LIVE = True
 STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
 
 def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website'):
@@ -273,7 +273,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
     <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-    <nav aria-label="Main"><a href="#books">Books</a><a href="#free-for-kids">Free for kids</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="/stories/">Free stories</a><a href="#free-for-kids">Free for kids</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
@@ -615,7 +615,7 @@ def story_card(s):
 def stories_grid():
     out=''
     for band in ('little','big'):
-        ss=[s for s in STORIES if s['band']==band]
+        ss=[s for s in STORIES if s['band']==band and s.get('live')]
         if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
     return out
 idx = head('Listen to Free Stories for Kids: Read-Aloud Picture Books | Hazel & Jasper',
@@ -676,6 +676,7 @@ for s in STORIES:
 </body>
 </html>
 """
+    if not s.get('live'): pg = pg.replace('index,follow', 'noindex')
     write(u, pg)
 
 
@@ -712,7 +713,7 @@ pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture 
 write('/puzzles/', pzl)
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/puzzles/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/puzzles/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

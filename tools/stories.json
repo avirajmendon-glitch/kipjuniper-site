@@ -68,7 +68,8 @@
    }
   ],
   "intro": "p00.mp3",
-  "outro": "p11.mp3"
+  "outro": "p11.mp3",
+  "live": true
  },
  {
   "slug": "the-night-of-the-glowing-footprints",
@@ -150,6 +151,7 @@
    }
   ],
   "intro": null,
-  "outro": null
+  "outro": null,
+  "live": false
  }
 ]

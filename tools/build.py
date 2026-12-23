@@ -545,6 +545,32 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
 write('/free-dinosaur-coloring-pages/', free)
 
 # ---------------- one page per printable ----------------
+_sp = json.load(open(os.path.join(ROOT, 'tools', 'story.json')))['paras']
+MEET_JS = f'''
+<script src="/play.js?v={V('play.js')}" defer></script><script src="/adventure.js?v={V('adventure.js')}" defer></script><script src="/store.js?v={V('store.js')}" defer></script>'''
+MEET = {'t-rex-coloring-page': f'''<section class="meet" aria-label="Meet T. rex">
+    <video id="meetv" muted loop playsinline preload="none" poster="/v/dq/b1-trex.jpg" width="540" height="960" aria-label="A friendly young T. rex walks up and says hello"><source src="/v/dq/b1-trex.mp4" type="video/mp4"></video>
+    <div><h2>Meet T. rex</h2><p>He walked all the way here to say hello. Follow his four footprints, and earn an explorer badge at the end.</p>
+      <ol class="trail"><li><a href="#color-it" data-stop="color"><i>1</i>Color him on screen</a></li><li><a href="#measure-it" data-stop="size"><i>2</i>Measure up to him</a></li><li><a href="#read-it" data-stop="story"><i>3</i>Follow his trail in a story</a></li><li><a href="#quiz-it" data-stop="quiz"><i>4</i>Take his quiz</a></li></ol>
+      <p id="trailmsg" class="trailmsg" aria-live="polite">0 of 4 footprints found</p></div>
+  </section>
+  <section class="pbox stop" id="color-it"><h2>1. Color T. rex on screen</h2><p>Pick a color, then tap a part of the picture.</p>
+    <div class="cpal" id="cpal" role="group" aria-label="Colors"></div>
+    <canvas id="ccv" width="1020" height="1188" aria-label="T. rex picture to color"></canvas>
+    <div class="cta" style="margin-top:14px"><button class="btn line" id="cundo" type="button">Undo</button><button class="btn line" id="cclear" type="button">Start again</button><a class="btn sun" id="csave" href="#" download="my-t-rex.png">Save my picture</a></div></section>
+  <section class="pbox stop" id="measure-it"><h2>2. How big is T. rex next to you?</h2><p>A big T. rex was about 12 metres (40 feet) long. Slide to your height.</p>
+    <label class="kidl" for="kidh">My height: <b id="kidlab">110 cm</b></label><input id="kidh" type="range" min="80" max="190" value="110" step="1">
+    <div class="ruler" aria-hidden="true"><div id="kidrow"></div><span>One T. rex, nose to tail</span></div>
+    <p id="kidout" class="kidout" aria-live="polite"></p></section>
+  <section class="pbox stop" id="read-it"><h2>3. Follow a T. rex trail</h2><p>Leo and Maya are helping in Grandpa's attic when something small and round rolls out from under a trunk&hellip;</p>
+    <blockquote class="tale">{''.join(f'<p>{e(x)}</p>' for x in _sp[7:9])}</blockquote>
+    <p id="storyend">That compass is about to send them 66 million years back, onto the trail of a real T. rex.</p>
+    <div class="cta"><a class="btn sun" href="/free-story/">Read the opening free</a><a class="btn line" href="{BY['trex']['url']}">See the storybook</a></div></section>
+  <section class="pbox stop" id="quiz-it"><h2>4. The T. rex quiz</h2><div id="qz-body" data-set="trex"></div></section>
+  <section class="pbox stop badge" id="badge"><img id="badgeimg" src="/v/dq/b1-trex.jpg" alt="" width="150" height="267" loading="lazy">
+    <div><h2 id="badgehead">Your T. rex explorer badge</h2><p id="badgetext">Find all four footprints to unlock it.</p><a class="btn sun" id="badgesave" href="#" download="t-rex-explorer-badge.png" hidden>Save my badge</a></div></section>
+  <section class="nextb"><a href="{BY['real']['url']}"><img src="/c/real.jpg" alt="Dinosaur Coloring Book cover" width="220" height="284" loading="lazy"></a>
+    <div><h2>Ready to meet 50 dinosaurs?</h2><p>{e(BY['real']['t'])} has 50 real dinosaurs to color, each with its name, size and a fun fact. Ages 4 to 8, printed paperback.</p>{stores_html(BY['real'], 'Paperback')}</div></section>'''}
 META = {f: (al, ty, sk) for f, th, ti, a, al, ty, sk, de in PRINTS}
 for p in PRINTABLES:
     al, ty, sk = META[p['file']]; u = f"/printables/{p['slug']}/"; two = p['file'] in ('dino-quiz', 'dino-word-search')
@@ -569,13 +595,14 @@ for p in PRINTABLES:
       <p class="note">{'2 pages, with answers on page 2' if two else '1 page'}. US letter size; on A4 choose "Fit to page". Free for home and classroom use, with no sign-up.</p>
     </div>
   </article>
+  {MEET[p['slug']] if p['slug'] in MEET else ''}
   <div class="prose">{secs_html(p)}{online}</div>
   <section class="prose" style="max-width:none;padding-top:0"><h2>More free dinosaur printables</h2>{free_cards(p['rel'])}
     <p><a href="/free-dinosaur-coloring-pages/">See all free dinosaur coloring pages and printables</a></p>
     <h2>Books with more pages like this</h2>{book_cards([BY[k] for k in p['books']])}</section>
 </main>
 {footer()}
-<script src="/printables.js?v={V('printables.js')}" defer></script>
+<script src="/printables.js?v={V('printables.js')}" defer></script>{MEET_JS if p['slug'] in MEET else ''}
 </body>
 </html>
 """)

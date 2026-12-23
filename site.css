@@ -355,3 +355,22 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 @media (max-width:760px){.onep{grid-template-columns:1fr;gap:22px}.onep .sheet{order:2}.fcards{grid-template-columns:1fr 1fr}}
 /* phone menu: brand on one line, links wrap below, no sideways scroll */
 @media (max-width:760px){.pagebar{flex-wrap:wrap;gap:8px 16px;padding:12px 20px}.pagebar nav{display:flex;flex-wrap:wrap;gap:4px 16px;width:100%;margin:0}.pagebar nav a{margin:0;padding:6px 0;white-space:nowrap;font-size:.95rem}}
+
+/* ---- "Meet the dinosaur" adventure ---- */
+.meet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center;margin:48px 0 28px}
+.meet video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:var(--night2)}
+.meet h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:0 0 10px}.meet p{max-width:52ch}
+.trail{list-style:none;padding:0;margin:20px 0 14px;display:grid;gap:10px;max-width:440px}
+.trail a{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;background:var(--night2);border-radius:14px;padding:10px 14px;min-height:48px}
+.trail a:hover{outline:2px solid var(--sun)}
+.trail i{font:800 1.05rem var(--serif);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--night)}
+.trail .got i{background:var(--leaf)}.trailmsg{font-weight:700;color:var(--sun)}
+.stop{margin:0 0 24px;scroll-margin-top:20px}
+.kidl{display:block;font-size:1.1rem;margin:14px 0 6px}#kidh{width:100%;max-width:560px;height:40px;accent-color:var(--sun)}
+.ruler{max-width:720px;margin:12px 0}.ruler div{display:flex;height:44px;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.ruler i{flex:none;background:var(--leaf);border-right:3px solid var(--night2);border-radius:22px 10px 10px 22px}.ruler span{display:block;border-top:3px solid var(--sun);margin-top:8px;padding-top:4px;color:var(--mist);font-size:.92rem}
+.kidout{font-size:1.2rem}.tale{margin:14px 0;padding:4px 20px;background:#FBF6EA;color:#2B2416;border-radius:14px;font:600 1.12rem/1.65 var(--serif);max-width:64ch}
+.badge{display:flex;gap:24px;align-items:center}.badge img{width:120px;height:120px;object-fit:cover;object-position:50% 38%;border-radius:50%;filter:grayscale(1) brightness(.6);transition:filter .6s;flex:none}
+.badge.won img{filter:none;outline:6px solid var(--sun);outline-offset:4px}.badge [hidden]{display:none}
+.nextb{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;margin:44px 0 10px}.nextb img{border-radius:8px 14px 14px 8px;box-shadow:0 24px 40px -18px rgba(0,0,0,.8)}.nextb h2{font-size:2rem;margin:0 0 8px}
+@media (max-width:760px){.meet{grid-template-columns:1fr;gap:20px}.meet video{max-width:260px;margin:0 auto}.nextb{grid-template-columns:1fr}.nextb img{max-width:180px}.badge{flex-direction:column;align-items:flex-start}}

@@ -21,7 +21,10 @@ if(db)db.innerHTML='<p class="dotw-name">'+d[0]+'</p><p style="color:#C8E6EA;mar
 /* ---- quiz ---- */
 var Q=[['Which dinosaur had three horns?',['Triceratops','Stegosaurus','Diplodocus'],0],['What do we call bones turned to stone?',['Fossils','Crystals','Shells'],0],['Which animals alive today are related to dinosaurs?',['Birds','Cats','Frogs'],0],['Was Pteranodon a dinosaur?',['Yes','No, a flying reptile'],1],['What did Brachiosaurus eat?',['Plants','Fish','Rocks'],0],['How did baby dinosaurs start life?',['From eggs','From seeds','From clouds'],0]];
 var qi=0,score=0,qb=document.getElementById('qz-body');
-function showQ(){if(!qb)return;if(qi>=Q.length){qb.innerHTML='<p class="dotw-name">You scored '+score+' out of '+Q.length+'!</p><p>'+(score===Q.length?'Dino expert! 🦕':'Great try! Want to play again?')+'</p><button class="btn sun" id="qagain" type="button">Play again</button>';document.getElementById('qagain').onclick=function(){qi=0;score=0;showQ()};return}
+function done(n){document.dispatchEvent(new CustomEvent('hj-done',{detail:n}))}
+/* T. rex page has its own questions */
+if(qb&&qb.getAttribute('data-set')==='trex')Q=[['What does "Tyrannosaurus rex" mean?',['Tyrant lizard king','Tiny dancing bird','Green grass eater'],0],['Which animals alive today are the closest family of T. rex?',['Crocodiles','Birds','Lizards'],1],['What did T. rex eat?',['Leaves','Only fish','Meat'],2],['Did T. rex ever meet a Stegosaurus?',['Yes, they were neighbours','No, they lived millions of years apart'],1],['About how long was a big T. rex?',['A bicycle','A school bus','A football field'],1]];
+function showQ(){if(!qb)return;if(qi>=Q.length){done('quiz');qb.innerHTML='<p class="dotw-name">You scored '+score+' out of '+Q.length+'!</p><p>'+(score===Q.length?'Dino expert! 🦕':'Great try! Want to play again?')+'</p><button class="btn sun" id="qagain" type="button">Play again</button>';document.getElementById('qagain').onclick=function(){qi=0;score=0;showQ()};return}
 var q=Q[qi];qb.innerHTML='<p style="color:#C8E6EA;margin:0">Question '+(qi+1)+' of '+Q.length+'</p><p style="font-size:1.15rem;font-weight:700">'+q[0]+'</p>'+q[1].map(function(o,i){return '<button class="qopt" type="button" data-i="'+i+'">'+o+'</button>'}).join('');
 [].forEach.call(qb.querySelectorAll('.qopt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');var ok=i===q[2];if(ok)score++;b.classList.add(ok?'right':'wrong');if(!ok)qb.querySelectorAll('.qopt')[q[2]].classList.add('right');[].forEach.call(qb.querySelectorAll('.qopt'),function(x){x.disabled=true});setTimeout(function(){qi++;showQ()},1100)}})}
 showQ();
@@ -50,7 +53,7 @@ function fill(x,y){if(!mask)return;var s=y*W+x;if(!mask[s]){/* tapped a line: lo
    if((xx>0&&reg[k-1]===1)||(xx<W-1&&reg[k+1]===1)||(yy>0&&reg[k-W]===1)||(yy<H-1&&reg[k+W]===1))add.push(k)}for(var a=0;a<add.length;a++)reg[add[a]]=1}
  var id=px.getImageData(0,0,W,H),p=id.data,c=hex(cur);
  for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++){var k=yy*W+xx;if(reg[k]){p[k*4]=c[0];p[k*4+1]=c[1];p[k*4+2]=c[2]}}
- px.putImageData(id,0,0);hist.push(id);if(hist.length>20)hist.splice(1,1);render()}
+ px.putImageData(id,0,0);done('color');hist.push(id);if(hist.length>20)hist.splice(1,1);render()}
 cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect();fill(Math.floor((e.clientX-r.left)*cv.width/r.width),Math.floor((e.clientY-r.top)*cv.height/r.height))});
 document.getElementById('cundo').onclick=function(){if(hist.length>1){hist.pop();px.putImageData(hist[hist.length-1],0,0);render()}};
 document.getElementById('cclear').onclick=function(){if(hist.length){px.putImageData(hist[0],0,0);hist=[hist[0]];render()}};

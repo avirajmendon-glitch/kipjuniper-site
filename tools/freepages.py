@@ -4,8 +4,8 @@ Facts here must match the actual PDF or puzzle. To add a page: add a dict, then 
 
 PRINTABLES = [
  dict(slug='t-rex-coloring-page', file='t-rex-colouring-page', thumb='t-rex-preview', crumb='T. rex coloring page',
-  title='T. Rex Coloring Page: Free Printable PDF for Kids', h1='T. rex coloring page (free printable)',
-  desc='Free printable T. rex coloring page for kids 3 to 9. A smiling Tyrannosaurus with ferns and a volcano. One-page PDF, no sign-up.',
+  title='T. Rex Coloring Page: Print It, Color Online & Play', h1='T. rex coloring page and dino adventure',
+  desc='Free T. rex coloring page to print or color online, plus a size game, a story and a quiz. Kids 3 to 9 earn an explorer badge. No sign-up.',
   alt='Printable T. rex coloring page: a smiling Tyrannosaurus rex with ferns and a smoking volcano',
   intro='A big, smiling Tyrannosaurus rex stands between leafy ferns while a volcano puffs smoke behind it. The outlines are bold and the body is one large open space, so younger kids can fill it quickly and older kids can add scales, stripes or shadows. It is a free colouring page from the artist behind our Explorer Club books.',
   secs=[('Ideas for coloring it', ['Give the T. rex stripes like a tiger or spots like a leopard. Nobody knows its real colors, so there is no wrong answer.','Use two greens on the ferns, light on the tips and dark near the stem.','Blend red, orange and yellow at the top of the volcano.','Draw what the T. rex is looking at in the empty space on the page.']),

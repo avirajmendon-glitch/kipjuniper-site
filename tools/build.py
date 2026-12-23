@@ -555,7 +555,7 @@ play = head('Dino Fun for Kids: Dino of the Week, Quiz & Online Colouring | Haze
   </section>
   <section class="pbox" style="margin-top:28px"><h2>Colour the T. rex</h2><p class="sub" style="margin:0 0 14px">Pick a colour, then tap a part of the picture to fill it in.</p>
     <div class="cpal" id="cpal" role="group" aria-label="Colours"></div>
-    <canvas id="ccv" width="1020" height="1320" aria-label="T. rex picture to colour"></canvas>
+    <canvas id="ccv" width="1020" height="1188" aria-label="T. rex picture to colour"></canvas>
     <div class="cta" style="margin-top:14px"><button class="btn line" id="cundo" type="button">Undo</button><button class="btn line" id="cclear" type="button">Start again</button><a class="btn sun" id="csave" href="#" download="my-t-rex.png">Save my picture</a></div>
   </section>
 </main>

@@ -31,18 +31,28 @@ var cols=['#E5484D','#FF8A3D','#FFC53D','#5CC27E','#2E9D5B','#5AB0F0','#3B5BDB',
 var cur=cols[3],hist=[],pal=document.getElementById('cpal');
 pal.innerHTML=cols.map(function(c,i){return '<button type="button" style="background:'+c+'" aria-label="colour '+(i+1)+'" aria-pressed="'+(c===cur)+'" data-c="'+c+'"></button>'}).join('');
 pal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');[].forEach.call(pal.children,function(x){x.setAttribute('aria-pressed',x===b)})});
-var img=new Image();img.onload=function(){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);hist=[cx.getImageData(0,0,cv.width,cv.height)]};img.src='/free/t-rex-line.png';
+var W=cv.width,H=cv.height,paint=document.createElement('canvas');paint.width=W;paint.height=H;var px=paint.getContext('2d');
+px.fillStyle='#fff';px.fillRect(0,0,W,H);
+var lines=new Image(),maskImg=new Image(),mask=null,ready=0;
+function render(){cx.clearRect(0,0,W,H);cx.drawImage(paint,0,0);if(lines.complete)cx.drawImage(lines,0,0,W,H)}
+function loaded(){if(++ready<2)return;var m=document.createElement('canvas');m.width=W;m.height=H;var mx=m.getContext('2d');mx.drawImage(maskImg,0,0,W,H);
+ var d=mx.getImageData(0,0,W,H).data;mask=new Uint8Array(W*H);for(var i=0;i<W*H;i++)mask[i]=d[i*4]>128?1:0;hist=[px.getImageData(0,0,W,H)];render()}
+lines.onload=loaded;maskImg.onload=loaded;lines.src='/free/t-rex-lines.png';maskImg.src='/free/t-rex-mask.png';
 function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
-function fill(x,y){var w=cv.width,h=cv.height,id=cx.getImageData(0,0,w,h),p=id.data,i0=(y*w+x)*4;
- var tr=p[i0],tg=p[i0+1],tb=p[i0+2];if(tr+tg+tb<200)return;var c=hex(cur);if(tr===c[0]&&tg===c[1]&&tb===c[2])return;
- var st=[[x,y]],seen=new Uint8Array(w*h);
- function same(i){return Math.abs(p[i]-tr)+Math.abs(p[i+1]-tg)+Math.abs(p[i+2]-tb)<60&&p[i]+p[i+1]+p[i+2]>200}
- while(st.length){var q=st.pop(),qx=q[0],qy=q[1];var lx=qx;while(lx>0&&!seen[qy*w+lx-1]&&same((qy*w+lx-1)*4))lx--;var rx=qx;while(rx<w-1&&!seen[qy*w+rx+1]&&same((qy*w+rx+1)*4))rx++;
-  for(var k=lx;k<=rx;k++){var j=qy*w+k;seen[j]=1;p[j*4]=c[0];p[j*4+1]=c[1];p[j*4+2]=c[2];
-   if(qy>0&&!seen[j-w]&&same((j-w)*4))st.push([k,qy-1]);if(qy<h-1&&!seen[j+w]&&same((j+w)*4))st.push([k,qy+1])}}
- cx.putImageData(id,0,0);hist.push(id);if(hist.length>20)hist.splice(1,1)}
+function fill(x,y){if(!mask)return;var s=y*W+x;if(!mask[s]){/* tapped a line: look nearby for an area */var f=-1;for(var r=1;r<8&&f<0;r++)for(var dy=-r;dy<=r&&f<0;dy++)for(var dx=-r;dx<=r;dx++){var xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W&&yy<H&&mask[yy*W+xx]){f=yy*W+xx;break}}if(f<0)return;s=f}
+ var reg=new Uint8Array(W*H),st=[s],x0=W,x1=0,y0=H,y1=0;reg[s]=1;
+ while(st.length){var q=st.pop(),qx=q%W,qy=(q-qx)/W;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy;
+  if(qx>0&&mask[q-1]&&!reg[q-1]){reg[q-1]=1;st.push(q-1)}if(qx<W-1&&mask[q+1]&&!reg[q+1]){reg[q+1]=1;st.push(q+1)}
+  if(qy>0&&mask[q-W]&&!reg[q-W]){reg[q-W]=1;st.push(q-W)}if(qy<H-1&&mask[q+W]&&!reg[q+W]){reg[q+W]=1;st.push(q+W)}}
+ /* grow the area under the thin lines so no white gaps show */
+ var G=5;x0=Math.max(0,x0-G);x1=Math.min(W-1,x1+G);y0=Math.max(0,y0-G);y1=Math.min(H-1,y1+G);
+ for(var g=0;g<G;g++){var add=[];for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++){var k=yy*W+xx;if(reg[k]||mask[k])continue;
+   if((xx>0&&reg[k-1]===1)||(xx<W-1&&reg[k+1]===1)||(yy>0&&reg[k-W]===1)||(yy<H-1&&reg[k+W]===1))add.push(k)}for(var a=0;a<add.length;a++)reg[add[a]]=1}
+ var id=px.getImageData(0,0,W,H),p=id.data,c=hex(cur);
+ for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++){var k=yy*W+xx;if(reg[k]){p[k*4]=c[0];p[k*4+1]=c[1];p[k*4+2]=c[2]}}
+ px.putImageData(id,0,0);hist.push(id);if(hist.length>20)hist.splice(1,1);render()}
 cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect();fill(Math.floor((e.clientX-r.left)*cv.width/r.width),Math.floor((e.clientY-r.top)*cv.height/r.height))});
-document.getElementById('cundo').onclick=function(){if(hist.length>1){hist.pop();cx.putImageData(hist[hist.length-1],0,0)}};
-document.getElementById('cclear').onclick=function(){if(hist.length){cx.putImageData(hist[0],0,0);hist=[hist[0]]}};
+document.getElementById('cundo').onclick=function(){if(hist.length>1){hist.pop();px.putImageData(hist[hist.length-1],0,0);render()}};
+document.getElementById('cclear').onclick=function(){if(hist.length){px.putImageData(hist[0],0,0);hist=[hist[0]];render()}};
 document.getElementById('csave').addEventListener('click',function(){this.href=cv.toDataURL('image/png')});
 })();

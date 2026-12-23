@@ -112,6 +112,10 @@ FMT = {'ebook': ('Kindle eBook', 'Kindle eBook: digital, read on a Kindle, phone
        'print': ('Print book', 'Print book: paperback, shipped to your door', 'Paperback')}
 for b in BOOKS: b['url'] = f'/books/{b["slug"]}/'
 BY = {b['k']: b for b in BOOKS}
+import hashlib as _h
+def V(f):
+    try: return _h.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),'rb').read()).hexdigest()[:8]
+    except Exception: return '1'
 import json as _jj
 STORIES_LIVE = False  # flip to True after Avi approves
 STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
@@ -142,11 +146,11 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 <link rel="icon" href="/favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v={V('site.css')}">
 {ld}
-<script src="/consent.js" defer></script>
+<script src="/consent.js?v={V('consent.js')}" defer></script>
 <script data-goatcounter="https://kipjuniper.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/track.js" defer></script>
+<script src="/track.js?v={V('track.js')}" defer></script>
 </head>
 '''
 
@@ -412,8 +416,8 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 </section>
 </main>
 {footer()}
-<script src="/app.js" defer></script>
-<script src="/fx.js" defer></script>
+<script src="/app.js?v={V('app.js')}" defer></script>
+<script src="/fx.js?v={V('fx.js')}" defer></script>
 </body>
 </html>
 '''
@@ -455,7 +459,7 @@ for b in BOOKS:
   </section>
 </main>
 {footer()}
-<script src="/store.js" defer></script>
+<script src="/store.js?v={V('store.js')}" defer></script>
 </body>
 </html>
 '''
@@ -508,7 +512,7 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
   </div>
 </main>
 {footer()}
-<script src="/printables.js" defer></script>
+<script src="/printables.js?v={V('printables.js')}" defer></script>
 </body>
 </html>
 """
@@ -557,7 +561,7 @@ play = head('Dino Fun for Kids: Dino of the Week, Quiz & Online Colouring | Haze
   </section>
 </main>
 {footer()}
-<script src="/play.js" defer></script>
+<script src="/play.js?v={V('play.js')}" defer></script>
 </body>
 </html>
 """
@@ -669,7 +673,7 @@ for s in STORIES:
   </section>
 </main>
 {footer()}
-<script src="/reader.js" defer></script>
+<script src="/reader.js?v={V('reader.js')}" defer></script>
 </body>
 </html>
 """
@@ -702,7 +706,7 @@ pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture 
     <div class="cta"><a class="btn sun" href="{BY['big']['url']}">{e(BY['big']['t'])}</a><a class="btn line" href="{BY['activity']['url']}">{e(BY['activity']['t'])}</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free printables</a></div></section>
 </main>
 {footer()}
-<script src="/puzzles.js" defer></script>
+<script src="/puzzles.js?v={V('puzzles.js')}" defer></script>
 </body>
 </html>
 """

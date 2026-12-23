@@ -69,5 +69,87 @@
   ],
   "intro": "p00.mp3",
   "outro": "p11.mp3"
+ },
+ {
+  "slug": "the-night-of-the-glowing-footprints",
+  "title": "The Night of the Glowing Footprints",
+  "author": "Jasper Fernley",
+  "series": "dq",
+  "seriesname": "A Dino-Quest Club adventure",
+  "age": "6 to 9",
+  "band": "big",
+  "mins": 7,
+  "blurb": "On a camping trip in the Montana badlands, Leo and Maya follow glowing three-toed footprints back 66 million years, spot Triceratops and a T. rex, and help a lost baby Edmontosaurus find its herd.",
+  "lesson": "Real explorers stay calm, look closely and help others.",
+  "talk": [
+   "Which dinosaur would you most like to see from a safe hiding spot, and why?",
+   "How did Maya work out a way to help the baby Edmontosaurus?",
+   "What would you draw in your own field notebook?"
+  ],
+  "endbook": "trex",
+  "pages": [
+   {
+    "img": "a01.jpg",
+    "text": "The sun dipped below the rugged hills of the Montana badlands, casting warm orange shadows across the dusty campsite. Eight-year-old Leo adjusted his olive-green explorer vest and pulled out his brass magnifying glass. Beside him, his nine-year-old cousin Maya checked the small compass on her backpack. While Grandpa tended the camp stove, the children wandered down toward the riverbank to look for smooth stones. Suddenly, Leo gasped and pointed his flashlight at the dark river mud. Glowing with a soft blue shimmer were three giant three-toed tracks.",
+    "fact": "The Montana badlands are famous for holding millions of years of hidden fossil history.",
+    "audio": null
+   },
+   {
+    "img": "a02.jpg",
+    "text": "Maya stepped closer, the needle on her compass spinning in wild, glowing circles. Leo quickly sketched the strange shape into his spiral field notebook. As they followed the glowing path into the thick mist along the river, the air suddenly grew warm and humid. Tall pine trees vanished, replaced by giant flowering plants and towering leafy ferns. They had stepped straight back sixty-six million years into the Late Cretaceous period.",
+    "fact": "During this ancient time, the badlands were damp floodplains bursting with rich green life.",
+    "audio": null
+   },
+   {
+    "img": "a03.jpg",
+    "text": "The children crept silently toward the edge of a wide, shimmering river. Through the cool night mist, heavy shadows moved gently along the water's edge. A whole herd of massive Triceratops lowered their large heads to drink peacefully in the moonlight. Leo held his breath as a sturdy mother dinosaur nudged her small calf toward the shore.",
+    "fact": "Triceratops had three sharp facial horns and a broad bony frill to protect its neck.",
+    "audio": null
+   },
+   {
+    "img": "a04.jpg",
+    "text": "Heavy, rhythmic thumps suddenly echoed through the earth beneath their boots. Leo placed a thumb on his lips, signaling to Maya that they must stay completely still. A towering silhouette stepped out from the tall conifers in the distance, sniffing the fresh night air. The gigantic Tyrannosaurus rex walked with steady, heavy strides past the ferns without noticing the small explorers.",
+    "fact": "A Tyrannosaurus rex possessed an extraordinary sense of smell that could track animals from miles away.",
+    "audio": null
+   },
+   {
+    "img": "a05.jpg",
+    "text": "Once the giant predator disappeared into the night, a soft, low whistle echoed from a nearby grove. Maya peeked around a mossy rock and spotted a small dinosaur huddled alone under a fallen tree trunk. The young creature had a long tail and a broad, flat beak like a duck. Maya reached out her hand slowly, offering a friendly, calm smile.",
+    "fact": "Edmontosaurus was a duck-billed dinosaur that used its wide beak to strip tasty leaves from branches.",
+    "audio": null
+   },
+   {
+    "img": "a06.jpg",
+    "text": "Leo knelt beside Maya and flipped through his field notebook to find a matching sketch. The little duck-billed dinosaur had clearly wandered away from its group when the big carnivore passed by. Leo knew that this young plant-eater could not survive out in the wild all by itself. He gently pointed toward the distant valley where deeper duck-bill sounds vibrated through the trees.",
+    "fact": "Hadrosaurs like Edmontosaurus were social gentle giants that lived together in herds for safety.",
+    "audio": null
+   },
+   {
+    "img": "a07.jpg",
+    "text": "Maya remembered that duck-billed dinosaurs used sound to keep track of one another. She cupped her hands around her mouth and made a deep, low booming call that echoed through the misty valley. Leo watched through his magnifying glass as the leaves in the distant tree canopy began to shake. The little dinosaur perked up its ears and made a happy whistle back.",
+    "fact": "Scientists believe duck-billed dinosaurs used hollow head crests and air sacs to project loud calls over long distances.",
+    "audio": null
+   },
+   {
+    "img": "a08.jpg",
+    "text": "Low, booming trumpet calls answered Maya’s noise from across the misty meadow. Out from the ancient forest walked a large family of adult Edmontosaurus, calling warmly to their lost young one. The little dinosaur happily trotted over, snuggling against its mother's front leg. Leo smiled as the herd gathered safely together under the warm sky.",
+    "fact": "Edmontosaurus could walk on both two legs and four legs to travel easily across the landscape.",
+    "audio": null
+   },
+   {
+    "img": "a09.jpg",
+    "text": "Golden morning sunbeams broke through the ancient trees, illuminating the ground around the children's boots. The glowing three-toed footprints on the damp earth began to shimmer and fade in the bright morning light. Maya checked her compass as its needle settled back to point steady north. Holding hands, Leo and Maya stepped back onto the sparkling path before it disappeared completely.",
+    "fact": "Over millions of years, muddy animal footprints can turn into solid stone trace fossils under high pressure.",
+    "audio": null
+   },
+   {
+    "img": "a10.jpg",
+    "text": "With a soft rustle of wind, the dense prehistoric jungle faded into the dusty hills of the modern Montana badlands. Grandpa was kneeling nearby near a rocky ridge, carefully tapping a stone with his small rock hammer. He waved Leo and Maya over to show them a distinct three-toed shape carved permanently into the gray rock face. Leo opened his field notebook with a big grin, ready to record their amazing discovery.",
+    "fact": "Paleontologists study real trace fossils to understand how ancient dinosaurs walked, ran, and lived together.",
+    "audio": null
+   }
+  ],
+  "intro": null,
+  "outro": null
  }
 ]

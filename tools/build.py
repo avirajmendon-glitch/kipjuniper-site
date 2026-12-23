@@ -295,7 +295,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
       <a class="fkc" href="/free-dinosaur-coloring-pages/" style="--c:var(--sun)"><span class="fki" aria-hidden="true">🖨️</span><b>Free printables</b><small>Colouring, mazes, dot-to-dot and a quiz, sorted by age</small><span class="fkgo">Print now</span></a>
       <a class="fkc" href="/puzzles/" style="--c:var(--leaf)"><span class="fki" aria-hidden="true">🧩</span><b>Dino puzzles</b><small>4 puzzles to play online, from easy to tricky</small><span class="fkgo">Play now</span></a>
       <a class="fkc" href="/play/" style="--c:var(--sky)"><span class="fki" aria-hidden="true">🎨</span><b>Colour online</b><small>Colour a T. rex on screen, plus a dino of the week</small><span class="fkgo">Start colouring</span></a>
-      <a class="fkc" href="/free-story/" style="--c:var(--mist)"><span class="fki" aria-hidden="true">📖</span><b>Free chapter</b><small>Read Chapter 1 of The T-Rex Tracking Trail (ages 6 to 9)</small><span class="fkgo">Read it</span></a>
+      <a class="fkc" href="/free-story/" style="--c:var(--mist)"><span class="fki" aria-hidden="true">📖</span><b>Sneak peek</b><small>Read the opening of The T-Rex Tracking Trail (ages 6 to 9)</small><span class="fkgo">Read it</span></a>
     </div>
   </div>
 </section>
@@ -474,7 +474,6 @@ PRINTS = [
  ('dino-maze', 'dino-maze', 'Help the baby dino get home', '4-6', 'Ages 4 to 6', 'Maze', 'Planning and patience', 'Find the path from the baby dinosaur to its nest.'),
  ('dino-word-search', 'dino-word-search', 'Dino word search', '6-9', 'Ages 6 to 9', 'Word puzzle', 'Spelling and word spotting', '12 dinosaur words across, down and diagonal. Answer page included.'),
  ('dino-quiz', 'dino-quiz', 'The big dino quiz', '6-9', 'Ages 6 to 9', 'Quiz', 'Reading and real dinosaur facts', '10 picture-free questions with a score box. Answers on page 2.'),
- ('t-rex-tracking-trail-chapter-1', 't-rex-tracking-trail-chapter-1', 'Free story: Chapter 1 of The T-Rex Tracking Trail', '6-9', 'Ages 6 to 9', 'Story', 'Reading together at bedtime', 'Read the start of Leo and Maya\'s first Dino-Quest adventure.'),
 ]
 cards = ''.join(f"""<article class="pcard" data-age="{a}"><img src="/free/{th}.jpg" alt="{e(ti)} printable preview" loading="lazy" width="275" height="356">
 <div><span class="page-age">{e(al)}</span><h3>{e(ti)}</h3><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
@@ -522,18 +521,18 @@ write('/free-dinosaur-coloring-pages/', free)
 import json as _j
 _st = _j.load(open('/home/claude/story.json')) if os.path.exists('/home/claude/story.json') else _j.load(open(os.path.join(ROOT, 'tools', 'story.json')))
 story_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free story', '/free-story/')]), {"@context": "https://schema.org", "@type": "Chapter", "name": _st['title'], "isPartOf": {"@type": "Book", "name": "The T-Rex Tracking Trail", "url": SITE + BY['trex']['url']}, "author": {"@type": "Person", "name": "Jasper Fernley"}, "isAccessibleForFree": True}]
-story = head('Free Dinosaur Story for Kids: The T-Rex Tracking Trail, Chapter 1 | Hazel & Jasper',
-             'Read the first chapter of The T-Rex Tracking Trail free: Leo and Maya find a glowing fossil compass in Grandpa\'s attic. A dinosaur chapter book for ages 6 to 9.',
+story = head('Free Dinosaur Story Sample for Kids: The T-Rex Tracking Trail | Hazel & Jasper',
+             'Read the opening of The T-Rex Tracking Trail free: Leo and Maya find a glowing fossil compass in Grandpa\'s attic. A dinosaur chapter book for ages 6 to 9.',
              '/free-story/', img=SITE + '/c/trex.jpg', extra_ld=story_ld) + f"""<body data-book="trex">
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Free story</p>
   <article class="prose story">
-    <p class="page-age">Free sample · The Dino-Quest Club, Book 1 · Ages 6 to 9</p>
+    <p class="page-age">Free sneak peek · The Dino-Quest Club, Book 1 · Ages 6 to 9</p>
     <h1>{e(_st['title'])}</h1>
-    {''.join(f'<p>{e(x)}</p>' for x in _st['paras'])}
-    <p class="tbc">To be continued…</p>
-    <div class="cta"><a class="btn sun" href="{BY['trex']['url']}">Keep reading: get the Kindle book</a><a class="btn line" href="/free/t-rex-tracking-trail-chapter-1.pdf" download>Download this chapter (PDF)</a></div>
+    {''.join(f'<p>{e(x)}</p>' for x in _st['paras'][:7])}
+    <p class="tbc">What will Leo and Maya find in Grandpa's trunk? Read the rest of the free sample on Amazon…</p>
+    <div class="cta"><a class="btn sun" href="https://www.amazon.com/dp/{BY['trex']['asin']}" target="_blank" rel="noopener" data-buy="com">Read the free sample on Amazon</a><a class="btn line" href="{BY['trex']['url']}">About the book</a></div>
   </article>
 </main>
 {footer()}
@@ -638,7 +637,7 @@ write('/stories/', idx)
 for s in STORIES:
     eb = BY[s['endbook']]
     u = '/stories/' + s['slug'] + '/'
-    pages = ''.join(f'<figure class="spage" data-a="{u}{p["audio"]}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
+    pages = ''.join(f'<figure class="spage" data-a="{(u + p['audio']) if p.get('audio') else ''}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
     ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/'), (s['title'], u)]),
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
@@ -648,7 +647,7 @@ for s in STORIES:
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Free stories</a> / {e(s['title'])}</p>
-  <section class="reader th-{s['series']}" id="reader" data-intro="{u}{s['intro']}" data-outro="{u}{s['outro']}">
+  <section class="reader th-{s['series']}" id="reader" data-intro="{(u + s['intro']) if s.get('intro') else ''}" data-outro="{(u + s['outro']) if s.get('outro') else ''}">
     <div class="rhead"><p class="page-age">{e(s['seriesname'])} · Ages {s['age']} · by {e(s['author'])}</p><h1>{e(s['title'])}</h1></div>
     <div class="rmode" role="group" aria-label="How do you want to enjoy the story?">
       <button type="button" class="on" data-mode="listen" aria-pressed="true">🔊 Read it to me</button>

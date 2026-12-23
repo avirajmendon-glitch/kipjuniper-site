@@ -77,5 +77,10 @@
     if (m === 'self') { setPlaying(false); au.pause(); clearTimeout(timer); track('story-self-read: ' + document.body.getAttribute('data-book')); }
   }
   modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  var hasAudio = pages.some(function (p, k) { return !!src(k); });
+  if (!hasAudio) {
+    var lb = R.querySelector('[data-mode="listen"]'); lb.disabled = true; lb.textContent = '🔊 Narration coming soon';
+    setMode('self'); playBtn.hidden = true;
+  }
   show(0);
 })();

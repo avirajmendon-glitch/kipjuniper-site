@@ -340,3 +340,6 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 .bc-fmt{font:700 .75rem var(--body);color:var(--sun)}
 .bc-go{margin-top:auto;padding-top:8px;color:var(--sun);font-weight:700;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.fkc{transition:none}}
+
+.rmode button:disabled{opacity:.5;cursor:default}
+.th-dq .spage figcaption{font-size:clamp(1.05rem,1.55vw,1.22rem);line-height:1.6}.th-dq .spage.cover figcaption{font-size:clamp(1.2rem,2vw,1.5rem)}

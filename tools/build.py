@@ -153,7 +153,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 def bar():
     return f'''<header class="pagebar">
   <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-  <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/">Dino fun</a></nav>
+  <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/puzzles/">Puzzles</a><a href="/play/">Dino fun</a></nav>
 </header>'''
 
 def footer():
@@ -631,24 +631,24 @@ write('/stories/', idx)
 for s in STORIES:
     eb = BY[s['endbook']]
     u = '/stories/' + s['slug'] + '/'
-    pages = ''.join(f'<figure class="spage" data-a="{u}{p["audio"]}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
+    pages = ''.join(f'<figure class="spage" data-a="{u}{p["audio"]}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
     ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/'), (s['title'], u)]),
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
            "inLanguage": "en", "image": SITE + u + 'cover.jpg', "url": SITE + u, "abstract": s['blurb']}]
     pg = head(f"{s['title']}: Free Read-Aloud Story, Ages {s['age']} | Hazel & Jasper",
-              s['blurb'] + ' Listen free, or read it together.', u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}">
+              s['blurb'] + ' Listen free, or read it together.', u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}" class="{s['series']}">
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Free stories</a> / {e(s['title'])}</p>
-  <section class="reader" id="reader" data-intro="{u}{s['intro']}" data-outro="{u}{s['outro']}">
+  <section class="reader th-{s['series']}" id="reader" data-intro="{u}{s['intro']}" data-outro="{u}{s['outro']}">
     <div class="rhead"><p class="page-age">{e(s['seriesname'])} · Ages {s['age']} · by {e(s['author'])}</p><h1>{e(s['title'])}</h1></div>
     <div class="rmode" role="group" aria-label="How do you want to enjoy the story?">
       <button type="button" class="on" data-mode="listen" aria-pressed="true">🔊 Read it to me</button>
       <button type="button" data-mode="self" aria-pressed="false">📖 I'll read it</button>
     </div>
     <div class="book">
-      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}: Kip the fox, Dot the little dinosaur and Juniper the bunny by a lake" width="640" height="853"><figcaption><b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
+      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="640" height="853"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
       {pages}
       <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
         <div class="talk"><b>Talk about it together</b><ul>{''.join(f'<li>{e(q)}</li>' for q in s['talk'])}</ul></div>
@@ -672,8 +672,41 @@ for s in STORIES:
 """
     write(u, pg)
 
+
+# ---------------- puzzles ----------------
+def pz(i, idn, title, age, what, body, extra=''):
+    return (f'<section class="pzbox" id="{idn}" {extra}><div class="pzhead"><span class="lvl">Level {i}</span><h2>{title}</h2><span class="pzage">Ages {age}</span></div>'
+            f'<p class="pwhat">{what}</p>{body}<p class="pinfo" aria-live="polite"></p><div class="pwin" hidden aria-live="polite"></div></section>')
+pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture Puzzle | Hazel & Jasper',
+           'Four free dinosaur puzzles to play online, from easy to tricky: a memory match, a maze, a word search and a sliding picture puzzle. Samples of the puzzles in our activity books.',
+           '/puzzles/', img=SITE + '/free/slide-real.jpg', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Puzzles', '/puzzles/')])]) + f"""<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Puzzles</p>
+  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Dino puzzles to play</h1>
+  <p>Four free puzzles, from easy to tricky, like the ones in our activity books. Start at Level 1 and work your way up.</p></div>
+  <div class="pzgrid">
+  {pz(1, 'pz-memory', 'Memory match', '3+', 'Turn over two cards at a time and find the matching books. Builds memory and focus.',
+      '<div class="mgrid"></div><button type="button" class="btn line small" data-size>Make it harder (6 pairs)</button>', 'data-pairs="3"')}
+  {pz(2, 'pz-maze', 'Dino maze', '4+', 'Help the baby dinosaur find its egg. Builds planning and pencil-control skills.',
+      '<canvas width="540" height="540" tabindex="0" aria-label="Maze: move the dinosaur to the egg"></canvas><div class="dpad"><button type="button" data-dir="0,-1" aria-label="Up">▲</button><button type="button" data-dir="-1,0" aria-label="Left">◀</button><button type="button" data-dir="1,0" aria-label="Right">▶</button><button type="button" data-dir="0,1" aria-label="Down">▼</button></div><button type="button" class="btn line small" data-new>New maze</button>')}
+  {pz(3, 'pz-words', 'Fossil word search', '6+', 'Find the hidden dinosaur words. They go across, down and diagonally. Builds spelling and reading.',
+      '<div class="wgrid"></div><ul class="wlist"></ul><button type="button" class="btn line small" data-new>New puzzle</button>')}
+  {pz(4, 'pz-slide', 'Sliding picture puzzle', '7+', 'The picture is jumbled! Slide the pieces into the gap to fix it. Builds problem solving and patience.',
+      '<div class="sboard"></div><button type="button" class="btn line small" data-new>Shuffle again</button>', 'data-img="/free/slide-real.jpg"')}
+  </div>
+  <section class="pzmore"><h2>Want more puzzles on paper?</h2><p>Our activity books have mazes, dot-to-dots, word searches and colour-by-number pages.</p>
+    <div class="cta"><a class="btn sun" href="{BY['big']['url']}">{e(BY['big']['t'])}</a><a class="btn line" href="{BY['activity']['url']}">{e(BY['activity']['t'])}</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free printables</a></div></section>
+</main>
+{footer()}
+<script src="/puzzles.js" defer></script>
+</body>
+</html>
+"""
+write('/puzzles/', pzl)
+
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/puzzles/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

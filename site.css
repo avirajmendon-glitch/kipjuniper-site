@@ -275,13 +275,13 @@ a.book{text-decoration:none;color:inherit}
 .endbook img{width:84px;height:auto;border-radius:8px}.endbook span{display:flex;flex-direction:column}.endbook b{font:800 1.1rem var(--serif);color:var(--sun)}.endbook small{color:var(--mist)}
 .endp .cta{justify-content:center}.endp .btn.line{color:var(--night);border-color:var(--night)}
 .rctl{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px}
-.rbtn{width:52px;height:52px;border-radius:50%;border:2px solid var(--mist);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}
+.rbtn{min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--mist);background:transparent;color:#fff;font:700 1.02rem var(--body);cursor:pointer}.rbtn.rnext{background:var(--mist);color:var(--night)}.rbtn:disabled{opacity:.35;cursor:default}
 .rplay{width:76px;height:76px;border-radius:50%;border:0;background:var(--sun);color:var(--night);font-size:1.7rem;cursor:pointer;box-shadow:0 8px 24px rgba(255,197,61,.35)}
 .selfmode .rplay{background:var(--night2);color:var(--mist);box-shadow:none}
-.rcount{min-width:110px;color:var(--mist);font-weight:700}
+.rcount{text-align:center;color:var(--mist);font-weight:700;margin:0 0 6px}
 .rdots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}.rdots i{width:8px;height:8px;border-radius:50%;background:#2D6370}.rdots i.on{background:var(--sun)}
 .rtip{text-align:center;color:var(--mist);font-size:.9rem;max-width:620px;margin:0 auto}
 .storyband{background:var(--night2);border-radius:26px;padding:30px clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:center}
 .storyband img{width:100%;border-radius:16px}
-@media (max-width:760px){.spage.on{grid-template-columns:1fr}.spage img{max-height:none;aspect-ratio:auto}.spage figcaption{padding:20px 20px 34px}.storyband{grid-template-columns:1fr}.rcount{min-width:0;font-size:.9rem}.rctl{gap:10px}.rbtn{width:46px;height:46px}.rplay{width:66px;height:66px}}
+@media (max-width:760px){.spage.on{grid-template-columns:1fr}.spage img{max-height:none;aspect-ratio:auto}.spage figcaption{padding:20px 20px 34px}.storyband{grid-template-columns:1fr}.rctl{gap:8px}.rbtn{min-height:48px;padding:0 14px;font-size:.95rem}.rplay{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){.spage.on{animation:none}.scard{transition:none}}

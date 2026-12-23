@@ -318,7 +318,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 {'' if not STORIES_LIVE else ''}<section id="stories"{'' if STORIES_LIVE else ' hidden'}>
   <div class="wrap">
     <div class="storyband">
-      <div><h2>Listen to free stories</h2>
+      <div><h2>Listen to free stories for kids</h2>
         <p class="sub">Short picture-book stories with our characters, read aloud while the pages turn. Or press <b>I'll read it</b> and be the storyteller yourself.</p>
         <div class="cta"><a class="btn sun" href="/stories/{STORIES[0]['slug']}/">▶ Play “{e(STORIES[0]['title'])}”</a><a class="btn line" href="/stories/">All free stories</a></div></div>
       <a href="/stories/{STORIES[0]['slug']}/"><img src="/stories/{STORIES[0]['slug']}/cover.jpg" alt="Cover of {e(STORIES[0]['title'])}" loading="lazy" width="640" height="853"></a>
@@ -612,14 +612,14 @@ def stories_grid():
         ss=[s for s in STORIES if s['band']==band]
         if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
     return out
-idx = head('Free Read-Aloud Stories for Kids: Listen or Read Together | Hazel & Jasper',
+idx = head('Listen to Free Stories for Kids: Read-Aloud Picture Books | Hazel & Jasper',
            'Free illustrated bedtime stories for kids aged 3 to 9. Press play to hear the story read aloud, or turn the sound off and read it to your child yourself.',
            '/stories/', img=SITE + '/stories/' + STORIES[0]['slug'] + '/cover.jpg',
            extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/')])]) + f"""<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Free stories</p>
-  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Listen to free stories</h1>
+  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Listen to free stories for kids</h1>
   <p>Short picture-book stories with our characters. Press play and the story is read aloud as the pages turn, or switch to <b>I'll read it</b> and read it to your child yourself. Free, no sign-up.</p></div>
   {stories_grid()}
 </main>
@@ -656,11 +656,11 @@ for s in STORIES:
         <div class="cta"><button class="btn line" type="button" data-again>Read it again</button><a class="btn sun" href="/stories/">More free stories</a></div></div></figure>
     </div>
     <div class="rctl">
-      <button type="button" class="rbtn" data-prev aria-label="Previous page">◀</button>
+      <button type="button" class="rbtn" data-prev>◀ Back</button>
       <button type="button" class="rplay" data-play aria-label="Play">▶</button>
-      <button type="button" class="rbtn" data-next aria-label="Next page">▶</button>
-      <span class="rcount" aria-live="polite"></span>
-    </div>
+      <button type="button" class="rbtn rnext" data-next>Next page ▶</button>
+      </div>
+    <p class="rcount" aria-live="polite"></p>
     <div class="rdots" aria-hidden="true"></div>
     <p class="rtip">Tip: tap the picture or use the arrow keys to turn pages. In "I'll read it" mode there's no sound, so you can be the storyteller.</p>
   </section>

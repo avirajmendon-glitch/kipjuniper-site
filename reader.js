@@ -22,6 +22,8 @@
     pages.forEach(function (p, n) { p.classList.toggle('on', n === i); p.setAttribute('aria-hidden', n === i ? 'false' : 'true'); });
     dotEls.forEach(function (d, n) { d.classList.toggle('on', n === i); });
     count.textContent = i === 0 ? 'Cover' : i === last ? 'The end' : 'Page ' + i + ' of ' + (last - 1);
+    R.querySelector('[data-prev]').disabled = i === 0; R.querySelector('[data-next]').disabled = i === last;
+    R.querySelector('[data-next]').textContent = i === 0 ? 'Open the book ▶' : 'Next page ▶';
     var nx = pages[i + 1] && pages[i + 1].querySelector('img'); if (nx) nx.loading = 'eager';
     if (i === last) track('story-finished: ' + document.body.getAttribute('data-book'));
   }

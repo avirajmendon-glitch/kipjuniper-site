@@ -116,14 +116,14 @@
         }
       });
       var AB = 'ABCDEFGHIJKLMNOPRSTUVWY'; grid = grid.map(function (c) { return c || AB[Math.floor(Math.random() * AB.length)]; });
-      var g = $('.wgrid', S); g.innerHTML = ''; g.style.gridTemplateColumns = 'repeat(' + G + ',1fr)';
+      var g = $('.wsgrid', S); g.innerHTML = ''; g.style.gridTemplateColumns = 'repeat(' + G + ',1fr)';
       grid.forEach(function (c, id) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.setAttribute('data-id', id); b.onclick = function () { pick(id, b); }; g.appendChild(b); });
       $('.wlist', S).innerHTML = placed.map(function (p) { return '<li data-w="' + p.w + '">' + p.w + '</li>'; }).join('');
       $('.pinfo', S).textContent = 'Tap the first letter of a word, then its last letter.';
     }
     function pick(id, b) {
       if (first === null) { first = id; b.classList.add('sel'); return; }
-      var a = first; first = null; [].forEach.call(S.querySelectorAll('.wgrid .sel'), function (x) { x.classList.remove('sel'); });
+      var a = first; first = null; [].forEach.call(S.querySelectorAll('.wsgrid .sel'), function (x) { x.classList.remove('sel'); });
       placed.forEach(function (p) {
         if (p.f) return; var s = p.cells[0], e = p.cells[p.cells.length - 1];
         if ((a === s && id === e) || (a === e && id === s)) {

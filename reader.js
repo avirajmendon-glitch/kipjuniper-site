@@ -53,7 +53,7 @@
   });
   R.querySelector('[data-prev]').addEventListener('click', function () { go(i - 1); });
   R.querySelector('[data-next]').addEventListener('click', function () { go(i + 1); });
-  R.querySelector('.book').addEventListener('click', function (ev) {
+  R.querySelector(".rbook").addEventListener('click', function (ev) {
     if (ev.target.closest('a,button')) return;
     var r = this.getBoundingClientRect(); go(ev.clientX < r.left + r.width / 3 ? i - 1 : i + 1);
   });

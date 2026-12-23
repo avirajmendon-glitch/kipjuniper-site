@@ -181,6 +181,11 @@ def shelf_item(b):
             f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" height="250">'
             f'<span class="fmt{k}">{"Kindle + paperback" if b.get("soon") else FMT[b["fmt"]][0]}</span></a>')
 
+def book_cards(bs):
+    return '<div class="bcards">' + ''.join(
+        f'<a class="bcard" href="{b["url"]}"><img src="/c/{b["k"]}.jpg" alt="" loading="lazy" width="200" height="258">'
+        f'<span class="bc-fmt">{FMT[b["fmt"]][0]}</span><b>{e(b["t"])}</b><small>{e(b["age"])} · {e(b["a"])}</small><span class="bc-go">See the book</span></a>' for b in bs) + '</div>'
+
 def org_ld():
     return {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org",
             "name": "Hazel & Jasper Books", "url": SITE + "/", "logo": SITE + "/logo.png",
@@ -255,6 +260,7 @@ home_ld = [org_ld(),
     {"@type": "Question", "name": "Are the books printed or digital?", "acceptedAnswer": {"@type": "Answer", "text": "The colouring and activity books are printed paperbacks shipped by Amazon. The Dino-Quest Club chapter books are Kindle eBooks you can read on a Kindle, phone or tablet with the free Kindle app."}},
     {"@type": "Question", "name": "Where can I buy them?", "acceptedAnswer": {"@type": "Answer", "text": "All released books are sold on Amazon, including Amazon.ca and Amazon.com. Each book page on this site links straight to it."}},
     {"@type": "Question", "name": "Is there a free colouring page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download a free printable T. rex colouring page from kipjuniper.com/free-dinosaur-coloring-pages/ with no sign-up."}}]}]
+fk_stories = ('<a class="fkc big" href="/stories/" style="--c:var(--berry)"><span class="fki" aria-hidden="true">🎧</span><b>Listen to free stories</b><small>Picture-book stories read aloud, or read them together</small><span class="fkgo">Play a story</span></a>' if STORIES_LIVE else '')
 home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
             'Dinosaur and animal coloring (colouring) books, activity books and dino chapter books for kids 2 to 9. Free T. rex page to print. On Amazon.ca & Amazon.com.',
             '/', extra_ld=home_ld) + f'''<body>
@@ -263,12 +269,12 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
     <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-    <nav aria-label="Main"><a href="#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/" class="hide-s">Dino fun</a></nav>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="#free-for-kids">Free for kids</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
     <p>Dinosaur colouring books, activity books and dino chapter books for curious kids 2 to 9.</p>
-    <div class="cta"><a class="btn sun" href="#books">See all 14 books</a><a class="btn line" href="/free-dinosaur-coloring-pages/">Free colouring page</a></div>
+    <div class="cta"><a class="btn sun" href="#books">Shop the books</a><a class="btn line" href="#free-for-kids">Free fun for kids</a></div>
   </div>
   ''' + ('<button class="pause" id="pz" type="button">Pause video</button>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <p class="intro-line" aria-hidden="true">Enter a world of adventure and mystery, little ones…</p>
@@ -276,12 +282,25 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 </header>
 
 <main>
+<section class="freekids" id="free-for-kids">
+  <div class="wrap">
+    <h2>Free for kids, no sign-up</h2>
+    <p class="sub">Try our characters before you buy a book. Everything here is free.</p>
+    <div class="fk">
+      {fk_stories}
+      <a class="fkc" href="/free-dinosaur-coloring-pages/" style="--c:var(--sun)"><span class="fki" aria-hidden="true">🖨️</span><b>Free printables</b><small>Colouring, mazes, dot-to-dot and a quiz, sorted by age</small><span class="fkgo">Print now</span></a>
+      <a class="fkc" href="/puzzles/" style="--c:var(--leaf)"><span class="fki" aria-hidden="true">🧩</span><b>Dino puzzles</b><small>4 puzzles to play online, from easy to tricky</small><span class="fkgo">Play now</span></a>
+      <a class="fkc" href="/play/" style="--c:var(--sky)"><span class="fki" aria-hidden="true">🎨</span><b>Colour online</b><small>Colour a T. rex on screen, plus a dino of the week</small><span class="fkgo">Start colouring</span></a>
+      <a class="fkc" href="/free-story/" style="--c:var(--mist)"><span class="fki" aria-hidden="true">📖</span><b>Free chapter</b><small>Read Chapter 1 of The T-Rex Tracking Trail (ages 6 to 9)</small><span class="fkgo">Read it</span></a>
+    </div>
+  </div>
+</section>
 <section class="welcome" id="welcome">
   <div class="wrap wgrid">
     <div>
       <h2>Welcome, mums and dads</h2>
       <p>We're a small family in Winnipeg making the books we'd want for our own kids: real dinosaur facts, cute characters, and pages you can enjoy together. Try a free printable first, then pick a book.</p>
-      <div class="cta"><a class="btn sun" href="/free-dinosaur-coloring-pages/">Free printables by age</a><a class="btn line" href="/play/">Dino fun for kids</a></div>
+      <div class="cta"><a class="btn sun" href="#books">See the bookshelf</a><a class="btn line" href="#free-for-kids">Try something free</a></div>
     </div>
     <ul class="why">
       <li><b>Ready for writing</b>Colouring and tracing build the small hand muscles kids use to hold a pencil.</li>
@@ -322,19 +341,6 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
         <p class="sub">Short picture-book stories with our characters, read aloud while the pages turn. Or press <b>I'll read it</b> and be the storyteller yourself.</p>
         <div class="cta"><a class="btn sun" href="/stories/{STORIES[0]['slug']}/">▶ Play “{e(STORIES[0]['title'])}”</a><a class="btn line" href="/stories/">All free stories</a></div></div>
       <a href="/stories/{STORIES[0]['slug']}/"><img src="/stories/{STORIES[0]['slug']}/cover.jpg" alt="Cover of {e(STORIES[0]['title'])}" loading="lazy" width="640" height="853"></a>
-    </div>
-  </div>
-</section>
-
-<section id="free">
-  <div class="wrap">
-    <div class="free">
-      <div>
-        <h2>A free T. rex page to print tonight</h2>
-        <p>One full colouring page from our dinosaur books. Print it, hand over the crayons, and see if your kid likes it before you buy. No sign-up.</p>
-        <a class="btn" href="/free-dinosaur-coloring-pages/">Get the free page</a>
-      </div>
-      <img src="/free/t-rex-preview.jpg" alt="Free printable T. rex colouring page" loading="lazy" style="background:#fff">
     </div>
   </div>
 </section>
@@ -498,11 +504,8 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
     <p><a class="btn sun" href="{FORM_NEWS}" target="_blank" rel="noopener">Sign up for free pages</a> <a class="btn line" href="{FORM_WISH}" target="_blank" rel="noopener">Ask us for a printable</a></p>
     <h2>Want 50 more pages like these?</h2>
     <p>Our colouring and activity books have dozens more, with a fun fact on every page.</p>
+    {book_cards(dinos)}
   </div>
-  <section class="related" aria-label="Dinosaur books">
-    <div class="shelf">{''.join(shelf_item(x) for x in dinos)}</div>
-    <div class="plank" style="--c:var(--leaf)"></div>
-  </section>
 </main>
 {footer()}
 <script src="/printables.js" defer></script>
@@ -647,7 +650,7 @@ for s in STORIES:
       <button type="button" class="on" data-mode="listen" aria-pressed="true">🔊 Read it to me</button>
       <button type="button" data-mode="self" aria-pressed="false">📖 I'll read it</button>
     </div>
-    <div class="book">
+    <div class="rbook">
       <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="640" height="853"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
       {pages}
       <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
@@ -691,7 +694,7 @@ pzl = head('Free Dinosaur Puzzles for Kids: Memory, Maze, Word Search & Picture 
   {pz(2, 'pz-maze', 'Dino maze', '4+', 'Help the baby dinosaur find its egg. Builds planning and pencil-control skills.',
       '<canvas width="540" height="540" tabindex="0" aria-label="Maze: move the dinosaur to the egg"></canvas><div class="dpad"><button type="button" data-dir="0,-1" aria-label="Up">▲</button><button type="button" data-dir="-1,0" aria-label="Left">◀</button><button type="button" data-dir="1,0" aria-label="Right">▶</button><button type="button" data-dir="0,1" aria-label="Down">▼</button></div><button type="button" class="btn line small" data-new>New maze</button>')}
   {pz(3, 'pz-words', 'Fossil word search', '6+', 'Find the hidden dinosaur words. They go across, down and diagonally. Builds spelling and reading.',
-      '<div class="wgrid"></div><ul class="wlist"></ul><button type="button" class="btn line small" data-new>New puzzle</button>')}
+      '<div class="wsgrid"></div><ul class="wlist"></ul><button type="button" class="btn line small" data-new>New puzzle</button>')}
   {pz(4, 'pz-slide', 'Sliding picture puzzle', '7+', 'The picture is jumbled! Slide the pieces into the gap to fix it. Builds problem solving and patience.',
       '<div class="sboard"></div><button type="button" class="btn line small" data-new>Shuffle again</button>', 'data-img="/free/slide-real.jpg"')}
   </div>

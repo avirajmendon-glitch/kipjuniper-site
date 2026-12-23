@@ -112,6 +112,9 @@ FMT = {'ebook': ('Kindle eBook', 'Kindle eBook: digital, read on a Kindle, phone
        'print': ('Print book', 'Print book: paperback, shipped to your door', 'Paperback')}
 for b in BOOKS: b['url'] = f'/books/{b["slug"]}/'
 BY = {b['k']: b for b in BOOKS}
+import json as _jj
+STORIES_LIVE = False  # flip to True after Avi approves
+STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
 
 def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website'):
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (extra_ld or []))
@@ -150,7 +153,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 def bar():
     return f'''<header class="pagebar">
   <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-  <nav aria-label="Main"><a href="/#books">Books</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/">Dino fun</a></nav>
+  <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/play/">Dino fun</a></nav>
 </header>'''
 
 def footer():
@@ -309,6 +312,17 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
     <h3 style="margin-top:56px">Meet the Dino-Quest gang</h3>
     <p class="sub">Characters from our chapter books say hi. Tap one to play it with sound.</p>
     <div class="phones" id="phones2"></div>
+  </div>
+</section>
+
+{'' if not STORIES_LIVE else ''}<section id="stories"{'' if STORIES_LIVE else ' hidden'}>
+  <div class="wrap">
+    <div class="storyband">
+      <div><h2>Listen to free stories</h2>
+        <p class="sub">Short picture-book stories with our characters, read aloud while the pages turn. Or press <b>I'll read it</b> and be the storyteller yourself.</p>
+        <div class="cta"><a class="btn sun" href="/stories/{STORIES[0]['slug']}/">▶ Play “{e(STORIES[0]['title'])}”</a><a class="btn line" href="/stories/">All free stories</a></div></div>
+      <a href="/stories/{STORIES[0]['slug']}/"><img src="/stories/{STORIES[0]['slug']}/cover.jpg" alt="Cover of {e(STORIES[0]['title'])}" loading="lazy" width="640" height="853"></a>
+    </div>
   </div>
 </section>
 
@@ -585,8 +599,81 @@ nf = head('Page not found | Hazel & Jasper Books', 'This page has moved.', '/404
 '''
 write('/404.html', nf)
 
+
+# ---------------- free read-aloud stories ----------------
+BAND = {'little': 'Little listeners', 'big': 'Big kids'}
+def story_card(s):
+    return (f'<a class="scard" href="/stories/{s["slug"]}/"><img src="/stories/{s["slug"]}/cover.jpg" alt="" loading="lazy" width="320" height="427">'
+            f'<span class="sc-age">Ages {s["age"]} · {s["mins"]} min</span><b>{e(s["title"])}</b><small>{e(s["seriesname"])} · {e(s["author"])}</small>'
+            f'<span class="sc-play" aria-hidden="true">▶ Listen</span></a>')
+def stories_grid():
+    out=''
+    for band in ('little','big'):
+        ss=[s for s in STORIES if s['band']==band]
+        if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
+    return out
+idx = head('Free Read-Aloud Stories for Kids: Listen or Read Together | Hazel & Jasper',
+           'Free illustrated bedtime stories for kids aged 3 to 9. Press play to hear the story read aloud, or turn the sound off and read it to your child yourself.',
+           '/stories/', img=SITE + '/stories/' + STORIES[0]['slug'] + '/cover.jpg',
+           extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/')])]) + f"""<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / Free stories</p>
+  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Listen to free stories</h1>
+  <p>Short picture-book stories with our characters. Press play and the story is read aloud as the pages turn, or switch to <b>I'll read it</b> and read it to your child yourself. Free, no sign-up.</p></div>
+  {stories_grid()}
+</main>
+{footer()}
+</body>
+</html>
+"""
+write('/stories/', idx)
+for s in STORIES:
+    eb = BY[s['endbook']]
+    u = '/stories/' + s['slug'] + '/'
+    pages = ''.join(f'<figure class="spage" data-a="{u}{p["audio"]}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
+    ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/'), (s['title'], u)]),
+          {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
+           "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
+           "inLanguage": "en", "image": SITE + u + 'cover.jpg', "url": SITE + u, "abstract": s['blurb']}]
+    pg = head(f"{s['title']}: Free Read-Aloud Story, Ages {s['age']} | Hazel & Jasper",
+              s['blurb'] + ' Listen free, or read it together.', u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}">
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Free stories</a> / {e(s['title'])}</p>
+  <section class="reader" id="reader" data-intro="{u}{s['intro']}" data-outro="{u}{s['outro']}">
+    <div class="rhead"><p class="page-age">{e(s['seriesname'])} · Ages {s['age']} · by {e(s['author'])}</p><h1>{e(s['title'])}</h1></div>
+    <div class="rmode" role="group" aria-label="How do you want to enjoy the story?">
+      <button type="button" class="on" data-mode="listen" aria-pressed="true">🔊 Read it to me</button>
+      <button type="button" data-mode="self" aria-pressed="false">📖 I'll read it</button>
+    </div>
+    <div class="book">
+      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}: Kip the fox, Dot the little dinosaur and Juniper the bunny by a lake" width="640" height="853"><figcaption><b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
+      {pages}
+      <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
+        <div class="talk"><b>Talk about it together</b><ul>{''.join(f'<li>{e(q)}</li>' for q in s['talk'])}</ul></div>
+        <a class="endbook" href="{eb['url']}"><img src="/c/{eb['k']}.jpg" alt="" width="120" height="155"><span>More of these friends to colour in<b>{e(eb['t'])}</b><small>by {e(eb['a'])} · see it on Amazon</small></span></a>
+        <div class="cta"><button class="btn line" type="button" data-again>Read it again</button><a class="btn sun" href="/stories/">More free stories</a></div></div></figure>
+    </div>
+    <div class="rctl">
+      <button type="button" class="rbtn" data-prev aria-label="Previous page">◀</button>
+      <button type="button" class="rplay" data-play aria-label="Play">▶</button>
+      <button type="button" class="rbtn" data-next aria-label="Next page">▶</button>
+      <span class="rcount" aria-live="polite"></span>
+    </div>
+    <div class="rdots" aria-hidden="true"></div>
+    <p class="rtip">Tip: tap the picture or use the arrow keys to turn pages. In "I'll read it" mode there's no sound, so you can be the storyteller.</p>
+  </section>
+</main>
+{footer()}
+<script src="/reader.js" defer></script>
+</body>
+</html>
+"""
+    write(u, pg)
+
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/', '/free-dinosaur-coloring-pages/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

@@ -1,0 +1,73 @@
+[
+ {
+  "slug": "kip-and-the-little-lost-roar",
+  "title": "Kip and the Little Lost Roar",
+  "author": "Hazel Northwood",
+  "series": "kj",
+  "seriesname": "A Kip & Juniper story",
+  "age": "3 to 6",
+  "band": "little",
+  "mins": 3,
+  "blurb": "Dot the baby dinosaur can only squeak. Kip the fox and Juniper the bunny help him search the forest for his missing roar, and find it was inside him all along.",
+  "lesson": "Being brave means trying, even when you feel small.",
+  "talk": [
+   "When did you feel brave, even though you were a little scared?",
+   "Where would you look for a lost roar?"
+  ],
+  "endbook": "cozy",
+  "pages": [
+   {
+    "img": "a01.jpg",
+    "text": "Little Dot was a tiny dinosaur who wanted to roar like the big dinos. He took a deep breath, puffed out his belly, and… squeak! Dot sighed sadly and dropped his chin.",
+    "audio": "p01.mp3"
+   },
+   {
+    "img": "a02.jpg",
+    "text": "Kip and Juniper trotted over with gentle smiles. “Don’t worry, Dot,” whispered Kip softly. “We will help you find your missing roar!”",
+    "audio": "p02.mp3"
+   },
+   {
+    "img": "a03.jpg",
+    "text": "They searched near the quiet, shimmering lake. Kip leaned close to the calm water, listening carefully. Where, oh where, is Dot’s big roar?",
+    "audio": "p03.mp3"
+   },
+   {
+    "img": "a04.jpg",
+    "text": "Next, Juniper peeked beneath the tall, gentle fern leaves. She wiggled her nose and smiled. “Not here, just a sleepy bumblebee!”",
+    "audio": "p04.mp3"
+   },
+   {
+    "img": "a05.jpg",
+    "text": "Together, they walked up a soft, mossy hill as the sun began to set. Kip held Dot’s little hand to help him climb. Where, oh where, is Dot’s big roar?",
+    "audio": "p05.mp3"
+   },
+   {
+    "img": "a06.jpg",
+    "text": "Juniper sat beside Dot on the soft green moss. “Maybe your roar isn’t hiding in the forest,” she said sweetly. “Maybe it’s inside your heart, waiting for you to be brave.”",
+    "audio": "p06.mp3"
+   },
+   {
+    "img": "a07.jpg",
+    "text": "High on a low branch, a tiny baby bird fluttered and wobbled near the edge. Dot gasped and stepped forward. The little bird needed a boost of courage!",
+    "audio": "p07.mp3"
+   },
+   {
+    "img": "a08.jpg",
+    "text": "Dot felt a spark of bravery grow inside his belly. He puffed out his chest, opened his mouth wide, and let out a bright, joyful ROAR! The baby bird flapped its wings and fluttered safely into its nest.",
+    "audio": "p08.mp3"
+   },
+   {
+    "img": "a09.jpg",
+    "text": "Juniper clapped her paws with delight! “You found it, Dot! Your roar was inside you all along!” Dot beamed with a giant, cozy smile.",
+    "audio": "p09.mp3"
+   },
+   {
+    "img": "a10.jpg",
+    "text": "The sky turned deep indigo, filled with quiet, sparkling stars. Kip, Juniper, and Dot snuggled close under the warm night sky. Goodnight, brave little Dot. Goodnight, quiet forest.",
+    "audio": "p10.mp3"
+   }
+  ],
+  "intro": "p00.mp3",
+  "outro": "p11.mp3"
+ }
+]

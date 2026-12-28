@@ -104,4 +104,7 @@ BOOK_FREE = {
  'trex': ['dinosaur-quiz', 'dinosaur-word-search', 't-rex-coloring-page'],
  'sea': ['dinosaur-quiz', 'dinosaur-word-search', 'dinosaur-maze-printable'],
  'sky': ['dinosaur-quiz', 'dinosaur-word-search', 'dinosaur-maze-printable'],
+ 'stomp': ['dinosaur-tracing-worksheet', 't-rex-coloring-page', 'dinosaur-color-by-number'],
+ 'loud': ['t-rex-coloring-page', 'dinosaur-color-by-number', 'dinosaur-dot-to-dot'],
+ 'bone': ['dinosaur-quiz', 'dinosaur-word-search', 'dinosaur-maze-printable'],
 }

@@ -99,6 +99,36 @@ BOOKS = [
       d='Bunnies, chicks and Easter eggs for the spring break basket.',
       long='Bunnies, chicks, lambs and baskets full of Easter eggs to decorate. A screen-free Easter basket filler that lasts longer than chocolate.',
       pts=['Easter bunnies, chicks and eggs','Easter basket filler','Bold, easy lines','Large 8.5 x 11 inch paperback']),
+ dict(k='kip', slug='the-night-kip-couldnt-sleep', fmt='ebook', series='st', soon=True,
+      t="The Night Kip Couldn't Sleep", a='Hazel Northwood', age='Ages 3 to 6',
+      d='A calming bedtime story about listening, breathing and falling asleep.',
+      long='The wind goes whoosh, the rain barrel goes plip, plop, and Kip the fox can\'t sleep. Then Juniper the bunny teaches him the quiet game: find a sound, tell it goodnight, and listen for something quieter. A bedtime book that gets softer as you read it, all the way to the last "Shhh."',
+      pts=['A calm, gentle story with nothing scary', 'Soft pictures that get darker toward the end', 'A quiet game to play after lights out']),
+ dict(k='stomp', slug='stomp-little-dinosaur', fmt='ebook', series='st', soon=True,
+      t='Stomp, Little Dinosaur!', a='Jasper Fernley', age='Ages 2 to 4',
+      d='A move-along story for toddlers: stomp, swish, stretch, roar and tiptoe.',
+      long='Tully the baby Triceratops has a move for every page, and he wants you to join in. There are big wiggles at the start, then slow breaths and a hug at the end. Just right for storytime, rainy days and the last stomp before bed.',
+      pts=['Stomp, swish, stretch, jump, shake, roar, tiptoe and turn', 'Starts big and wiggly, ends slow and cuddly', 'One question on every page for your child to answer']),
+ dict(k='scarf', slug='where-is-kips-scarf', fmt='ebook', series='st', soon=True,
+      t="Where Is Kip's Scarf?", a='Hazel Northwood', age='Ages 2 to 4',
+      d='A search and find story for toddlers, with animals and colours to spot.',
+      long="Kip the fox woke up with a cold neck. His green scarf is gone! Look under the bed, up in the tree and behind the rock. With Juniper's help, little ones spot animals and colours along the way, and then a surprise that is worth being cold for.",
+      pts=['Animals and colours to spot and name', 'A short, repeating line toddlers can say with you', 'A happy surprise and a hug at the end']),
+ dict(k='loud', slug='too-loud-for-the-valley', fmt='ebook', series='st', soon=True,
+      t='Too Loud for the Valley', a='Jasper Fernley', age='Ages 4 to 7',
+      d='A funny dinosaur story about being yourself, with real dinosaur facts.',
+      long='Everybody says Honk is too loud for the valley. Too loud at the river. Too loud at nap time. So he tries to be small. Then the fog rolls in, the herd is lost, and only one dinosaur is exactly loud enough.',
+      pts=['A funny story about the thing that makes you different', 'Lots of HONKS to read out loud', 'Real Parasaurolophus facts at the back']),
+ dict(k='cloud', slug='juniper-and-the-little-grey-cloud', fmt='ebook', series='st', soon=True,
+      t='Juniper and the Little Grey Cloud', a='Hazel Northwood', age='Ages 4 to 7',
+      d='A gentle story about sad days, good friends and letting it rain.',
+      long='One Tuesday, a little grey cloud follows Juniper everywhere. She can\'t shoo it, she can\'t outrun it, and she can\'t hide it under her biggest hat. Then Kip asks one kind question: "Can I sit with you?"',
+      pts=['A kind way to talk about sad days', 'No fixing and no "cheer up", just good company', 'Four simple tips for grown-ups at the back']),
+ dict(k='bone', slug='the-smallest-bone', fmt='ebook', series='st', soon=True,
+      t='The Smallest Bone', a='Jasper Fernley', age='Ages 6 to 8',
+      d='A fossil dig story about patience, set in the Alberta badlands.',
+      long='Nora has one whole day at a real dinosaur dig, and she plans to find the BIGGEST bone in Alberta. By lunch she has found two rocks. But when she slows right down, she finds something everyone else walked past.',
+      pts=['Set on a dinosaur dig in the Alberta badlands', 'A story about slowing down and noticing', 'Real fossil facts at the back']),
 ]
 SERIES = {
  'dq': dict(t='The Dino-Quest Club', who='Chapter books by Jasper Fernley', c='var(--sky)',
@@ -107,6 +137,8 @@ SERIES = {
             b='Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.'),
  'kj': dict(t='Kip & Juniper colouring adventures', who='Colouring books by Hazel Northwood', c='var(--berry)',
             b='Printed paperbacks, shipped by Amazon. Cute characters and bold lines, with a book for every holiday of the year.'),
+ 'st': dict(t='Picture stories', who='Coming soon, by Hazel Northwood and Jasper Fernley', c='var(--mist)',
+            b='Six new picture books to read together: Kip and Juniper stories by Hazel, and little dinosaur stories by Jasper. For ages 2 to 8, on Kindle and in paperback.'),
 }
 FMT = {'ebook': ('Kindle eBook', 'Kindle eBook: digital, read on a Kindle, phone or tablet', 'Kindle eBook'),
        'print': ('Print book', 'Print book: paperback, shipped to your door', 'Paperback')}
@@ -190,11 +222,11 @@ def cdim(k, h):
 
 def shelf_item(b):
     n = f'<span class="num">{b["n"]}</span>' if b.get('n') else ''
-    fl = f'<span class="flag">{e("Coming soon" if b.get("soon") else b["flag"])}</span>' if (b.get('flag') or b.get('soon')) else ''
+    fl = f'<span class="flag">{e(b["flag"])}</span>' if b.get('flag') else ''
     k = ' k' if b['fmt'] == 'ebook' else ''
     return (f'<a class="book" href="{b["url"]}" data-k="{b["k"]}">{n}{fl}'
             f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" {cdim(b["k"], 250)}>'
-            f'<span class="fmt{k}">{"Kindle + paperback" if b.get("soon") else FMT[b["fmt"]][0]}</span></a>')
+            f'<span class="fmt{k}">{"Coming soon" if b.get("soon") else FMT[b["fmt"]][0]}</span></a>')
 
 def book_cards(bs):
     return '<div class="bcards">' + ''.join(
@@ -270,9 +302,9 @@ def stores_html(b, fmt_word):
 
 def buy_html(b, fmt_word):
     if b.get('soon'):
-        return (f'<div class="buy"><span class="btn sun" aria-disabled="true">Coming soon: Kindle &amp; paperback</span>'
-                f'<a class="btn line" href="{IG}" target="_blank" rel="noopener">Follow for the release day</a></div>'
-                f'<p class="note">Watch this space: it\'s coming as a Kindle eBook, a paperback, or both. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
+        return (f'<div class="buy">'
+                f'<a class="btn sun" href="{IG}" target="_blank" rel="noopener">Follow for the release day</a></div>'
+                f'<p class="note">Not on sale yet. It is coming to Amazon as a Kindle eBook and a paperback. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. While you wait, <a href="/stories/">listen to a free story</a>.</p>')
     note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon, watch this space."
             if b['fmt'] == 'ebook' else "Printed, sold and shipped by Amazon. Amazon takes the payment and handles returns; we never see your card.")
     return stores_html(b, fmt_word) + f'<p class="note">{note}</p>'
@@ -365,7 +397,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   <span class="swimmer" style="top:72%;animation-duration:24s;animation-delay:-11s" aria-hidden="true"><svg viewBox="0 0 60 30" width="34"><path d="M5 15 C 15 2 38 2 46 15 C 38 28 15 28 5 15Z" fill="#F2638C"/><path d="M44 15 L58 5 L55 15 L58 25Z" fill="#F2638C"/><circle cx="14" cy="13" r="2.4" fill="#08303A"/></svg></span>
   <div class="wrap">
     <h2>The bookshelf</h2>
-    <p class="sub">Dive in: three series and 16 books, all out now. Tap a cover to see inside and buy it on Amazon.</p>
+    <p class="sub">Dive in: 16 books are out now on Amazon, and <a href="#st">six picture stories are coming soon</a>. Tap a cover to see more.</p>
     {shelves}
   </div>
 </section>
@@ -475,7 +507,7 @@ for b in BOOKS:
     title += ' | Hazel & Jasper' if len(title) < 49 else ''
     desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon on Kindle and in paperback.' if b.get('soon') else 'On Amazon.ca and Amazon.com.')
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
-    series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
+    series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else (' One of our picture stories.' if b.get('soon') else f' Part of {s["t"]}.')
     rel = [x for x in BOOKS if x['series'] == b['series'] and x['k'] != b['k']][:5]
     nextb = BY.get({'trex': 'sea', 'sea': 'sky', 'sky': 'b4', 'b4': 'b5'}.get(b['k'], ''))
     nxt = f'<p class="note">Next adventure: <a href="{nextb["url"]}">{e(nextb["t"])}</a></p>' if nextb else ''

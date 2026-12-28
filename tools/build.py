@@ -14,7 +14,7 @@ e = html.escape
 
 AUTH = {
  'Jasper Fernley': 'Writes the Explorer Club books about real animals and the Dino-Quest Club chapter books.',
- 'Hazel Northwood': 'Draws cute, cozy colouring books with bold, thick lines for small hands.',
+ 'Hazel Northwood': 'Makes cute, cozy colouring books with bold, thick lines for small hands.',
 }
 
 # fmt: 'ebook' or 'print'
@@ -160,7 +160,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 
 def bar():
     return f'''<header class="pagebar">
-  <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+  <a class="brand" href="/" aria-label="Hazel &amp; Jasper Books, home"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
   <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/puzzles/">Puzzles</a><a href="/play/">Dino fun</a></nav>
 </header>'''
 
@@ -172,27 +172,33 @@ def footer():
     <a href="{ETSY}" target="_blank" rel="noopener">Printables on Etsy</a>
     <a href="/free-dinosaur-coloring-pages/">Free coloring pages</a>
     <a href="/puzzles/">Free dinosaur puzzles</a>
+    <a href="/about/">About and contact</a>
     <a href="/privacy/">Privacy</a>
     <button class="linkbtn" type="button" data-consent-open>Cookie settings</button>
     <small>© 2026 Hazel &amp; Jasper Books, Winnipeg, Canada. As an Amazon author, we earn royalties when you buy our books.</small>
   </div>
 </footer>
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie choice">
-  <p>We'd like to use a Meta (Facebook) cookie to see which of our ads bring visitors here. It's off unless you allow it. <a href="/privacy/">Privacy</a></p>
+  <p>May we use a Meta (Facebook) cookie to see which ads bring visitors? It's off unless you allow it. <a href="/privacy/">Privacy</a></p>
   <div class="cta"><button class="btn yes" type="button" data-consent="yes">Allow</button><button class="btn no" type="button" data-consent="no">No thanks</button></div>
 </div>'''
+
+from PIL import Image as _Im
+def cdim(k, h):
+    w0, h0 = _Im.open(os.path.join(ROOT, 'c', k + '.jpg')).size
+    return f'width="{round(w0 * h / h0)}" height="{h}"'
 
 def shelf_item(b):
     n = f'<span class="num">{b["n"]}</span>' if b.get('n') else ''
     fl = f'<span class="flag">{e("Coming soon" if b.get("soon") else b["flag"])}</span>' if (b.get('flag') or b.get('soon')) else ''
     k = ' k' if b['fmt'] == 'ebook' else ''
     return (f'<a class="book" href="{b["url"]}" data-k="{b["k"]}">{n}{fl}'
-            f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" height="250">'
+            f'<img src="/c/{b["k"]}.jpg" alt="{e(b["t"])} cover, {e(FMT[b["fmt"]][0])} by {e(b["a"])}" loading="lazy" {cdim(b["k"], 250)}>'
             f'<span class="fmt{k}">{"Kindle + paperback" if b.get("soon") else FMT[b["fmt"]][0]}</span></a>')
 
 def book_cards(bs):
     return '<div class="bcards">' + ''.join(
-        f'<a class="bcard" href="{b["url"]}"><img src="/c/{b["k"]}.jpg" alt="" loading="lazy" width="200" height="258">'
+        f'<a class="bcard" href="{b["url"]}"><img src="/c/{b["k"]}.jpg" alt="" loading="lazy" {cdim(b["k"], 258)}>'
         f'<span class="bc-fmt">{FMT[b["fmt"]][0]}</span><b>{e(b["t"])}</b><small>{e(b["age"])} · {e(b["a"])}</small><span class="bc-go">See the book</span></a>' for b in bs) + '</div>'
 
 def free_cards(slugs, kind='p'):
@@ -268,7 +274,7 @@ def buy_html(b, fmt_word):
                 f'<a class="btn line" href="{IG}" target="_blank" rel="noopener">Follow for the release day</a></div>'
                 f'<p class="note">Watch this space: it\'s coming as a Kindle eBook, a paperback, or both. Follow us on Instagram or <a href="{FB}">Facebook</a> and we\'ll post the day it goes live. Start with <a href="/books/t-rex-tracking-trail/">Book 1</a> while you wait.</p>')
     note = ("Read it with the free Kindle app on any phone or tablet, or on a Kindle. Free to read with Kindle Unlimited. Paperback edition coming soon, watch this space."
-            if b['fmt'] == 'ebook' else "Printed and shipped by Amazon. Prime shipping where available.")
+            if b['fmt'] == 'ebook' else "Printed, sold and shipped by Amazon. Amazon takes the payment and handles returns; we never see your card.")
     return stores_html(b, fmt_word) + f'<p class="note">{note}</p>'
 
 def real_block(src, h2, lead, cls=''):
@@ -279,6 +285,7 @@ def real_block(src, h2, lead, cls=''):
             f'<div class="tb-copy"><p class="tb-tag">Our best seller · {e(b["age"])}</p><h2>{h2}</h2><p>{lead}</p>'
             f'<a class="btn sun tb-buy" data-buy="ca" href="https://www.amazon.ca/dp/{a}" target="_blank" rel="noopener">Buy on Amazon.ca</a>'
             f'<p class="tb-alt">In the USA? <a data-buy="com" href="https://www.amazon.com/dp/{a}" target="_blank" rel="noopener">Buy on Amazon.com</a> <span aria-hidden="true">·</span> <a href="{b["url"]}">About the book</a></p>'
+            f'<p class="tb-safe">Sold and shipped by Amazon. Amazon handles payment and returns.</p>'
             f'</div></section>')
 REAL_END = lambda src: real_block(src, 'Ready to meet 50 real dinosaurs?', 'The Dinosaur Coloring Book has 50 real dinosaurs to color, each with its name, size and a fun fact. Printed paperback by Jasper Fernley.')
 
@@ -307,7 +314,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   <img class="poster" src="/v/forest.jpg" alt="" fetchpriority="high">
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
-    <a class="brand" href="/"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
+    <a class="brand" href="/" aria-label="Hazel &amp; Jasper Books, home"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
     <nav aria-label="Main"><a href="#books">Books</a><a href="/stories/">Free stories</a><a href="#free-for-kids">Free for kids</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
   </div>
   <div class="copy">
@@ -352,7 +359,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 </section>
 
 <section id="books" class="under">
-  <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="/v/under.jpg" aria-hidden="true"><source src="/v/under.mp4" type="video/mp4"></video>
+  <video class="bgv" muted loop playsinline preload="none" poster="/v/under.jpg" aria-hidden="true"><source src="/v/under.mp4" type="video/mp4"></video>
   <div class="bubbles" aria-hidden="true"><i style="left:5%;width:14px;height:14px;animation-duration:14s;animation-delay:0s"></i><i style="left:12%;width:22px;height:22px;animation-duration:18s;animation-delay:4s"></i><i style="left:22%;width:10px;height:10px;animation-duration:12s;animation-delay:7s"></i><i style="left:38%;width:16px;height:16px;animation-duration:16s;animation-delay:2s"></i><i style="left:55%;width:12px;height:12px;animation-duration:13s;animation-delay:9s"></i><i style="left:68%;width:24px;height:24px;animation-duration:20s;animation-delay:5s"></i><i style="left:80%;width:14px;height:14px;animation-duration:15s;animation-delay:1s"></i><i style="left:91%;width:18px;height:18px;animation-duration:17s;animation-delay:8s"></i><i style="left:46%;width:9px;height:9px;animation-duration:11s;animation-delay:11s"></i><i style="left:30%;width:20px;height:20px;animation-duration:19s;animation-delay:13s"></i></div>
   <span class="swimmer" style="top:38%;animation-duration:30s" aria-hidden="true"><svg viewBox="0 0 60 30" width="46"><path d="M5 15 C 15 2 38 2 46 15 C 38 28 15 28 5 15Z" fill="#FFC53D"/><path d="M44 15 L58 5 L55 15 L58 25Z" fill="#FFC53D"/><circle cx="14" cy="13" r="2.4" fill="#08303A"/></svg></span>
   <span class="swimmer" style="top:72%;animation-duration:24s;animation-delay:-11s" aria-hidden="true"><svg viewBox="0 0 60 30" width="34"><path d="M5 15 C 15 2 38 2 46 15 C 38 28 15 28 5 15Z" fill="#F2638C"/><path d="M44 15 L58 5 L55 15 L58 25Z" fill="#F2638C"/><circle cx="14" cy="13" r="2.4" fill="#08303A"/></svg></span>
@@ -387,7 +394,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="free" style="background:#F1641E">
+    <div class="free" style="background:#B8440F">
       <div>
         <h2 style="color:#fff">Printables you can download today</h2>
         <p style="color:#FFF1E8">Colouring packs, activity sheets and holiday printables from our Etsy shop, Kip &amp; Juniper Studio. Buy, download and print at home in minutes.</p>
@@ -464,7 +471,8 @@ for b in BOOKS:
     s = SERIES[b['series']]
     f = FMT[b['fmt']]
     fmt_word = 'Kindle eBook' if b['fmt'] == 'ebook' else 'Paperback'
-    title = f'{b["t"]}{" (Coming soon)" if b.get("soon") else (" (Kindle)" if b["fmt"] == "ebook" else "")}, {b["age"].replace(" to ", "-")} | Hazel & Jasper'
+    title = f'{b["t"]}{" (Coming soon)" if b.get("soon") else (" (Kindle)" if b["fmt"] == "ebook" else "")}, {b["age"].replace(" to ", "-")}'
+    title += ' | Hazel & Jasper' if len(title) < 49 else ''
     desc = f'{b["d"]} {fmt_word} by {b["a"]}, {b["age"].lower()}. ' + ('Coming soon on Kindle and in paperback.' if b.get('soon') else 'On Amazon.ca and Amazon.com.')
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     series_line = f' Book {b["n"]} of 5 in {s["t"]}.' if b.get('n') else f' Part of {s["t"]}.'
@@ -515,14 +523,14 @@ PRINTS = [
 ]
 PF = {p['file']: p for p in PRINTABLES}
 cards = ''.join(f"""<article class="pcard" data-age="{a}"><img src="/free/{th}.jpg" alt="{e(PF[f]['alt'])}" loading="lazy" width="275" height="356">
-<div><span class="page-age">{e(al)}</span><h3><a href="/printables/{PF[f]['slug']}/">{e(ti)}</a></h3><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
+<div><span class="page-age">{e(al)}</span><h2 class="ptitle"><a href="/printables/{PF[f]['slug']}/">{e(ti)}</a></h2><p>{e(de)}</p><p class="skill"><b>Builds:</b> {e(sk)}</p>
 <a class="btn sun" data-dl="{f}" href="/free/{f}.pdf" download>Download PDF</a> <a class="more" href="/printables/{PF[f]['slug']}/">Tips and facts</a>{' <a class="btn line" href="/free-story/">Read it online</a>' if f.startswith('t-rex-tracking') else ''}</div></article>""" for f, th, ti, a, al, ty, sk, de in PRINTS)
 free_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free printables', '/free-dinosaur-coloring-pages/')]),
   {"@context": "https://schema.org", "@type": "ItemList", "name": "Free dinosaur printables for kids", "itemListElement": [
     {"@type": "ListItem", "position": i+1, "item": {"@type": "CreativeWork", "name": ti, "isAccessibleForFree": True, "url": f"{SITE}/printables/{PF[f]['slug']}/", "image": f"{SITE}/free/{th}.jpg", "educationalLevel": al, "learningResourceType": ty}}
     for i, (f, th, ti, a, al, ty, sk, de) in enumerate(PRINTS)]}]
 dinos = [b for b in BOOKS if b['k'] in ('real', 'big', 'activity', 'bold')]
-free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Hazel & Jasper',
+free = head('Free Dinosaur Coloring Pages & Printables for Kids (PDF)',
             'Free printable dinosaur activities for kids 2 to 9: coloring page, tracing, color by number, dot-to-dot, maze, word search and quiz. PDFs, no sign-up.',
             '/free-dinosaur-coloring-pages/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=free_ld) + f"""<body>
 {bar()}
@@ -625,7 +633,7 @@ for p in PRINTABLES:
 import json as _j
 _st = _j.load(open('/home/claude/story.json')) if os.path.exists('/home/claude/story.json') else _j.load(open(os.path.join(ROOT, 'tools', 'story.json')))
 story_ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free story', '/free-story/')]), {"@context": "https://schema.org", "@type": "Chapter", "name": _st['title'], "isPartOf": {"@type": "Book", "name": "The T-Rex Tracking Trail", "url": SITE + BY['trex']['url']}, "author": {"@type": "Person", "name": "Jasper Fernley"}, "isAccessibleForFree": True}]
-story = head('Free Dinosaur Story Sample for Kids: The T-Rex Tracking Trail | Hazel & Jasper',
+story = head('The T-Rex Tracking Trail: Free Dinosaur Story Sample, Ages 6-9',
              'Read the opening of The T-Rex Tracking Trail free: Leo and Maya find a glowing fossil compass in Grandpa\'s attic. A dinosaur chapter book for ages 6 to 9.',
              '/free-story/', img=SITE + '/c/trex.jpg', extra_ld=story_ld) + f"""<body data-book="trex">
 {bar()}
@@ -636,7 +644,7 @@ story = head('Free Dinosaur Story Sample for Kids: The T-Rex Tracking Trail | Ha
     <h1>{e(_st['title'])}</h1>
     {''.join(f'<p>{e(x)}</p>' for x in _st['paras'][:7])}
     <p class="tbc">What will Leo and Maya find in Grandpa's trunk? Read the rest of the free sample on Amazon…</p>
-    <div class="cta"><a class="btn sun" href="https://www.amazon.com/dp/{BY['trex']['asin']}" target="_blank" rel="noopener" data-buy="com">Read the free sample on Amazon</a><a class="btn line" href="{BY['trex']['url']}">About the book</a></div>
+    <div class="cta"><a class="btn sun" href="https://www.amazon.ca/dp/{BY['trex']['asin']}" target="_blank" rel="noopener" data-buy="ca">Read more on Amazon.ca</a><a class="btn line" href="https://www.amazon.com/dp/{BY['trex']['asin']}" target="_blank" rel="noopener" data-buy="com">Amazon.com (USA)</a><a class="btn line" href="{BY['trex']['url']}">About the book</a></div>
   </article>
   {REAL_END('free-story')}
 </main>
@@ -647,7 +655,7 @@ story = head('Free Dinosaur Story Sample for Kids: The T-Rex Tracking Trail | Ha
 write('/free-story/', story)
 
 # ---------------- play ----------------
-play = head('Dino Fun for Kids: Dino of the Week, Quiz & Online Colouring | Hazel & Jasper',
+play = head('Dino Fun for Kids: Quiz, Dino of the Week & Colouring',
             'Free dinosaur fun for kids: a new Dino of the Week fact, a quick dinosaur quiz, and a T. rex picture to colour right on screen.',
             '/play/', img=SITE + '/free/t-rex-preview.jpg', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Dino fun', '/play/')])]) + f"""<body>
 {bar()}
@@ -672,13 +680,14 @@ play = head('Dino Fun for Kids: Dino of the Week, Quiz & Online Colouring | Haze
 write('/play/', play)
 
 # ---------------- privacy ----------------
-priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com handles your privacy and cookies.', '/privacy/') + f'''<body>
+priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com handles privacy: no accounts, no card details, one optional cookie that stays off until you allow it, and a cookie-free visit counter.', '/privacy/') + f'''<body>
 {bar()}
 <main class="wrap"><div class="prose">
 <h1>Privacy and cookies</h1>
-<p>Last updated 2026-12-22.</p>
+<p>Last updated 2026-12-27.</p>
 <h2>What this site collects</h2>
-<p>This website does not ask for your name, email or payment details, and it has no accounts or forms. When you buy a book, you buy it on Amazon, and Amazon's own privacy notice applies there.</p>
+<p>The pages on this website have no accounts and never ask for payment details. When you buy a book you buy it on Amazon, and when you buy a printable you buy it on Etsy, so their own privacy notices apply there.</p>
+<p>Two buttons open a Google Form, and both are optional: "Sign up for free pages" collects your email address so we can send you new printables, and "Send us an idea" collects whatever you choose to write. Google stores the answers and only we read them. We don't sell or share them. To be taken off the email list, message us any time.</p>
 <h2>Cookies</h2>
 <p>We only use one optional tool: the Meta Pixel from Meta (Facebook and Instagram). It tells us which of our ads bring visitors to this site, and it lets us show our ads to people who visited. It sets cookies and sends Meta details such as the pages you view and your browser type.</p>
 <p>The Meta Pixel stays off unless you choose "Allow" in the cookie box. You can change your choice any time with "Cookie settings" at the bottom of every page. If you choose "No thanks", nothing is sent to Meta.</p>
@@ -688,17 +697,48 @@ priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com ha
 <h2>Hosting</h2>
 <p>The site is hosted by GitHub Pages, which may keep basic server logs (such as IP address and time of visit) for security. Fonts and images are served from this site, not from other companies.</p>
 <h2>Children</h2>
-<p>This site is written for parents and other adults who buy books for children. We don't knowingly collect information from children.</p>
+<p>This site is written for parents and other adults who buy books for children. We don't knowingly collect information from children, so please fill in the forms yourself instead of asking your child to.</p>
 <h2>Your rights</h2>
-<p>Under Canadian privacy law (PIPEDA) and, where it applies, the EU GDPR, you can ask what information we hold and ask us to delete it. We hold none beyond what Meta collects with your consent. You can manage Meta's data in your Facebook or Instagram settings under "Off-Facebook activity".</p>
+<p>Under Canadian privacy law (PIPEDA) and, where it applies, the EU GDPR, you can ask what information we hold and ask us to delete it. The only details we hold are the ones you typed into our forms. Meta also collects its own data if you allowed the cookie. You can manage Meta's data in your Facebook or Instagram settings under "Off-Facebook activity".</p>
 <h2>Contact</h2>
-<p>Message us on <a href="{IG}">Instagram</a> or <a href="{FB}">Facebook</a>.</p>
+<p>See <a href="/about/">About and contact</a>, or message us on <a href="{IG}">Instagram</a> or <a href="{FB}">Facebook</a>.</p>
 </div></main>
 {footer()}
 </body>
 </html>
 '''
 write('/privacy/', priv)
+
+# ---------------- about ----------------
+about = head('About Hazel & Jasper Books, Winnipeg: Who We Are & Contact',
+             "We're a small family in Winnipeg, Canada, making dinosaur coloring books, activity books and stories for kids 2 to 9. How to buy and reach us.",
+             '/about/', extra_ld=[org_ld(), {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about/", "name": "About Hazel & Jasper Books", "about": {"@id": SITE + "/#org"}},
+                                  crumbs_ld([('Home', '/'), ('About and contact', '/about/')])]) + f'''<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / About and contact</p>
+  <div class="prose">
+<h1>About Hazel &amp; Jasper Books</h1>
+<p>We're a small family in Winnipeg, Canada. We make the books we'd want for our own kids: real dinosaur facts, friendly characters and pages you can enjoy together.</p>
+<h2>Who are Hazel and Jasper?</h2>
+<p>They're our pen names, one for each style of book.</p>
+<ul><li><b>Hazel Northwood</b> is our cozy side: cute characters and bold, easy lines for younger kids.</li><li><b>Jasper Fernley</b> is our explorer side: real animals with names, sizes and facts, plus the Dino-Quest Club chapter books.</li></ul>
+<p>Kip the fox and Juniper the bunny are our mascots. They appear in our free stories and give this website its name.</p>
+<h2>Is it safe to buy?</h2>
+<p>You never pay on this website. Every Buy button opens the book's own page on Amazon, or our Etsy shop for printables. Amazon prints, sells and ships the paperbacks, and it handles payment, delivery and returns. Etsy does the same for printables.</p>
+<h2>What's free?</h2>
+<p>The <a href="/stories/">read-aloud stories</a>, <a href="/free-dinosaur-coloring-pages/">printables</a> and <a href="/puzzles/">puzzles</a> are free, with no sign-up.</p>
+<h2 id="contact">Contact us</h2>
+<p>Question about a book, a mistake to report, or a school or library enquiry? We'd love to hear from you.</p>
+<div class="cta"><a class="btn sun" href="{FORM_WISH}" target="_blank" rel="noopener">Send us a message</a><a class="btn line" href="{IG}" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
+<p class="note">Hazel &amp; Jasper Books, Winnipeg, Manitoba, Canada. If you'd like a reply to the form, include your email address in your message. For an order, payment or return, contact Amazon or Etsy directly: they can see your order and we can't.</p>
+  </div>
+</main>
+{footer()}
+</body>
+</html>
+'''
+write('/about/', about)
 
 # ---------------- 404 ----------------
 nf = head('Page not found | Hazel & Jasper Books', 'This page has moved.', '/404.html').replace('index,follow', 'noindex') + f'''<body>
@@ -723,7 +763,7 @@ def stories_grid():
         ss=[s for s in STORIES if s['band']==band and s.get('live')]
         if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
     return out
-idx = head('Listen to Free Stories for Kids: Read-Aloud Picture Books | Hazel & Jasper',
+idx = head('Free Read-Aloud Stories for Kids | Hazel & Jasper Books',
            'Free illustrated bedtime stories for kids aged 3 to 9. Press play to hear the story read aloud, or turn the sound off and read it to your child yourself.',
            '/stories/', img=SITE + '/stories/' + STORIES[0]['slug'] + '/cover.jpg',
            extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/')])]) + f"""<body>
@@ -748,8 +788,8 @@ for s in STORIES:
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
            "inLanguage": "en", "image": SITE + u + 'cover.jpg', "url": SITE + u, "abstract": s['blurb']}]
-    pg = head(f"{s['title']}: Free Read-Aloud Story, Ages {s['age']} | Hazel & Jasper",
-              s['blurb'] + ' Listen free, or read it together.', u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}" class="{s['series']}">
+    pg = head(f"{s['title']}: Free Story, Ages {s['age'].replace(' to ', '-')}",
+              s.get('meta') or s['blurb'], u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}" class="{s['series']}">
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / <a href="/stories/">Free stories</a> / {e(s['title'])}</p>
@@ -844,7 +884,7 @@ for i, p in enumerate(PUZZLES):
 """)
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/privacy/']
+urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''
@@ -856,10 +896,10 @@ for u in urls:
     sm += f'  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod>{img}</url>\n'
 sm += '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
-open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
 llms = '# Hazel & Jasper Books\n\n> Independent children\'s book publisher in Winnipeg, Canada. Dinosaur and animal colouring books, activity books (ages 2 to 8, printed paperbacks) and the Dino-Quest Club dinosaur chapter books (ages 6 to 9, Kindle eBooks). All sold on Amazon.\n\n## Books\n'
 for b in BOOKS:
-    llms += f'- [{b["t"]}]({SITE}{b["url"]}): {FMT[b["fmt"]][0]} by {b["a"]}, {b["age"].lower()}. {b["d"]}\n'
+    llms += f'- [{b["t"]}]({SITE}{b["url"]}): {"Coming soon (not on sale yet)" if b.get("soon") else FMT[b["fmt"]][0]} by {b["a"]}, {b["age"].lower()}. {b["d"]}\n'
 llms += f'\n## Free printables and puzzles\n- [All free dinosaur coloring pages and printables]({SITE}/free-dinosaur-coloring-pages/)\n' + ''.join(f'- [{p["crumb"]}]({SITE}/printables/{p["slug"]}/): {p["desc"]}\n' for p in PRINTABLES) + ''.join(f'- [{p["crumb"]}]({SITE}/puzzles/{p["slug"]}/): {p["desc"]}\n' for p in PUZZLES)
 open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)
 print('built', len(urls), 'pages; pixel', PIXEL_ID or '(none yet)')

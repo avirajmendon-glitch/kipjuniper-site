@@ -144,7 +144,7 @@
     function draw() {
       board.innerHTML = '';
       tiles.forEach(function (t, i) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'tile' + (t === K * K - 1 ? ' blank' : '');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tile' + (t === K * K - 1 ? ' blank' : ''); b.setAttribute('aria-label', t === K * K - 1 ? 'Empty space' : 'Tile ' + (t + 1));
         if (t !== K * K - 1) { b.style.backgroundImage = 'url(' + img + ')'; b.style.backgroundSize = (K * 100) + '% ' + (K * 100) + '%'; b.style.backgroundPosition = (t % K) * 50 + '% ' + Math.floor(t / K) * 50 + '%'; b.setAttribute('aria-label', 'Piece ' + (t + 1)); }
         b.onclick = function () { slide(i); }; board.appendChild(b);
       });

@@ -2,4 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
+User-agent: Google-Extended
+Allow: /
+Disallow: /tools/
+
 Sitemap: https://kipjuniper.com/sitemap.xml

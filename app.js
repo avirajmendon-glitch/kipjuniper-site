@@ -19,6 +19,10 @@ if(hv&&pz){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();pz.textContent='Play video'}
  pz.onclick=function(){if(hv.paused){hv.play();pz.textContent='Pause video'}else{hv.pause();pz.textContent='Play video'}};
 }
+/* below-the-fold background video: load and play only while it's on screen */
+var bg=document.querySelector('.bgv');
+if(bg&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&'IntersectionObserver' in window)
+ new IntersectionObserver(function(x){if(x[0].isIntersecting){var q=bg.play();q&&q.catch&&q.catch(function(){})}else bg.pause()},{rootMargin:'200px'}).observe(bg);
 /* share */
 var url='https://kipjuniper.com';
 var msg='Dino chapter books, colouring and activity books for kids 2 to 9, plus a free colouring page: ';

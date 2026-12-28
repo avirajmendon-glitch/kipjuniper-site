@@ -69,7 +69,8 @@
   ],
   "intro": "p00.mp3",
   "outro": "p11.mp3",
-  "live": true
+  "live": true,
+  "meta": "Dot the baby dinosaur can only squeak. Kip the fox and Juniper the bunny help him find his roar. Free 3-minute story to hear or read, ages 3 to 6."
  },
  {
   "slug": "the-night-of-the-glowing-footprints",
@@ -152,6 +153,7 @@
   ],
   "intro": "p00.mp3",
   "outro": null,
-  "live": true
+  "live": true,
+  "meta": "Leo and Maya follow glowing footprints back 66 million years and help a lost baby Edmontosaurus. Free 7-minute story to hear or read, ages 6 to 9."
  }
 ]

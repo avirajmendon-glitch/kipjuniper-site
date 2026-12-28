@@ -106,7 +106,7 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.15)}
 .dlg h3{font-size:1.9rem;font-weight:800;margin-bottom:6px;padding-right:40px}
 .meta{font-weight:700;color:#4A5677;margin:0 0 14px}
 .buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.buy .btn{background:var(--night);color:#fff}.buy .btn.alt{background:#fff;color:var(--night);border-color:var(--night)}
+.buy .btn{background:var(--night);color:#fff}.buy .btn.alt{background:#fff;color:var(--night);border-color:var(--night)}.buy .btn.sun{background:var(--sun);color:var(--night)}
 .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--night);background:#fff;color:var(--night);font:700 1.1rem var(--body);cursor:pointer}
 @media (max-width:640px){.dlg{grid-template-columns:1fr;padding:24px}.dlg img{width:150px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

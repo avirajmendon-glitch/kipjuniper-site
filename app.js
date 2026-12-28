@@ -2,7 +2,7 @@
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 /* watch */
 var V=[['r1','Bold & Easy Dinosaurs','bold-and-easy-dinosaur-coloring-book'],['r2','Bugs & Insects','bugs-and-insects-coloring-book'],['r3','Sharks & Ocean Animals','sharks-and-ocean-animals-coloring-book'],['r4','Cozy Easter Bunnies','cozy-easter-bunnies-coloring-book']];
-var V2=[['dq/b1-trex','The T-Rex Tracking Trail','t-rex-tracking-trail'],['dq/b2-turtle','Mystery of the Giant Sea Monsters','mystery-of-the-giant-sea-monsters'],['dq/b3-pterosaur','Flight of the Sky Giants','flight-of-the-sky-giants'],['dq/b4-stegosaurus','The Stegosaurus Secret (coming soon)','the-stegosaurus-secret'],['dq/b5-mammoth','Escape from Ice Age Island (coming soon)','escape-from-ice-age-island']];
+var V2=[['dq/b1-trex','The T-Rex Tracking Trail','t-rex-tracking-trail'],['dq/b2-turtle','Mystery of the Giant Sea Monsters','mystery-of-the-giant-sea-monsters'],['dq/b3-pterosaur','Flight of the Sky Giants','flight-of-the-sky-giants'],['dq/b4-stegosaurus','The Stegosaurus Secret','the-stegosaurus-secret'],['dq/b5-mammoth','Escape from Ice Age Island','escape-from-ice-age-island']];
 var allVids=[];
 function build(ph,V){
  ph.innerHTML=V.map(function(x){return '<div><div class="phone" role="button" tabindex="0" aria-label="Play the '+esc(x[1])+' video"><video src="/v/'+x[0]+'.mp4" poster="/v/'+x[0]+'.jpg" playsinline preload="none"></video><span class="lbl">'+esc(x[1])+'</span></div><a class="go" href="/books/'+x[2]+'/">See this book</a></div>'}).join('');

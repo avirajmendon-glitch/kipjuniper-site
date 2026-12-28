@@ -34,12 +34,12 @@ BOOKS = [
       d='Helping a baby pterosaur get home, and learning that kindness is a superpower.',
       long='High on a cliff, Leo and Maya find a lost baby pterosaur. Getting it back to its colony means climbing, gliding and dodging a hungry hunter, and finding out that pterosaurs were not dinosaurs at all. A warm story about courage, kindness and real prehistoric flyers.',
       pts=['Pterosaurs like Quetzalcoatlus, with real facts','A gentle story about kindness and courage','Book 3 of the Dino-Quest Club series','Short chapters with pictures']),
- dict(k='b4', slug='the-stegosaurus-secret', fmt='ebook', series='dq', n=4, asin=None, soon=True,
+ dict(k='b4', slug='the-stegosaurus-secret', fmt='ebook', series='dq', n=4, asin='B0HY1HH747', flag='New',
       t='The Stegosaurus Secret', a='Jasper Fernley', age='Ages 6 to 9',
       d='A lost baby Stegosaurus, a prowling Allosaurus, and a lesson about honesty in the Jurassic jungle.',
       long='Grandpa\'s Fossil Compass glows green, and Leo and Maya land 150 million years ago in the fern jungles of the Late Jurassic. Leo rushes ahead and scares a baby Stegosaurus named Bramble away from its herd. To get Bramble home past giant Brachiosaurus and a stalking Allosaurus, Leo has to own up to his mistake, slow down and listen.',
       pts=['10 short chapters with a picture at the start of each','Real facts about Stegosaurus, its plates and its spiky tail','A gentle story about honesty and listening','Book 4 of the Dino-Quest Club series']),
- dict(k='b5', slug='escape-from-ice-age-island', fmt='ebook', series='dq', n=5, asin=None, soon=True,
+ dict(k='b5', slug='escape-from-ice-age-island', fmt='ebook', series='dq', n=5, asin='B0HY1HSMT1', flag='New',
       t='Escape from Ice Age Island', a='Jasper Fernley', age='Ages 6 to 9',
       d='The series finale: woolly mammoths, a giant ground sloth and a rising Ice Age river.',
       long='The last symbol on the Fossil Compass glows icy blue and sends Leo and Maya 20,000 years back to the Ice Age. Spring floods are turning their valley into an island, and they team up with a gentle giant ground sloth and a woolly mammoth herd to find a way out, while a saber-toothed cat watches from the cliffs. Everything they learned in Books 1 to 4 comes together in the finale.',
@@ -102,7 +102,7 @@ BOOKS = [
 ]
 SERIES = {
  'dq': dict(t='The Dino-Quest Club', who='Chapter books by Jasper Fernley', c='var(--sky)',
-            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. Books 4 and 5 are coming soon on Kindle and in paperback, so watch this space. Ages 6 to 9.'),
+            b='Kindle eBooks you read on a Kindle, phone or tablet. Read them in order: each adventure leads into the next. All five books are out now, from the first fossil compass clue to the Ice Age finale. Ages 6 to 9.'),
  'ex': dict(t='Explorer Club', who='Colouring and activity books by Jasper Fernley', c='var(--leaf)',
             b='Printed paperbacks, shipped by Amazon. Real dinosaurs, sharks and bugs, drawn true to life with names, sizes and facts.'),
  'kj': dict(t='Kip & Juniper colouring adventures', who='Colouring books by Hazel Northwood', c='var(--berry)',
@@ -365,7 +365,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   <span class="swimmer" style="top:72%;animation-duration:24s;animation-delay:-11s" aria-hidden="true"><svg viewBox="0 0 60 30" width="34"><path d="M5 15 C 15 2 38 2 46 15 C 38 28 15 28 5 15Z" fill="#F2638C"/><path d="M44 15 L58 5 L55 15 L58 25Z" fill="#F2638C"/><circle cx="14" cy="13" r="2.4" fill="#08303A"/></svg></span>
   <div class="wrap">
     <h2>The bookshelf</h2>
-    <p class="sub">Dive in: three series, 14 books out now and 2 more on the way. Tap a cover to see inside and buy it on Amazon.</p>
+    <p class="sub">Dive in: three series and 16 books, all out now. Tap a cover to see inside and buy it on Amazon.</p>
     {shelves}
   </div>
 </section>

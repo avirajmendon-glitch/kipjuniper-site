@@ -271,6 +271,17 @@ def buy_html(b, fmt_word):
             if b['fmt'] == 'ebook' else "Printed and shipped by Amazon. Prime shipping where available.")
     return stores_html(b, fmt_word) + f'<p class="note">{note}</p>'
 
+def real_block(src, h2, lead, cls=''):
+    """Real Dinosaurs (best seller) with one big Amazon.ca button. src names the spot in the visitor panel."""
+    b = BY['real']; a = b['asin']
+    return (f'<section class="topbook {cls}" data-from="real ({src})" aria-label="{e(b["t"])}">'
+            f'<a class="tb-cover" href="{b["url"]}"><img src="/c/real.jpg" alt="{e(b["t"])} cover, by {e(b["a"])}" width="387" height="500"{"" if cls else " loading=lazy"}></a>'
+            f'<div class="tb-copy"><p class="tb-tag">Our best seller · {e(b["age"])}</p><h2>{h2}</h2><p>{lead}</p>'
+            f'<a class="btn sun tb-buy" data-buy="ca" href="https://www.amazon.ca/dp/{a}" target="_blank" rel="noopener">Buy on Amazon.ca</a>'
+            f'<p class="tb-alt">In the USA? <a data-buy="com" href="https://www.amazon.com/dp/{a}" target="_blank" rel="noopener">Buy on Amazon.com</a> <span aria-hidden="true">·</span> <a href="{b["url"]}">About the book</a></p>'
+            f'</div></section>')
+REAL_END = lambda src: real_block(src, 'Ready to meet 50 real dinosaurs?', 'The Dinosaur Coloring Book has 50 real dinosaurs to color, each with its name, size and a fun fact. Printed paperback by Jasper Fernley.')
+
 # ---------------- home ----------------
 shelves = ''.join(f'''
  <div class="series" id="{sk}">
@@ -310,6 +321,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
 </header>
 
 <main>
+<div class="wrap tb-home">{real_block('home', '50 real dinosaurs to color', 'From T. rex and Triceratops to lesser-known favourites. Every page has a name, a size and a fun fact, with one picture per page. Large printed paperback by Jasper Fernley.', 'first')}</div>
 <section class="freekids" id="free-for-kids">
   <div class="wrap">
     <h2>Free for kids, no sign-up</h2>
@@ -536,6 +548,7 @@ free = head('Free Dinosaur Printables: Coloring, Mazes, Dot-to-Dot & Quiz | Haze
     <p>Our coloring and activity books have dozens more, with a fun fact on every page.</p>
     {book_cards(dinos)}
   </div>
+  {REAL_END('printables')}
 </main>
 {footer()}
 <script src="/printables.js?v={V('printables.js')}" defer></script>
@@ -600,6 +613,7 @@ for p in PRINTABLES:
   <section class="prose" style="max-width:none;padding-top:0"><h2>More free dinosaur printables</h2>{free_cards(p['rel'])}
     <p><a href="/free-dinosaur-coloring-pages/">See all free dinosaur coloring pages and printables</a></p>
     <h2>Books with more pages like this</h2>{book_cards([BY[k] for k in p['books']])}</section>
+  {REAL_END('printable ' + p['slug'])}
 </main>
 {footer()}
 <script src="/printables.js?v={V('printables.js')}" defer></script>{MEET_JS if p['slug'] in MEET else ''}
@@ -624,6 +638,7 @@ story = head('Free Dinosaur Story Sample for Kids: The T-Rex Tracking Trail | Ha
     <p class="tbc">What will Leo and Maya find in Grandpa's trunk? Read the rest of the free sample on Amazon…</p>
     <div class="cta"><a class="btn sun" href="https://www.amazon.com/dp/{BY['trex']['asin']}" target="_blank" rel="noopener" data-buy="com">Read the free sample on Amazon</a><a class="btn line" href="{BY['trex']['url']}">About the book</a></div>
   </article>
+  {REAL_END('free-story')}
 </main>
 {footer()}
 </body>
@@ -718,6 +733,7 @@ idx = head('Listen to Free Stories for Kids: Read-Aloud Picture Books | Hazel & 
   <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Listen to free stories for kids</h1>
   <p>Short picture-book stories with our characters. Press play and the story is read aloud as the pages turn, or switch to <b>I'll read it</b> and read it to your child yourself. Free, no sign-up.</p></div>
   {stories_grid()}
+  {REAL_END('stories')}
 </main>
 {footer()}
 </body>
@@ -760,6 +776,7 @@ for s in STORIES:
     <div class="rdots" aria-hidden="true"></div>
     <p class="rtip">Tip: tap the picture or use the arrow keys to turn pages. In "I'll read it" mode there's no sound, so you can be the storyteller.</p>
   </section>
+  {REAL_END('story ' + s['slug'])}
 </main>
 {footer()}
 <script src="/reader.js?v={V('reader.js')}" defer></script>

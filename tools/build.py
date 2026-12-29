@@ -784,14 +784,14 @@ write('/404.html', nf)
 
 
 # ---------------- free read-aloud stories ----------------
-BAND = {'little': 'Little listeners', 'big': 'Big kids'}
+BAND = {'tiny': 'Tiny readers', 'little': 'Little listeners', 'big': 'Big kids'}
 def story_card(s):
     return (f'<a class="scard" href="/stories/{s["slug"]}/"><img src="/stories/{s["slug"]}/cover.jpg" alt="" loading="lazy" width="320" height="427">'
             f'<span class="sc-age">Ages {s["age"]} · {s["mins"]} min</span><b>{e(s["title"])}</b><small>{e(s["seriesname"])} · {e(s["author"])}</small>'
             f'<span class="sc-play" aria-hidden="true">▶ Listen</span></a>')
 def stories_grid():
     out=''
-    for band in ('little','big'):
+    for band in ('tiny','little','big'):
         ss=[s for s in STORIES if s['band']==band and s.get('live')]
         if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
     return out
@@ -836,7 +836,7 @@ for s in STORIES:
       {pages}
       <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
         <div class="talk"><b>Talk about it together</b><ul>{''.join(f'<li>{e(q)}</li>' for q in s['talk'])}</ul></div>
-        <a class="endbook" href="{eb['url']}"><img src="/c/{eb['k']}.jpg" alt="" width="120" height="155"><span>More of these friends to colour in<b>{e(eb['t'])}</b><small>by {e(eb['a'])} · see it on Amazon</small></span></a>
+        <a class="endbook" href="{eb['url']}"><img src="/c/{eb['k']}.jpg" alt="" width="120" height="155"><span>{e(s.get('hook') or ('What happens next? Read the chapter books' if eb['fmt']=='ebook' else 'More of these friends to colour in'))}<b>{e(eb['t'])}</b><small>by {e(eb['a'])} · on Amazon</small><span class="btn sun">Get the book ▶</span></span></a>
         <div class="cta"><button class="btn line" type="button" data-again>Read it again</button><a class="btn sun" href="/stories/">More free stories</a></div></div></figure>
     </div>
     <div class="rctl">

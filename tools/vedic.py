@@ -45,7 +45,7 @@ NINES = ('<section class="trick" id="nines"><p class="page-age">from age 6</p><h
          '<details><summary>8 × 9 = ?</summary><p>72 (bend finger 8: 7 before, 2 after)</p></details></section>')
 
 
-def page_body(e):
+def page_body(e, reviews=()):
     cards = ''
     for name, age, idea, example, why, tries in TRICKS:
         qs = ''.join(f'<details><summary>{e(q)} = ?</summary><p>{e(a)}</p></details>' for q, a in tries)
@@ -57,4 +57,5 @@ def page_body(e):
             '👇 Read one trick, work the example together, then tap a sum to check the answer.</p>'
             '<p><b>Good to know:</b> Vedic maths is a set of shortcuts popularised by Bharati Krishna Tirtha in a book published in 1965. '
             'They add to what children learn at school and do not replace understanding how numbers work. '
-            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p></div>' + NINES + TICKET + cards)
+            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p></div>' + NINES + TICKET + cards
+            + (('<section class="trick"><h2>What other parents say</h2>' + ''.join(f'<blockquote>{e(r["text"])}<cite>{e(r["name"])}</cite></blockquote>' for r in reviews) + '</section>') if reviews else ''))

@@ -719,7 +719,7 @@ priv = head('Privacy and cookies | Hazel & Jasper Books', 'How kipjuniper.com ha
 <p>Last updated 2026-12-27.</p>
 <h2>What this site collects</h2>
 <p>The pages on this website have no accounts and never ask for payment details. When you buy a book you buy it on Amazon, and when you buy a printable you buy it on Etsy, so their own privacy notices apply there.</p>
-<p>Two buttons open a Google Form, and both are optional: "Sign up for free pages" collects your email address so we can send you new printables, and "Send us an idea" collects whatever you choose to write. Google stores the answers and only we read them. We don't sell or share them. To be taken off the email list, message us any time.</p>
+<p>Two buttons open a Google Form, and both are optional: "Sign up for free pages" collects your email address so we can send you new printables, and "Send us an idea" collects whatever you choose to write. The optional note under each maths trick goes to the same Google Form: your first name or nickname and what you wrote. Google stores the answers and only we read them. A comment is shown to other parents only if you tick the box allowing it. We don't sell or share them. To be taken off the email list, message us any time.</p>
 <h2>Cookies</h2>
 <p>We only use one optional tool: the Meta Pixel from Meta (Facebook and Instagram). It tells us which of our ads bring visitors to this site, and it lets us show our ads to people who visited. It sets cookies and sends Meta details such as the pages you view and your browser type.</p>
 <p>The Meta Pixel stays off unless you choose "Allow" in the cookie box. You can change your choice any time with "Cookie settings" at the bottom of every page. If you choose "No thanks", nothing is sent to Meta.</p>
@@ -976,7 +976,7 @@ for _g, (_slug, _t, _lead) in TAP.items():
     extra_page(f'/games/{_slug}/', _t, f'{_t}: a free tap game for young children. No sign-up.', _t,
         f'<div class="prose"><h1>{_t}</h1><p>👇 {_lead}</p></div><div id="tapgame" data-game="{_g}"><p class="tg-q"></p><div class="tg-a"></div><p class="tg-msg" aria-live="polite"></p></div>',
         f'<script src="/games.js?v={V("games.js")}"></script>')
-extra_page('/vedic-maths-for-kids/', 'Vedic Maths Tricks for Parents and Kids', 'Easy mental maths tricks from Vedic maths to try with your child, with worked examples and answers.', 'Maths tricks', vedic.page_body(e), f'<script src="/ticket.js?v={V("ticket.js")}"></script>')
+extra_page('/vedic-maths-for-kids/', 'Vedic Maths Tricks for Parents and Kids', 'Easy mental maths tricks from Vedic maths to try with your child, with worked examples and answers.', 'Maths tricks', vedic.page_body(e, _j.load(open(os.path.join(ROOT, 'tools', 'reviews.json'), encoding='utf8'))), f'<script src="/ticket.js?v={V("ticket.js")}"></script><script src="/feedback.js?v={V("feedback.js")}"></script>')
 def age_extras(a):
     out = ''
     for g in {'2-4': ['count'], '4-6': ['count', 'ten'], '6-9': ['ten']}[a['slug']]:

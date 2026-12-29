@@ -37,6 +37,14 @@ TICKET = ('<section class="trick" id="ticket"><p class="page-age">from age 8 · 
           '<p class="tk-msg" aria-live="polite"></p></section>')
 
 
+NINES = ('<section class="trick" id="nines"><p class="page-age">from age 6</p><h2>The 9 times finger trick</h2>'
+         '<p>👇 Press play and copy along with your own hands.</p>'
+         '<video controls playsinline preload="none" poster="/videos/nines.jpg" width="720" height="720" aria-label="Video: the 9 times finger trick"><source src="/videos/nines.mp4" type="video/mp4"></video>'
+         '<p>Hold up ten fingers and count from the left. For 4 × 9, bend finger number 4. The fingers before it are the tens (3) and the fingers after it are the ones (6): 36.</p>'
+         '<p><b>You are the teacher now:</b> show a grown-up how to do 8 × 9.</p>'
+         '<details><summary>8 × 9 = ?</summary><p>72 (bend finger 8: 7 before, 2 after)</p></details></section>')
+
+
 def page_body(e):
     cards = ''
     for name, age, idea, example, why, tries in TRICKS:
@@ -49,4 +57,4 @@ def page_body(e):
             '👇 Read one trick, work the example together, then tap a sum to check the answer.</p>'
             '<p><b>Good to know:</b> Vedic maths is a set of shortcuts popularised by Bharati Krishna Tirtha in a book published in 1965. '
             'They add to what children learn at school and do not replace understanding how numbers work. '
-            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p></div>' + TICKET + cards)
+            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p></div>' + NINES + TICKET + cards)

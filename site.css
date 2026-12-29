@@ -409,3 +409,4 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 .trick summary{cursor:pointer;font-weight:700;font-size:1.15rem;padding:8px 0}
 .tk-sum{font:800 clamp(2.4rem,8vw,3.6rem) var(--serif);color:var(--sun);margin:8px 0 14px}.tk-steps li{background:#FBF6EA;color:#2A2320;border-radius:12px;padding:12px 16px;margin:10px 0;font-weight:700}
 #tk-guess{font:700 1.2rem var(--body);width:110px;padding:10px;border-radius:10px;border:0;margin-right:8px}
+.trick video{display:block;width:100%;max-width:460px;height:auto;border-radius:16px;margin:12px auto}

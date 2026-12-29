@@ -189,7 +189,7 @@
     "audio": "p03.mp3"
    },
    {
-    "text": "Under the ferns they tiptoed, soft as soft. One, two, three, four! Shhh. Can you tiptoe too?",
+    "text": "Under the ferns they tiptoed. One, two, three, four! Shhh.",
     "img": "a04.jpg",
     "audio": "p04.mp3"
    },
@@ -200,7 +200,7 @@
    }
   ],
   "intro": "p00.mp3",
-  "outro": "p06.mp3",
+  "outro": null,
   "live": true,
   "meta": "Something is glowing in the grass! Count one, two, three, four, five little pebbles with Juniper, Kip and Dot, and see where they lead.",
   "w": 750,

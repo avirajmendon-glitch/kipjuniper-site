@@ -762,6 +762,7 @@ about = head('About Hazel & Jasper Books, Winnipeg: Who We Are & Contact',
 <p>The <a href="/stories/">read-aloud stories</a>, <a href="/free-dinosaur-coloring-pages/">printables</a> and <a href="/puzzles/">puzzles</a> are free, with no sign-up.</p>
 <h2 id="contact">Contact us</h2>
 <p>Question about a book, a mistake to report, or a school or library enquiry? We'd love to hear from you.</p>
+<p>Story narration on this site is a computer (AI) voice.</p>
 <div class="cta"><a class="btn sun" href="{FORM_WISH}" target="_blank" rel="noopener">Send us a message</a><a class="btn line" href="{IG}" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="{FB}" target="_blank" rel="noopener">Facebook</a></div>
 <p class="note">Hazel &amp; Jasper Books, Winnipeg, Manitoba, Canada. If you'd like a reply to the form, include your email address in your message. For an order, payment or return, contact Amazon or Etsy directly: they can see your order and we can't.</p>
   </div>

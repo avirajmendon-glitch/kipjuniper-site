@@ -261,10 +261,10 @@ a.book{text-decoration:none;color:inherit}
 .rmode button{font:700 1rem var(--body);padding:10px 18px;border-radius:999px;border:2px solid var(--mist);background:transparent;color:#fff;cursor:pointer}
 .rmode button.on{background:var(--mist);color:var(--night)}
 .rbook{position:relative;background:#FBF6EA;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;cursor:pointer;min-height:420px}
-.spage{display:none;margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.spage{display:none;margin:0;grid-template-columns:auto minmax(0,1fr);align-items:center}
 .spage.on{display:grid;animation:pturn .45s ease}
 @keyframes pturn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-.spage img{width:100%;height:100%;max-height:640px;object-fit:cover;display:block}
+.spage img{margin:auto;width:auto;height:min(640px,calc(100vh - 170px));min-height:360px;max-width:52vw;object-fit:contain;display:block}
 .spage figcaption{color:#2A2320;font:600 clamp(1.2rem,2.2vw,1.55rem)/1.55 var(--serif);padding:28px clamp(22px,4vw,56px)}
 .spage .pno{position:absolute;right:18px;bottom:12px;color:#9A8F80;font:700 .85rem var(--body)}
 .spage.cover figcaption{text-align:center}.spage.cover figcaption b{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}
@@ -283,7 +283,7 @@ a.book{text-decoration:none;color:inherit}
 .rtip{text-align:center;color:var(--mist);font-size:.9rem;max-width:620px;margin:0 auto}
 .storyband{background:var(--night2);border-radius:26px;padding:30px clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:center}
 .storyband img{width:100%;border-radius:16px}
-@media (max-width:760px){.spage.on{grid-template-columns:1fr}.spage img{max-height:none;aspect-ratio:auto}.spage figcaption{padding:20px 20px 34px}.storyband{grid-template-columns:1fr}.rctl{gap:8px}.rbtn{min-height:48px;padding:0 14px;font-size:.95rem}.rplay{width:64px;height:64px}}
+@media (max-width:760px){.spage.on{grid-template-columns:1fr}.spage img{width:100%;height:auto;max-width:100%;min-height:0;aspect-ratio:auto}.spage figcaption{padding:20px 20px 34px}.storyband{grid-template-columns:1fr}.rctl{gap:8px}.rbtn{min-height:48px;padding:0 14px;font-size:.95rem}.rplay{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){.spage.on{animation:none}.scard{transition:none}}
 /* ---- puzzles ---- */
 .pzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:18px}

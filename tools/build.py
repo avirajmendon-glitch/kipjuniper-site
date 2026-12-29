@@ -419,7 +419,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
       <div><h2>Listen to free stories for kids</h2>
         <p class="sub">Short picture-book stories with our characters, read aloud while the pages turn. Or press <b>I'll read it</b> and be the storyteller yourself.</p>
         <div class="cta"><a class="btn sun" href="/stories/{STORIES[0]['slug']}/">▶ Play “{e(STORIES[0]['title'])}”</a><a class="btn line" href="/stories/">All free stories</a></div></div>
-      <a href="/stories/{STORIES[0]['slug']}/"><img src="/stories/{STORIES[0]['slug']}/cover.jpg" alt="Cover of {e(STORIES[0]['title'])}" loading="lazy" width="640" height="853"></a>
+      <a href="/stories/{STORIES[0]['slug']}/"><img src="/stories/{STORIES[0]['slug']}/cover.jpg" alt="Cover of {e(STORIES[0]['title'])}" loading="lazy" width="608" height="801"></a>
     </div>
   </div>
 </section>
@@ -815,7 +815,7 @@ write('/stories/', idx)
 for s in STORIES:
     eb = BY[s['endbook']]
     u = '/stories/' + s['slug'] + '/'
-    pages = ''.join(f'<figure class="spage" data-a="{(u + p['audio']) if p.get('audio') else ''}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="640" height="1052"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
+    pages = ''.join(f'<figure class="spage" data-a="{(u + p['audio']) if p.get('audio') else ''}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="608" height="1000"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
     ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/'), (s['title'], u)]),
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
@@ -832,7 +832,7 @@ for s in STORIES:
       <button type="button" data-mode="self" aria-pressed="false">📖 I'll read it</button>
     </div>
     <div class="rbook">
-      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="640" height="853"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
+      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="608" height="801"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
       {pages}
       <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
         <div class="talk"><b>Talk about it together</b><ul>{''.join(f'<li>{e(q)}</li>' for q in s['talk'])}</ul></div>

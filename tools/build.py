@@ -815,7 +815,7 @@ write('/stories/', idx)
 for s in STORIES:
     eb = BY[s['endbook']]
     u = '/stories/' + s['slug'] + '/'
-    pages = ''.join(f'<figure class="spage" data-a="{(u + p['audio']) if p.get('audio') else ''}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="608" height="1000"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
+    pages = ''.join(f'<figure class="spage" data-a="{(u + p['audio']) if p.get('audio') else ''}" aria-hidden="true"><img src="{u}{p["img"]}" alt="" {"loading=lazy " if i>1 else ""}width="{s.get('w',608)}" height="{s.get('h',1000)}"><figcaption>{e(p["text"])}{('<span class="fact"><b>Dino fact</b>' + e(p['fact']) + '</span>') if p.get('fact') else ''}</figcaption><span class="pno">{i}</span></figure>' for i, p in enumerate(s['pages'], 1))
     ld = [org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/'), (s['title'], u)]),
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
@@ -832,7 +832,7 @@ for s in STORIES:
       <button type="button" data-mode="self" aria-pressed="false">📖 I'll read it</button>
     </div>
     <div class="rbook">
-      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="608" height="801"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
+      <figure class="spage cover on"><img src="{u}cover.jpg" alt="Cover of {e(s['title'])}" width="{s.get('w',608)}" height="{s.get('ch',801)}"><figcaption>{'<span class="stamp">DINO-QUEST CLUB · CASE FILE</span>' if s['series']=='dq' else ''}<b>{e(s['title'])}</b><br>{e(s['seriesname'])} by {e(s['author'])}</figcaption></figure>
       {pages}
       <figure class="spage endp" aria-hidden="true"><div class="endin"><p class="tend">The end</p><p class="lesson">{e(s['lesson'])}</p>
         <div class="talk"><b>Talk about it together</b><ul>{''.join(f'<li>{e(q)}</li>' for q in s['talk'])}</ul></div>
@@ -949,16 +949,46 @@ def age_page(a):
   {later}
   <h2>3. Play</h2>
   {free_cards([PZ_KEY[g] for g in a['games']], 'z')}
+  {age_extras(a)}
 </main>
 {footer()}
 </body>
 </html>
 """)
+# ---------------- tap games and parents' maths page ----------------
+import vedic
+TAP = {'count': ('count-the-dinosaurs', 'Count the dinosaurs', 'Count them together, then tap the number.'),
+       'ten': ('friends-of-10', 'Friends of 10', 'Which number makes 10? Tap it.')}
+def extra_page(path, title, desc, crumb, body, script=''):
+    write(path, head(f'{title} | Hazel & Jasper', desc, path, extra_ld=[org_ld(), crumbs_ld([('Home', '/'), (crumb, path)])]) + f"""<body>
+{bar()}
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / {crumb}</p>
+  {body}
+</main>
+{footer()}
+{script}
+</body>
+</html>
+""")
+for _g, (_slug, _t, _lead) in TAP.items():
+    extra_page(f'/games/{_slug}/', _t, f'{_t}: a free tap game for young children. No sign-up.', _t,
+        f'<div class="prose"><h1>{_t}</h1><p>👇 {_lead}</p></div><div id="tapgame" data-game="{_g}"><p class="tg-q"></p><div class="tg-a"></div><p class="tg-msg" aria-live="polite"></p></div>',
+        f'<script src="/games.js?v={V("games.js")}"></script>')
+extra_page('/vedic-maths-for-kids/', 'Vedic Maths Tricks for Parents and Kids', 'Easy mental maths tricks from Vedic maths to try with your child, with worked examples and answers.', 'Maths tricks', vedic.page_body(e), f'<script src="/ticket.js?v={V("ticket.js")}"></script>')
+def age_extras(a):
+    out = ''
+    for g in {'2-4': ['count'], '4-6': ['count', 'ten'], '6-9': ['ten']}[a['slug']]:
+        out += f'<a class="bcard fcard" href="/games/{TAP[g][0]}/"><b>{TAP[g][1]}</b><span class="bc-go">Tap to play</span></a>'
+    out = '<div class="bcards fcards">' + out + '</div>'
+    if a['slug'] != '2-4':
+        out += '<h2>For mums and dads</h2><p><a class="btn sun" href="/vedic-maths-for-kids/">Quick maths tricks to teach at home ▶</a></p>'
+    return out
 for _a in AGES: age_page(_a)
 write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + '</section>\n<section class="freekids"', 1))
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
+urls = ['/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

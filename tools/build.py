@@ -915,8 +915,50 @@ for i, p in enumerate(PUZZLES):
 </html>
 """)
 
+# ---------------- age library: three doors, one page per age ----------------
+AGES = [
+ dict(slug='2-4', label='Ages 2 to 4', name='Tiny readers', door='bold', band='tiny', books=['bold','stomp','scarf'], games=['memory']),
+ dict(slug='4-6', label='Ages 4 to 6', name='Little explorers', door='cozy', band='little', books=['cozy','real','activity','big','sharks','bugs','mom','easter','spring','valentine','kip','loud','cloud'], games=['memory','maze']),
+ dict(slug='6-9', label='Ages 6 to 9', name='Big adventurers', door='trex', band='big', books=['trex','sea','sky','b4','b5','bone'], games=['maze','word-search','picture']),
+]
+def door_art(a):
+    f = f'ages/door-{a["slug"]}.jpg'
+    return '/' + f if os.path.exists(os.path.join(ROOT, f)) else f'/c/{a["door"]}.jpg'
+def doors_html():
+    return '<div class="doors">' + ''.join(
+        f'<a class="door d{a["slug"]}" href="/ages/{a["slug"]}/"><img src="{door_art(a)}" alt="" width="300" height="400" loading="lazy"><b>{a["label"]}</b><small>{a["name"]}</small><span class="dgo">Tap to see books ▶</span></a>' for a in AGES) + '</div>'
+def age_page(a):
+    u = f'/ages/{a["slug"]}/'
+    stories = [s for s in STORIES if s['band'] == a['band'] and s.get('live')]
+    read = ('<div class="sgrid">' + ''.join(story_card(s) for s in stories) + '</div>') if stories else '<p>A story for this age is on its way.</p>'
+    bs = [BY[k] for k in a['books']]
+    ready = [x for x in bs if not x.get('soon')]; soon = [x for x in bs if x.get('soon')]
+    later = ('<h2>Coming soon</h2>' + book_cards(soon)) if soon else ''
+    title = f'Books and Free Stories for {a["label"].replace("Ages", "Ages")}'
+    write(u, head(f'{title} | Hazel & Jasper', f'{a["label"]}: a free story, books to take home and games for {a["name"].lower()}.', u,
+                  extra_ld=[org_ld(), crumbs_ld([('Home', '/'), (a['label'], u)])]) + f"""<body>
+{bar()}
+<main class="wrap agepage">
+  <p class="crumbs"><a href="/">Home</a> / {a['label']}</p>
+  <nav class="agetabs" aria-label="Choose an age">{''.join(f'<a href="/ages/{x["slug"]}/"{" aria-current=page" if x is a else ""}>{x["label"]}</a>' for x in AGES)}</nav>
+  <h1>{a['name']}: {a['label'].lower()}</h1>
+  <h2>1. Read a free story</h2>
+  {read}
+  <h2>2. Take the adventure home</h2><p class="dhint">👇 Tap any book to see it and buy it on Amazon.</p>
+  {book_cards(ready)}
+  {later}
+  <h2>3. Play</h2>
+  {free_cards([PZ_KEY[g] for g in a['games']], 'z')}
+</main>
+{footer()}
+</body>
+</html>
+""")
+for _a in AGES: age_page(_a)
+write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + '</section>\n<section class="freekids"', 1))
+
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
+urls = ['/'] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

@@ -390,3 +390,13 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 .pcard .ptitle{line-height:1.25}
 .linkbtn{min-height:32px}
 @media (max-width:760px){.consent{left:10px;right:10px;bottom:10px;padding:12px 14px;border-radius:14px}.consent p{font-size:.85rem;line-height:1.35;margin:0 0 8px}.consent .cta{gap:8px}.consent .cta .btn{padding:10px 16px;font-size:.9rem;min-height:40px}}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.door{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--night);background:var(--sun);border-radius:200px 200px 20px 20px;padding:16px 16px 20px;transition:transform .2s}
+.door:hover,.door:focus-visible{transform:translateY(-8px)}.door.d2-4{background:#F7B6C8}.door.d6-9{background:#8FD8C4}
+.door img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 12px 12px}.door b{font:800 1.6rem var(--serif);margin-top:12px}
+.agetabs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 24px}.agetabs a{border:2px solid var(--leaf);border-radius:30px;padding:8px 20px;font-weight:700;text-decoration:none}
+.agetabs a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--night)}.agepage h2{margin:36px 0 14px}
+@media (max-width:700px){.doors{grid-template-columns:1fr}.door{max-width:300px;margin:0 auto}}
+.dhint{font-size:1.2rem;font-weight:700;margin:0 0 16px}
+.door{padding-top:44px}.door img{width:auto;height:min(340px,42vh);max-width:100%;border-radius:12px}
+.dgo{margin-top:10px;background:var(--night);color:#fff;border-radius:30px;padding:10px 20px;font-weight:700}

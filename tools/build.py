@@ -157,6 +157,7 @@ STORIES_LIVE = True
 STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
 
 def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website'):
+    if len(title) > 70 and title.endswith(' | Hazel & Jasper'): title = title[:-len(' | Hazel & Jasper')]
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (extra_ld or []))
     return f'''<!doctype html>
 <html lang="en-CA">
@@ -992,7 +993,7 @@ for _g, (_slug, _t, _lead) in TAP.items():
         f'<div class="prose"><h1>{_t}</h1><p>👇 {_lead}</p></div><div id="tapgame" data-game="{_g}"><p class="tg-q"></p><div class="tg-a"></div><p class="tg-msg" aria-live="polite"></p></div>' + (TEN_HELP if _g == 'ten' else ''),
         f'<script src="/games.js?v={V("games.js")}"></script>')
 extra_page('/vedic-maths-for-kids/', 'Vedic Maths Tricks for Parents and Kids', 'Easy mental maths tricks from Vedic maths to try with your child, with worked examples and answers.', 'Maths tricks', vedic.page_body(e, _j.load(open(os.path.join(ROOT, 'tools', 'reviews.json'), encoding='utf8'))), f'<script src="/ticket.js?v={V("ticket.js")}"></script><script src="/feedback.js?v={V("feedback.js")}"></script>')
-extra_page('/9-times-table-finger-trick/', '9 Times Table Finger Trick: Video and Free Worksheet', 'Learn the 9 times table with your fingers: a short video, simple steps and a free printable worksheet.', '9 times finger trick',
+extra_page('/9-times-table-finger-trick/', '9 Times Table Finger Trick: Video & Worksheet', 'Learn the 9 times table with your fingers: a short video, simple steps and a free printable worksheet.', '9 times finger trick',
     '<div class="prose"><h1>9 times table finger trick</h1><p>Watch, copy with your own hands, then try the worksheet.</p></div>'
     '<section class="trick"><video controls playsinline preload="none" poster="/videos/nines.jpg" width="720" height="720" aria-label="Video: the 9 times finger trick"><source src="/videos/nines.mp4" type="video/mp4"></video>'
     '<h2>How it works</h2><ol><li>Hold up all ten fingers and count them from the left.</li><li>For 4 x 9, bend finger number 4.</li><li>Fingers before the bent one are tens: 3.</li><li>Fingers after it are ones: 6. The answer is 36.</li></ol>'

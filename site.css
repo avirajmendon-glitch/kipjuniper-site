@@ -415,3 +415,18 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 .fb-pick{display:inline-block;border:2px solid var(--leaf);border-radius:30px;padding:8px 16px;margin:0 8px 8px 0;cursor:pointer}
 .fb label[for]{display:block;font-weight:700;margin:8px 0 4px}.fb input:not([type]),.fb textarea{width:100%;max-width:460px;border:0;border-radius:10px;padding:10px;font:400 1rem var(--body)}
 .fb-ok{display:block;margin:10px 0}.fb-note{font-size:.9rem;color:var(--mist)}.trick blockquote{margin:12px 0;background:#FBF6EA;color:#2A2320;border-radius:12px;padding:14px 18px}.trick cite{display:block;margin-top:6px;font-weight:700}
+/* age doors: each picture fills its archway, like a door into a storybook world */
+#ages{position:relative;margin-top:28px;margin-bottom:28px;padding:44px 24px 40px;border-radius:36px;text-align:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#1d5a72 0,#0b3447 45%,#071f30 100%)}
+#ages::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 8% 18%,#fff 60%,transparent),radial-gradient(3px 3px at 22% 8%,#ffe9a8 60%,transparent),radial-gradient(2px 2px at 37% 24%,#fff 60%,transparent),radial-gradient(3px 3px at 63% 10%,#fff 60%,transparent),radial-gradient(2px 2px at 78% 22%,#ffe9a8 60%,transparent),radial-gradient(3px 3px at 93% 12%,#fff 60%,transparent),radial-gradient(2px 2px at 4% 62%,#ffe9a8 60%,transparent),radial-gradient(2px 2px at 97% 70%,#fff 60%,transparent);animation:twinkle 3.2s ease-in-out infinite alternate}
+#ages>*{position:relative}
+#ages h2{font-size:clamp(2rem,4.5vw,3.2rem);color:#FFE29A;margin:0 0 6px}#ages .dhint{color:#DDF3F7;margin-bottom:28px}
+#ages .doors{gap:30px;align-items:start}
+#ages .door{--ring:#FF8FB4;padding:10px 10px 18px;background:var(--ring);color:var(--night);border-radius:999px 999px 30px 30px;box-shadow:0 0 0 4px #FFE29A,0 26px 40px -18px #000,0 0 46px -8px var(--ring);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#ages .door.d4-6{--ring:#FFC53D}#ages .door.d6-9{--ring:#5FD3B4}
+#ages .door img{width:100%;height:auto;max-width:none;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px}
+#ages .door b{position:relative;margin-top:-30px;background:#FFF8E7;border-radius:40px;padding:8px 22px;font-size:1.5rem;box-shadow:0 8px 16px -6px #0007}
+#ages .door small{font-weight:700;font-size:1.05rem;margin-top:10px}#ages .dgo{font-size:1.05rem;animation:nudge 2.4s ease-in-out infinite}
+#ages .door:hover,#ages .door:focus-visible{transform:translateY(-12px) rotate(-1deg) scale(1.02);box-shadow:0 0 0 5px #fff,0 36px 50px -20px #000,0 0 70px 0 var(--ring)}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (max-width:700px){#ages{padding:32px 14px}#ages .door{max-width:320px}}
+@media (prefers-reduced-motion:reduce){#ages::before,#ages .dgo{animation:none}#ages .door{transition:none}}

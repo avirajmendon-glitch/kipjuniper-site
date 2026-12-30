@@ -415,18 +415,23 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 .fb-pick{display:inline-block;border:2px solid var(--leaf);border-radius:30px;padding:8px 16px;margin:0 8px 8px 0;cursor:pointer}
 .fb label[for]{display:block;font-weight:700;margin:8px 0 4px}.fb input:not([type]),.fb textarea{width:100%;max-width:460px;border:0;border-radius:10px;padding:10px;font:400 1rem var(--body)}
 .fb-ok{display:block;margin:10px 0}.fb-note{font-size:.9rem;color:var(--mist)}.trick blockquote{margin:12px 0;background:#FBF6EA;color:#2A2320;border-radius:12px;padding:14px 18px}.trick cite{display:block;margin-top:6px;font-weight:700}
-/* age doors: each picture fills its archway, like a door into a storybook world */
-#ages{position:relative;margin-top:28px;margin-bottom:28px;padding:44px 24px 40px;border-radius:36px;text-align:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#1d5a72 0,#0b3447 45%,#071f30 100%)}
-#ages::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(2px 2px at 8% 18%,#fff 60%,transparent),radial-gradient(3px 3px at 22% 8%,#ffe9a8 60%,transparent),radial-gradient(2px 2px at 37% 24%,#fff 60%,transparent),radial-gradient(3px 3px at 63% 10%,#fff 60%,transparent),radial-gradient(2px 2px at 78% 22%,#ffe9a8 60%,transparent),radial-gradient(3px 3px at 93% 12%,#fff 60%,transparent),radial-gradient(2px 2px at 4% 62%,#ffe9a8 60%,transparent),radial-gradient(2px 2px at 97% 70%,#fff 60%,transparent);animation:twinkle 3.2s ease-in-out infinite alternate}
-#ages>*{position:relative}
-#ages h2{font-size:clamp(2rem,4.5vw,3.2rem);color:#FFE29A;margin:0 0 6px}#ages .dhint{color:#DDF3F7;margin-bottom:28px}
-#ages .doors{gap:30px;align-items:start}
-#ages .door{--ring:#FF8FB4;padding:10px 10px 18px;background:var(--ring);color:var(--night);border-radius:999px 999px 30px 30px;box-shadow:0 0 0 4px #FFE29A,0 26px 40px -18px #000,0 0 46px -8px var(--ring);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-#ages .door.d4-6{--ring:#FFC53D}#ages .door.d6-9{--ring:#5FD3B4}
-#ages .door img{width:100%;height:auto;max-width:none;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px}
-#ages .door b{position:relative;margin-top:-30px;background:#FFF8E7;border-radius:40px;padding:8px 22px;font-size:1.5rem;box-shadow:0 8px 16px -6px #0007}
-#ages .door small{font-weight:700;font-size:1.05rem;margin-top:10px}#ages .dgo{font-size:1.05rem;animation:nudge 2.4s ease-in-out infinite}
-#ages .door:hover,#ages .door:focus-visible{transform:translateY(-12px) rotate(-1deg) scale(1.02);box-shadow:0 0 0 5px #fff,0 36px 50px -20px #000,0 0 70px 0 var(--ring)}
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@media (max-width:700px){#ages{padding:32px 14px}#ages .door{max-width:320px}}
-@media (prefers-reduced-motion:reduce){#ages::before,#ages .dgo{animation:none}#ages .door{transition:none}}
+/* the library tree: one painted scene, each door a link */
+#ages{margin-top:28px;margin-bottom:28px;text-align:center}
+#ages h2{font-size:clamp(2rem,4.5vw,3.2rem);color:#FFE29A;margin:0 0 6px}#ages .dhint{color:#DDF3F7;margin-bottom:22px}
+.tree{position:relative;container-type:inline-size;border-radius:32px;overflow:hidden;box-shadow:0 0 0 3px #FFE29A,0 34px 50px -24px #000}
+.tree>img{width:100%;height:auto}
+.tdoor{--c:#FF9DBB;position:absolute;left:calc(var(--x) - 13.5%);width:27%;top:46%;bottom:0;text-decoration:none;border-radius:50% 50% 24px 24px}
+.tdoor.t4-6{--c:#FFD05A}.tdoor.t6-9{--c:#6FE0C0}
+.tdoor::before{content:"";position:absolute;inset:18% 8% 8%;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;mix-blend-mode:screen;transition:opacity .35s}
+.tdoor:hover::before,.tdoor:focus-visible::before{opacity:.75}
+.tsign{position:absolute;left:0;right:0;top:14.4%;transform:translateY(-50%);font:800 clamp(14px,2cqw,28px) var(--serif);color:#FFF3C4;text-shadow:0 2px 4px #2a1500,0 0 3px #2a1500}
+.tgo{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:var(--c);color:#12262B;border-radius:40px;padding:.6em 1.2em;font-weight:800;font-size:clamp(12px,1.45cqw,20px);box-shadow:0 0 0 3px #FFF3C4,0 0 30px var(--c);transition:transform .25s}
+.tdoor:hover .tgo,.tdoor:focus-visible .tgo{transform:translateX(-50%) scale(1.1)}
+.flies{position:absolute;inset:0;pointer-events:none}.flies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF3A6;box-shadow:0 0 12px 4px #FFE066;animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(34px,-46px);opacity:.35}}
+@media (max-width:700px){
+ .tree{overflow:visible;box-shadow:none;border-radius:0;display:grid;gap:18px;justify-items:center}.tree>img,.flies{display:none}
+ .tdoor{position:relative;left:auto;top:auto;bottom:auto;width:100%;max-width:360px;aspect-ratio:1;background:url(/ages/tree.jpg) no-repeat;background-size:300% auto;border-radius:180px 180px 24px 24px;box-shadow:0 0 0 4px var(--c),0 20px 30px -18px #000}
+ .t2-4{background-position:9% 100%}.t4-6{background-position:50% 100%}.t6-9{background-position:91% 100%}
+ .tsign{top:22%;font-size:1.7rem}.tgo{font-size:1.05rem;bottom:5%}}
+@media (prefers-reduced-motion:reduce){.flies{display:none}.tgo,.tdoor::before{transition:none}}

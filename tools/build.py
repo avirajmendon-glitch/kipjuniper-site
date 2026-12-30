@@ -928,8 +928,16 @@ def door_art(a):
     f = f'ages/door-{a["slug"]}.jpg'
     return '/' + f if os.path.exists(os.path.join(ROOT, f)) else f'/c/{a["door"]}.jpg'
 def doors_html():
-    return '<div class="doors">' + ''.join(
-        f'<a class="door d{a["slug"]}" href="/ages/{a["slug"]}/"><img src="{door_art(a)}" alt="" width="300" height="400" loading="lazy"><b>{a["label"]}</b><small>{a["name"]}</small><span class="dgo">Tap to see books ▶</span></a>' for a in AGES) + '</div>'
+    # one painted library tree; each door is a link. x = where that door's signboard sits, in % of the picture
+    x = {'2-4': 22.6, '4-6': 50, '6-9': 77.2}
+    doors = ''.join(
+        f'<a class="tdoor t{a["slug"]}" href="/ages/{a["slug"]}/" style="--x:{x[a["slug"]]}%" aria-label="{a["label"]}: {a["name"]}. See books, story and games">'
+        f'<span class="tsign">{a["label"].replace("Ages ", "Ages ").replace(" to ", "–")}</span><span class="tgo">{a["name"]} ▶</span></a>' for a in AGES)
+    flies = ''.join(f'<i style="left:{l}%;top:{t}%;animation-delay:-{d}s"></i>' for l, t, d in ((8,40,0),(18,22,3),(31,58,6),(44,18,2),(57,66,5),(66,30,1),(81,48,4),(92,26,7),(12,74,8),(73,72,9)))
+    size = 'width="1600" height="893"'
+    return (f'<div class="tree"><img src="/ages/tree.jpg?v={V("ages/tree.jpg")}" alt="A giant library tree with three glowing doors, one for each age" {size} loading="lazy">'
+            f'<span class="flies" aria-hidden="true">{flies}</span>{doors}</div>')
+
 def age_page(a):
     u = f'/ages/{a["slug"]}/'
     stories = [s for s in STORIES if s['band'] == a['band'] and s.get('live')]

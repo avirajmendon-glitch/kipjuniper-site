@@ -49,7 +49,30 @@ def hand_frame(title, scene):
     return im
 
 
+def ticket_frame(title, scene):
+    """Flow-painted tickets (tools/hands/tickets.jpg) with exact numbers drawn on top."""
+    head, lines, t = scene[1], scene[2], scene[3]
+    im = Image.open(os.path.join(ROOT, 'tools', 'hands', 'tickets.jpg')).convert('RGBA').resize((W, W), Image.LANCZOS)
+    shade = Image.new('RGBA', (W, W))
+    ImageDraw.Draw(shade).rounded_rectangle((30, 116, W - 30, 362), 30, fill=(8, 24, 52, 215))
+    im = Image.alpha_composite(im, shade).convert('RGB')
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((20, 20, W - 20, 100), 28, fill=SUN)
+    d.text((W / 2, 60), title, font=font(34), fill=INK, anchor='mm')
+    y = centred(d, 128, head, 74, CREAM, 18) + 10
+    for n, line in enumerate(lines):
+        y = centred(d, y + 6, line, 36, CREAM if n == 0 else SUN, 32)
+    for x, label, key in ((212, 'LEFT BOX', 'left'), (526, 'RIGHT BOX', 'right')):
+        if t[key]:
+            d.text((x, 486), label, font=font(22), fill='#7A5418', anchor='mm')
+            d.text((x, 548), t[key], font=font(78), fill=INK, anchor='mm')
+    return im
+
+
 def frame(title, scene, path):
+    if len(scene) > 3 and isinstance(scene[3], dict):
+        ticket_frame(title, scene).save(path)
+        return
     if len(scene) > 3:
         hand_frame(title, scene).save(path)
         return
@@ -149,12 +172,13 @@ VIDEOS = [
         did('You can swap the numbers around. Seven times eight is fifty six too!', '7 × 8 = 8 × 7'),
     ] + ending('Show a grown-up 9 × 6.')),
     ('ticket-trick', 'The ticket trick', [
-        ("Ready for big ones? Twelve times thirteen. Give each number a ticket: how far past ten is it?", '12 × 13', ['12 gets +2', '13 gets +3']),
-        ("For the left box, add one number to the other ticket. Twelve plus three is fifteen.", 'Left box', ['12 + 3 = 15']),
-        ("For the right box, multiply the tickets. Two times three is six. One hundred and fifty six!", '12 × 13 = 156', ['2 × 3 = 6']),
-        ("The right box only has room for one digit. If there are two, send the first one across to the left box.", 'One seat only!', ['16 × 14', '20 and 24', '22 and 4 = 224']),
-        did('Twelve times twelve is one hundred and forty four, and people call that a gross.', '12 × 12 = 144'),
-    ] + ending('Teach a grown-up 11 × 14.')),
+        ('', '12 × 13', ['How far past 10?', '12 gets +2     13 gets +3'], {'left': '+2', 'right': '+3'}),
+        ('', '12 × 13', ['Left box: add', '12 + 3 = 15'], {'left': '15', 'right': '?'}),
+        ('', '12 × 13 = 156', ['Right box: multiply', '2 × 3 = 6'], {'left': '15', 'right': '6'}),
+        ('', '16 × 14 = 224', ['Only one digit on the right!', '20 and 24: send the 2 across'], {'left': '22', 'right': '4'}),
+        ('', 'Did you know?', ['12 × 12 = 144', 'People call that a gross'], {'left': '', 'right': ''}),
+        ('', 'Your turn!', ['Be the teacher:', 'show a grown-up 11 × 14'], {'left': '?', 'right': '?'}),
+    ]),
 ]
 
 if __name__ == '__main__':

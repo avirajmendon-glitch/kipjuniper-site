@@ -31,6 +31,8 @@ TRICKS = [
 
 
 TICKET = ('<section class="trick" id="ticket"><p class="page-age">from age 8 · knows times tables up to 9</p><h2>The ticket trick: times tables from 11 to 19</h2>'
+          '<p>👇 Watch the video first, then try it yourself below.</p>'
+          '<video controls playsinline preload="none" poster="/videos/ticket-trick.jpg" width="720" height="720" aria-label="Video: the ticket trick for times tables from 11 to 19"><source src="/videos/ticket-trick.mp4" type="video/mp4"></video>'
           '<p>👇 Tap <b>Show next step</b> to work it through together, or type the answer and check it.</p><p class="tk-sum" aria-live="polite">12 × 13</p>'
           '<div class="cta"><button type="button" class="btn sun" data-step>Show next step ▶</button><button type="button" class="btn line" data-new>New sum</button></div>'
           '<ol class="tk-steps" aria-live="polite"></ol><form><label for="tk-guess">Your answer</label> <input id="tk-guess" inputmode="numeric" autocomplete="off"> <button class="btn line">Check</button></form>'

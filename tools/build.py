@@ -356,6 +356,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   </div>
   ''' + ('<button class="pause" id="pz" type="button">Pause video</button>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <p class="intro-line" aria-hidden="true">Enter a world of adventure and mystery, little ones…</p>
+  <a class="cue" href="#ages">Scroll down to pick an age<i aria-hidden="true">↓</i></a>
   <svg class="wave" viewBox="0 0 1500 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 55 C 190 10 430 100 690 55 S 1190 10 1560 55 L1560 110 L-60 110Z" fill="#0B4250" opacity=".5"/><path d="M-60 75 C 210 40 470 115 730 75 S 1210 40 1560 80 L1560 110 L-60 110Z" fill="#0B4250"/></svg>
 </header>
 

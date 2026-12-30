@@ -47,11 +47,23 @@ NINES = ('<section class="trick" id="nines"><p class="page-age">from age 6</p><h
          '<details><summary>8 × 9 = ?</summary><p>72 (bend finger 8: 7 before, 2 after)</p></details></section>')
 
 
+# trick name -> video in videos/ (only ones that have been checked and approved)
+CLIPS = {'Friends of 10': 'friends-of-10', 'Take away from 100 or 1000': 'take-from-1000'}
+
+
+def clip(e, name):
+    v = CLIPS.get(name)
+    if not v:
+        return ''
+    return (f'<video controls playsinline preload="none" poster="/videos/{v}.jpg" width="720" height="720" '
+            f'aria-label="Video: {e(name)}"><source src="/videos/{v}.mp4" type="video/mp4"></video>')
+
+
 def page_body(e, reviews=()):
     cards = ''
     for name, age, idea, example, why, tries in TRICKS:
         qs = ''.join(f'<details><summary>{e(q)} = ?</summary><p>{e(a)}</p></details>' for q, a in tries)
-        cards += (f'<section class="trick"><p class="page-age">{e(age)}</p><h2>{e(name)}</h2><p>{e(idea)}</p>'
+        cards += (f'<section class="trick"><p class="page-age">{e(age)}</p><h2>{e(name)}</h2>{clip(e, name)}<p>{e(idea)}</p>'
                   f'<p class="ex">{e(example)}</p><p><b>Why it works:</b> {e(why)}</p>'
                   f'<p><b>Try together</b> (tap to check):</p>{qs}</section>')
     return ('<div class="prose"><h1>Mental maths tricks for mums and dads</h1>'

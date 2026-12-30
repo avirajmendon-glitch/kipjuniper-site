@@ -435,3 +435,30 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
  .t2-4{background-position:9% 100%}.t4-6{background-position:50% 100%}.t6-9{background-position:91% 100%}
  .tsign{top:22%;font-size:1.7rem}.tgo{font-size:1.05rem;bottom:5%}}
 @media (prefers-reduced-motion:reduce){.flies{display:none}.tgo,.tdoor::before{transition:none}}
+/* motion: slide between pages, growing card, gliding age tab */
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ main{view-transition-name:page}
+ .agetabs a[aria-current]{view-transition-name:agetab}
+ ::view-transition-old(root){animation:vt-out .25s ease both}::view-transition-new(root){animation:vt-in .35s cubic-bezier(.2,.8,.2,1) both}
+ ::view-transition-group(page),::view-transition-group(agetab){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+ @keyframes vt-in{from{transform:translateX(60px);opacity:0}}@keyframes vt-out{to{transform:translateX(-40px);opacity:0}}
+ /* drawn underline */
+ nav a,.crumbs a{background:linear-gradient(var(--sun),var(--sun)) left bottom/0 3px no-repeat;transition:background-size .3s ease}
+ nav a:hover,nav a:focus-visible,.crumbs a:hover,.crumbs a:focus-visible{background-size:100% 3px;text-decoration:none}
+ /* gallery stretch: the book you point at grows and the others make room */
+ .book{transition:margin .35s cubic-bezier(.2,.8,.2,1)}.book:hover,.book:focus-visible{margin-inline:18px}
+ .book:hover img,.book:focus-visible img{transform:translateY(-12px) scale(1.09)}
+ /* one soft shake */
+ .shake{animation:shake .45s ease 1}@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+ /* grey shapes while pictures load */
+ img.loading{background:linear-gradient(100deg,#2b4a55 40%,#42626d 50%,#2b4a55 60%) 0 0/300% 100%;animation:shimmer 1.2s linear infinite}@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+ /* button to tick */
+ .btn.ticked{position:relative;color:transparent!important;border-radius:999px;animation:tickpop .4s ease}
+ .btn.ticked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--night);background:var(--leaf);border-radius:inherit;font:800 1.5rem var(--body);animation:tickspin .45s ease}
+ @keyframes tickpop{40%{transform:scale(.86)}}@keyframes tickspin{from{transform:rotate(-180deg) scale(.4);opacity:0}}
+ /* shrinking headline */
+ .minibar{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 24px;background:rgba(7,48,56,.96);box-shadow:0 8px 20px -10px #000;transform:translateY(-110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+ .minibar.on{transform:none;visibility:visible}.minibar b{font:800 1.15rem var(--serif);color:var(--sun)}.minibar span{display:flex;gap:20px;font-weight:700}.minibar a{text-decoration:none;color:#fff}
+}
+@media (max-width:760px){.minibar span{display:none}}

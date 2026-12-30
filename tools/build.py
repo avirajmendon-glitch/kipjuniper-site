@@ -209,7 +209,7 @@ def footer():
     <button class="linkbtn" type="button" data-consent-open>Cookie settings</button>
     <small>© 2026 Hazel &amp; Jasper Books, Winnipeg, Canada. As an Amazon author, we earn royalties when you buy our books.</small>
   </div>
-</footer>
+</footer>''' + f'<script src="/motion.js?v={V("motion.js")}" defer></script>' + '''
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie choice">
   <p>May we use a Meta (Facebook) cookie to see which ads bring visitors? It's off unless you allow it. <a href="/privacy/">Privacy</a></p>
   <div class="cta"><button class="btn yes" type="button" data-consent="yes">Allow</button><button class="btn no" type="button" data-consent="no">No thanks</button></div>

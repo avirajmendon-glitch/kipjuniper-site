@@ -4,8 +4,8 @@ Run:  python tools/maths_anim.py [video ...]"""
 import os, subprocess, sys, tempfile
 import soundfile as sf
 from PIL import Image, ImageDraw
-from videos import ROOT
-from ticket_anim import W, FPS, SUN, CREAM, INK, BLUE, PINK, GREEN, ease, text, pop, badge, caption, ff
+from videos import ROOT, font
+from ticket_anim import W, FPS, SUN, CREAM, INK, BLUE, PINK, GREEN, ease, text, pop, badge, caption, line, ff
 
 PANEL = (16, 34, 70)
 
@@ -164,7 +164,208 @@ def k4(d, t):
     caption(d, 'Show a grown-up how', SUN)
 
 
-VIDEOS = {'friends-of-10': ([f0, f1, f2, f3, f4], (2, 9)), 'take-from-1000': ([k0, k1, k2, k3, k4], (1, 10))}
+# ---------- times 11 ----------
+def slot(d, x, y, colour, r=62):
+    d.rounded_rectangle((x - r, y - r, x + r, y + r), 24, outline=colour, width=6)
+
+
+def t0(d, t):
+    badge(d, 'TIMES 11 IN A FLASH', SUN)
+    pop(d, W / 2, 230, '× 11', 170, SUN, t, 0.6)
+    pop(d, W / 2, 430, '23 × 11', 120, CREAM, t, 4.2)
+    pop(d, W / 2, 565, 'in your head!', 50, GREEN, t, 2.0)
+    caption(d, 'A two-digit number times 11')
+
+
+def t1(d, t):
+    badge(d, 'STEP 1 · SPLIT THEM', BLUE)
+    pop(d, W / 2, 170, '23 × 11', 84, CREAM, t, -1)
+    born(d, glide(315, 170, t, 2.2), 370, 2, BLUE, t, 1.2, 68)
+    born(d, glide(405, 550, t, 2.2), 370, 3, PINK, t, 1.8, 68)
+    if t > 3.6:
+        slot(d, 360, 370, SUN)
+        pop(d, 360, 370, '?', 80, SUN, t, 3.8)
+    pop(d, W / 2, 540, 'Leave a space', 56, SUN, t, 3.8)
+    caption(d, 'Pull the two digits apart')
+
+
+def t2(d, t):
+    badge(d, 'STEP 2 · ADD THEM', SUN)
+    born(d, 170, 370, 2, BLUE, t, -1, 68)
+    born(d, 550, 370, 3, PINK, t, -1, 68)
+    slot(d, 360, 370, SUN)
+    pop(d, W / 2, 190, '2 + 3 = 5', 90, CREAM, t, 0.5)
+    if t > 3.2:
+        born(d, 360, glide(190, 370, t, 3.2), 5, SUN, t, 3.2, 56)
+    pop(d, W / 2, 540, '= 253', 130, SUN, t, 4.9)
+    caption(d, '23 × 11 = 253', SUN)
+
+
+def t3(d, t):
+    badge(d, 'BIG MIDDLE? CARRY THE 1', PINK)
+    pop(d, W / 2, 155, '57 × 11', 80, CREAM, t, 1.9)
+    front = 6 if t > 11.3 else 5
+    born(d, 170, 350, front, GREEN if front == 6 else BLUE, t, 3.0, 68)
+    born(d, 550, 350, 7, PINK, t, 3.4, 68)
+    if t > 3.8:
+        slot(d, 360, 350, SUN)
+    pop(d, W / 2, 500, '5 + 7 = 12', 80, CREAM, t, 6.3)
+    if t > 9.2:
+        born(d, 360, glide(500, 350, t, 9.2), 2, SUN, t, 9.2, 54)
+    if 10.3 < t <= 11.3:  # the 1 hops across to the front digit
+        p = ease(t, 10.3, 1.0)
+        bubble(d, 360 + (170 - 360) * p, 500 - 150 * p - 110 * 4 * p * (1 - p) / 2, 1, PINK, 36)
+    pop(d, W / 2, 590, '= 627', 80, SUN, t, 12.9)
+    caption(d, 'Keep the 2, send the 1 to the front', PINK)
+
+
+def t4(d, t):
+    badge(d, 'YOUR TURN', SUN)
+    pop(d, W / 2, 175, 'Be the teacher!', 70, CREAM, t, 0.9)
+    pop(d, W / 2, 310, '35 × 11', 120, SUN, t, 3.4)
+    for i, x in enumerate(COLS):
+        born(d, x, 470, '?', SUN if i == 1 else BLUE, t, 4.4 + i * 0.3, 62)
+    pop(d, W / 2, 580, 'Split, add, pop it in', 44, GREEN, t, 5.2)
+    caption(d, 'Show a grown-up how', SUN)
+
+
+# ---------- squares that end in 5 ----------
+def card(d, x, y, s, size, colour, t, at, w=130):
+    p = ease(t, at)
+    if p <= 0:
+        return
+    h = 80 * p
+    d.rounded_rectangle((x - w * p, y - h, x + w * p, y + h), 26, fill=colour)
+    text(d, x, y, s, size * p, INK)
+
+
+def q0(d, t):
+    badge(d, 'SQUARES THAT END IN 5', SUN)
+    pop(d, W / 2, 260, '35 × 35', 130, CREAM, t, 1.3)
+    pop(d, W / 2, 400, 'in your head?', 60, BLUE, t, 3.3)
+    pop(d, W / 2, 530, 'You can!', 90, SUN, t, 5.5)
+    caption(d, 'A number times itself')
+
+
+def q1(d, t):
+    badge(d, 'STEP 1 · FIRST NUMBER', BLUE)
+    pop(d, W / 2, 160, '35 × 35', 84, CREAM, t, -1)
+    born(d, 190, 310, 3, BLUE, t, 1.2, 72)
+    pop(d, 360, 310, '×', 72, CREAM, t, 3.6)
+    born(d, 530, 310, 4, PINK, t, 6.3, 72)
+    pop(d, 530, 410, 'next one up', 34, PINK, t, 4.6)
+    pop(d, W / 2, 530, '= 12', 130, SUN, t, 7.4)
+    caption(d, 'Times it by the next number up')
+
+
+def q2(d, t):
+    badge(d, 'STEP 2 · ADD 25 ON THE END', PINK)
+    pop(d, W / 2, 170, '35 × 35', 84, CREAM, t, -1)
+    join = ease(t, 3.2, 0.6)
+    card(d, 190 + 40 * join, 340, '12', 100, SUN, t, -1)
+    card(d, 530 - 40 * join, 340, '25', 100, GREEN, t, 0.9)
+    pop(d, W / 2, 520, '= 1225', 130, SUN, t, 3.7)
+    caption(d, '35 × 35 = 1225', SUN)
+
+
+def q3(d, t):
+    badge(d, 'IT WORKS EVERY TIME', GREEN)
+    for i, (s, a) in enumerate((('15 × 15 = ', '2'), ('25 × 25 = ', '6'), ('35 × 35 = ', '12'))):
+        at, y = 0.4 + i * 1.2, 190 + i * 130
+        pop(d, 300, y, s + a, 70, CREAM, t, at)
+        if t > at + 0.4:
+            f = 70
+            x = 300 + d.textlength(s + a, font=font(f)) / 2 + 48
+            d.rounded_rectangle((x - 50, y - 46, x + 50, y + 46), 20, fill=GREEN)
+            text(d, x, y, '25', 62, INK)
+    pop(d, W / 2, 580, 'Always ends in 25', 50, SUN, t, 4.4)
+    caption(d, 'Numbers that end in 5')
+
+
+def q4(d, t):
+    badge(d, 'YOUR TURN', SUN)
+    pop(d, W / 2, 180, 'Be the teacher!', 70, CREAM, t, 0.3)
+    pop(d, W / 2, 320, '25 × 25', 130, SUN, t, 2.5)
+    card(d, 205, 470, '?', 90, BLUE, t, 3.4)
+    card(d, 515, 470, '25', 90, GREEN, t, 3.8)
+    pop(d, W / 2, 590, 'First digit × next number up', 40, CREAM, t, 4.4)
+    caption(d, 'Show a grown-up how', SUN)
+
+
+# ---------- big times tables near 10 ----------
+def ten(d, y, n, colour, t, at, gap_at):
+    """a strip of ten squares: n filled, the rest empty"""
+    for i in range(10):
+        if t < at + i * 0.05:
+            continue
+        x = 82 + i * 57
+        box = (x, y - 25, x + 50, y + 25)
+        if i < n:
+            d.rounded_rectangle(box, 10, fill=colour)
+        else:
+            d.rounded_rectangle(box, 10, outline=SUN if t > gap_at else CREAM, width=5 if t > gap_at else 2)
+
+
+def n0(d, t):
+    badge(d, 'TABLES NEAR 10', SUN)
+    pop(d, W / 2, 230, '8 × 7', 170, CREAM, t, 0.5)
+    pop(d, W / 2, 370, 'Tricky?', 70, PINK, t, 2.3)
+    ten(d, 475, 8, BLUE, t, 4.2, 5.8)
+    ten(d, 555, 7, PINK, t, 4.6, 5.8)
+    caption(d, 'How far is each number from 10?')
+
+
+def n1(d, t):
+    badge(d, 'STEP 1 · FIND THE GAPS', BLUE)
+    pop(d, 160, 160, '8', 90, BLUE, t, 0.2)
+    ten(d, 240, 8, BLUE, t, -1, 1.3)
+    pop(d, 480, 160, 'needs 2', 56, SUN, t, 1.3)
+    pop(d, 160, 390, '7', 90, PINK, t, 2.5)
+    ten(d, 470, 7, PINK, t, -1, 3.5)
+    pop(d, 480, 390, 'needs 3', 56, SUN, t, 3.5)
+    caption(d, 'The empty squares are the gaps')
+
+
+def gaps(d, t, cross_at):
+    born(d, 190, 180, 8, BLUE, t, -1, 62)
+    born(d, 190, 340, 7, PINK, t, -1, 62)
+    born(d, 530, 180, 2, SUN, t, -1, 52)
+    born(d, 530, 340, 3, SUN, t, -1, 52)
+    if t > cross_at:
+        line(d, (258, 195), (472, 326), t, cross_at, GREEN, head=False)
+
+
+def n2(d, t):
+    badge(d, 'STEP 2 · THE TENS', GREEN)
+    gaps(d, t, 1.6)
+    pop(d, W / 2, 480, '8 − 3 = 5', 90, GREEN, t, 3.9)
+    pop(d, W / 2, 585, 'that is 5 tens', 56, SUN, t, 6.6)
+    caption(d, 'Take one gap from the other number')
+
+
+def n3(d, t):
+    badge(d, 'STEP 3 · THE ONES', PINK)
+    gaps(d, t, 99)
+    if t > 1.0:
+        frame_box(d, (466, 118, 594, 404), SUN)
+    pop(d, W / 2, 470, '2 × 3 = 6', 84, SUN, t, 3.0)
+    pop(d, W / 2, 580, '8 × 7 = 56', 96, CREAM, t, 7.8)
+    caption(d, '5 tens and 6 ones make 56', SUN)
+
+
+def n4(d, t):
+    badge(d, 'YOUR TURN', SUN)
+    pop(d, W / 2, 175, 'Be the teacher!', 70, CREAM, t, 0.4)
+    pop(d, W / 2, 310, '9 × 6', 130, SUN, t, 3.0)
+    ten(d, 450, 9, BLUE, t, 3.8, 4.8)
+    ten(d, 525, 6, PINK, t, 4.1, 4.8)
+    pop(d, W / 2, 595, 'Count the gaps first', 42, GREEN, t, 5.0)
+    caption(d, 'Show a grown-up how', SUN)
+
+
+VIDEOS = {'friends-of-10': ([f0, f1, f2, f3, f4], (2, 9)), 'take-from-1000': ([k0, k1, k2, k3, k4], (1, 10)),
+          'times-11': ([t0, t1, t2, t3, t4], (2, 9)), 'squares-of-5': ([q0, q1, q2, q3, q4], (2, 9)),
+          'near-10': ([n0, n1, n2, n3, n4], (3, 10))}
 
 
 def background(vid):

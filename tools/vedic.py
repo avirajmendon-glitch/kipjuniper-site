@@ -48,7 +48,8 @@ NINES = ('<section class="trick" id="nines"><p class="page-age">from age 6</p><h
 
 
 # trick name -> video in videos/ (only ones that have been checked and approved)
-CLIPS = {'Friends of 10': 'friends-of-10', 'Take away from 100 or 1000': 'take-from-1000'}
+CLIPS = {'Friends of 10': 'friends-of-10', 'Take away from 100 or 1000': 'take-from-1000',
+         'Times 11': 'times-11', 'Squaring numbers that end in 5': 'squares-of-5', 'Big times tables near 10': 'near-10'}
 
 
 def clip(e, name):

@@ -796,14 +796,14 @@ def stories_grid():
         ss=[s for s in STORIES if s['band']==band and s.get('live')]
         if ss: out+=f'<h2 class="sband">{BAND[band]}</h2><div class="sgrid">'+''.join(story_card(s) for s in ss)+'</div>'
     return out
-idx = head('Free Read-Aloud Stories for Kids | Hazel & Jasper Books',
-           'Free illustrated bedtime stories for kids aged 3 to 9. Press play to hear the story read aloud, or turn the sound off and read it to your child yourself.',
+idx = head('Free Dinosaur Stories for Kids, With Audio | Hazel & Jasper',
+           'Free dinosaur and animal stories for kids aged 2 to 9, with audio. Press play to hear the story read aloud, or turn the sound off and read it to your child yourself.',
            '/stories/', img=SITE + '/stories/' + STORIES[0]['slug'] + '/cover.jpg',
            extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Free stories', '/stories/')])]) + f"""<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / Free stories</p>
-  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Listen to free stories for kids</h1>
+  <div class="prose" style="max-width:none;padding-bottom:6px"><h1>Free dinosaur and animal stories for kids</h1>
   <p>Short picture-book stories with our characters. Press play and the story is read aloud as the pages turn, or switch to <b>I'll read it</b> and read it to your child yourself. Free, no sign-up.</p></div>
   {stories_grid()}
   {REAL_END('stories')}
@@ -821,7 +821,7 @@ for s in STORIES:
           {"@context": "https://schema.org", "@type": "Book", "name": s['title'], "author": {"@type": "Person", "name": s['author']},
            "bookFormat": "https://schema.org/EBook", "isAccessibleForFree": True, "typicalAgeRange": s['age'].replace(' to ', '-'),
            "inLanguage": "en", "image": SITE + u + 'cover.jpg', "url": SITE + u, "abstract": s['blurb']}]
-    pg = head(f"{s['title']}: Free Story, Ages {s['age'].replace(' to ', '-')}",
+    pg = head(s.get('seo') or f"{s['title']}: Free Story, Ages {s['age'].replace(' to ', '-')}",
               s.get('meta') or s['blurb'], u, img=SITE + u + 'cover.jpg', extra_ld=ld) + f"""<body data-book="{s['slug']}" class="{s['series']}">
 {bar()}
 <main class="wrap">
@@ -849,6 +849,7 @@ for s in STORIES:
     <div class="rdots" aria-hidden="true"></div>
     <p class="rtip">Tip: tap the picture or use the arrow keys to turn pages. In "I'll read it" mode there's no sound, so you can be the storyteller.</p>
   </section>
+  {('<div class="prose"><h2>' + e(s['about'][0]) + '</h2><p>' + e(s['about'][1]) + '</p></div>') if s.get('about') else ''}
   {REAL_END('story ' + s['slug'])}
 </main>
 {footer()}
@@ -874,7 +875,7 @@ PZBOX = [
   pz(4, 'pz-slide', 'Sliding picture puzzle', '7+', 'The picture is jumbled! Slide the pieces into the gap to fix it. Builds problem solving and patience.',
       '<div class="sboard"></div><button type="button" class="btn line small" data-new>Shuffle again</button>', 'data-img="/free/slide-real.jpg"')]
 PZBOX_HUB = [b.replace('</section>', f'<a class="more" href="/puzzles/{p["slug"]}/">{e(p["crumb"])}: tips and full page</a></section>') for b, p in zip(PZBOX, PUZZLES)]
-pzl = head('Free Dinosaur Puzzles for Kids to Play Online | Hazel & Jasper',
+pzl = head('Dinosaur Puzzles for Kids: Free Online Games | Hazel & Jasper',
            'Four free dinosaur puzzles to play online, from easy to tricky: a memory match, a maze, a word search and a sliding picture puzzle. No sign-up.',
            '/puzzles/', img=SITE + '/free/slide-real.jpg', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), ('Puzzles', '/puzzles/')])]) + f"""<body>
 {bar()}
@@ -972,15 +973,34 @@ def extra_page(path, title, desc, crumb, body, script=''):
 </body>
 </html>
 """)
+TEN_HELP = ('<div class="prose"><h2>How to play Friends of 10</h2><p>Two numbers are friends of 10 when they add up to 10: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5. The game shows one number; tap its friend. Each right answer earns a star.</p>'
+            '<p><a class="btn sun" href="/free/friends-of-10.pdf">Print the Friends of 10 worksheet</a></p>'
+            '<h2>Questions parents ask</h2><h3>What age is it for?</h3><p>Around 5 and up, once your child can count to 10. Use fingers or toys to help.</p>'
+            '<h3>Why learn pairs that make 10?</h3><p>They make adding quicker: 8 + 7 + 2 is easy once you see that 8 and 2 make 10.</p></div>')
 for _g, (_slug, _t, _lead) in TAP.items():
-    extra_page(f'/games/{_slug}/', _t, f'{_t}: a free tap game for young children. No sign-up.', _t,
-        f'<div class="prose"><h1>{_t}</h1><p>👇 {_lead}</p></div><div id="tapgame" data-game="{_g}"><p class="tg-q"></p><div class="tg-a"></div><p class="tg-msg" aria-live="polite"></p></div>',
+    extra_page(f'/games/{_slug}/', 'Friends of 10 Game Online: Free for Kids' if _g == 'ten' else _t, f'{_t}: a free tap game for young children. No sign-up.', _t,
+        f'<div class="prose"><h1>{_t}</h1><p>👇 {_lead}</p></div><div id="tapgame" data-game="{_g}"><p class="tg-q"></p><div class="tg-a"></div><p class="tg-msg" aria-live="polite"></p></div>' + (TEN_HELP if _g == 'ten' else ''),
         f'<script src="/games.js?v={V("games.js")}"></script>')
 extra_page('/vedic-maths-for-kids/', 'Vedic Maths Tricks for Parents and Kids', 'Easy mental maths tricks from Vedic maths to try with your child, with worked examples and answers.', 'Maths tricks', vedic.page_body(e, _j.load(open(os.path.join(ROOT, 'tools', 'reviews.json'), encoding='utf8'))), f'<script src="/ticket.js?v={V("ticket.js")}"></script><script src="/feedback.js?v={V("feedback.js")}"></script>')
+extra_page('/9-times-table-finger-trick/', '9 Times Table Finger Trick: Video and Free Worksheet', 'Learn the 9 times table with your fingers: a short video, simple steps and a free printable worksheet.', '9 times finger trick',
+    '<div class="prose"><h1>9 times table finger trick</h1><p>Watch, copy with your own hands, then try the worksheet.</p></div>'
+    '<section class="trick"><video controls playsinline preload="none" poster="/videos/nines.jpg" width="720" height="720" aria-label="Video: the 9 times finger trick"><source src="/videos/nines.mp4" type="video/mp4"></video>'
+    '<h2>How it works</h2><ol><li>Hold up all ten fingers and count them from the left.</li><li>For 4 x 9, bend finger number 4.</li><li>Fingers before the bent one are tens: 3.</li><li>Fingers after it are ones: 6. The answer is 36.</li></ol>'
+    '<p><a class="btn sun" href="/free/nine-times-finger-trick.pdf">Print the finger trick worksheet</a></p>'
+    '<h2>The 9 times table</h2><p>' + ' · '.join(f'{n} x 9 = {n*9}' for n in range(1, 11)) + '</p><p><a href="/vedic-maths-for-kids/">More mental maths tricks</a></p></section>')
+_dq = [BY[k] for k in ('trex', 'sea', 'sky', 'b4', 'b5')]
+extra_page('/dinosaur-chapter-books-for-2nd-and-3rd-graders/', 'Dinosaur Chapter Books for 2nd and 3rd Graders', 'Five short dinosaur chapter books for ages 6 to 9, with real dinosaur facts. The Dino-Quest Club by Jasper Fernley, in order.', 'Dinosaur chapter books',
+    '<div class="prose"><h1>Dinosaur chapter books for 2nd and 3rd graders</h1><p>The Dino-Quest Club is our own series, written for readers of about 6 to 9. Leo and Maya travel back in time with a fossil compass. The chapters are short and the books are Kindle eBooks, read on a Kindle, phone or tablet.</p>'
+    '<h2>Read them in order</h2></div>' + book_cards(_dq) +
+    '<div class="prose"><h2>Is your reader ready?</h2><p>Open the first chapter together. If they can read a page with only a little help, they are ready; if not, read it aloud to them.</p><p><a class="btn sun" href="/free-story/">Read the opening free</a></p></div>')
 def age_extras(a):
     out = ''
     for g in {'2-4': ['count'], '4-6': ['count', 'ten'], '6-9': ['ten']}[a['slug']]:
         out += f'<a class="bcard fcard" href="/games/{TAP[g][0]}/"><b>{TAP[g][1]}</b><span class="bc-go">Tap to play</span></a>'
+    if a['slug'] != '2-4':
+        out += '<a class="bcard fcard" href="/9-times-table-finger-trick/"><b>9 times finger trick</b><span class="bc-go">Watch and print</span></a>'
+    if a['slug'] == '6-9':
+        out += '<a class="bcard fcard" href="/dinosaur-chapter-books-for-2nd-and-3rd-graders/"><b>Chapter book guide</b><span class="bc-go">For 2nd and 3rd grade</span></a>'
     out = '<div class="bcards fcards">' + out + '</div>'
     if a['slug'] != '2-4':
         out += '<h2>For mums and dads</h2><p><a class="btn sun" href="/vedic-maths-for-kids/">Quick maths tricks to teach at home ▶</a></p>'
@@ -989,7 +1009,7 @@ for _a in AGES: age_page(_a)
 write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + '</section>\n<section class="freekids"', 1))
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
+urls = ['/'] + ['/9-times-table-finger-trick/', '/dinosaur-chapter-books-for-2nd-and-3rd-graders/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

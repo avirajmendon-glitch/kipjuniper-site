@@ -70,7 +70,12 @@
   "intro": "p00.mp3",
   "outro": "p11.mp3",
   "live": true,
-  "meta": "Dot the baby dinosaur can only squeak. Kip the fox and Juniper the bunny help him find his roar. Free 3-minute story to hear or read, ages 3 to 6."
+  "meta": "Dot the baby dinosaur can only squeak. Kip the fox and Juniper the bunny help him find his roar. Free 3-minute story to hear or read, ages 3 to 6.",
+  "seo": "Bedtime Story About Being Brave: Kip and the Little Lost Roar",
+  "about": [
+   "A bedtime story about being brave",
+   "Dot can only squeak, and feeling small is something many children know. Kip and Juniper stay beside Dot until the roar comes. After reading, ask your child about a time they tried something while feeling a little scared."
+  ]
  },
  {
   "slug": "the-night-of-the-glowing-footprints",
@@ -205,7 +210,12 @@
   "meta": "Something is glowing in the grass! Count one, two, three, four, five little pebbles with Juniper, Kip and Dot, and see where they lead.",
   "w": 750,
   "h": 1000,
-  "ch": 1000
+  "ch": 1000,
+  "seo": "Counting Story for Toddlers: Juniper and the Five Glow Pebbles",
+  "about": [
+   "A counting story for toddlers",
+   "This short story counts from one to five. Each page adds one glowing pebble, so your child can point and count along, and join in with \"Peep, peep, what can it be?\" Try counting five spoons or socks together afterwards."
+  ]
  },
  {
   "slug": "kip-and-the-door-in-the-old-tree",

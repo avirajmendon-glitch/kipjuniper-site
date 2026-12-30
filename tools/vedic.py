@@ -1,4 +1,5 @@
 """Vedic maths tricks for parents. build.py calls page_body()."""
+from urllib.parse import quote
 
 # (name, age, idea, worked example, why it works, [(question, answer)])
 TRICKS = [
@@ -61,6 +62,19 @@ def sheets(f, label='Print the practice sheets (PDF)'):
     return f'<p><a class="btn line" href="/free/maths/{f}.pdf" target="_blank" rel="noopener">🖨️ {label}</a></p>'
 
 
+SHARE_TEXT = ('Hi! Here are some free maths trick practice sheets for kids, with short videos showing how each trick works. '
+              'Print them and have a go together: https://kipjuniper.com/vedic-maths-for-kids/ From Hazel & Jasper Books. Feel free to pass it on!')
+
+
+def share():
+    t = quote(SHARE_TEXT)
+    return ('<section class="trick" id="share"><h2>Share with friends and family</h2>'
+            '<p>We\'ve made free maths trick practice sheets for kids, with short videos showing how each trick works. '
+            'Print them, have a go together and pass it on!</p>'
+            f'<p><a class="btn sun" href="https://wa.me/?text={t}" target="_blank" rel="noopener">Share on WhatsApp</a> '
+            f'<a class="btn line" href="mailto:?subject={quote("Free maths practice sheets for kids")}&amp;body={t}">Share by email</a></p></section>')
+
+
 def clip(e, name):
     v = CLIPS.get(name)
     if not v:
@@ -82,7 +96,7 @@ def page_body(e, reviews=()):
             '<p><b>Good to know:</b> Vedic maths is a set of shortcuts popularised by Bharati Krishna Tirtha in a book published in 1965. '
             'They add to what children learn at school and do not replace understanding how numbers work. '
             'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p>'
-            + sheets('all-maths-tricks', 'Print all the practice sheets, free (PDF)') + '</div>'
+            + sheets('all-maths-tricks', 'Print all the practice sheets, free (PDF)') + '</div>' + share()
             + NINES.replace('</section>', sheets('nine-times-fingers') + '</section>')
             + TICKET.replace('</section>', sheets('ticket-trick-11-to-19') + '</section>') + cards
             + (('<section class="trick"><h2>What other parents say</h2>' + ''.join(f'<blockquote>{e(r["text"])}<cite>{e(r["name"])}</cite></blockquote>' for r in reviews) + '</section>') if reviews else ''))

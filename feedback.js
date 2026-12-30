@@ -2,7 +2,7 @@
    Sends to the site's "ideas" Google Form. No email is asked for. */
 (function () {
   var URL_ = 'https://docs.google.com/forms/d/e/1FAIpQLScyQoZhM3Ca9tMmiCkP8fwCnEHvEhaSo7DPCYv-Fzab3Ra9jw/formResponse';
-  [].forEach.call(document.querySelectorAll('.trick'), function (card, k) {
+  [].forEach.call(document.querySelectorAll('.trick:not(#share)'), function (card, k) {
     var title = card.querySelector('h2').textContent, box = document.createElement('div');
     box.className = 'fb';
     box.innerHTML =

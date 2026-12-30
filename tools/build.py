@@ -193,7 +193,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 def bar():
     return f'''<header class="pagebar">
   <a class="brand" href="/" aria-label="Hazel &amp; Jasper Books, home"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-  <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/puzzles/">Puzzles</a><a href="/play/">Dino fun</a></nav>
+  <nav aria-label="Main"><a href="/#books">Books</a>{'<a href="/stories/">Free stories</a>' if STORIES_LIVE else ''}<a href="/vedic-maths-for-kids/">Maths tricks</a><a href="/free-dinosaur-coloring-pages/">Free printables</a><a href="/puzzles/">Puzzles</a><a href="/play/">Dino fun</a></nav>
 </header>'''
 
 def footer():
@@ -347,7 +347,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   ''' + ('<video id="hv" autoplay muted loop playsinline preload="auto" poster="/v/forest.jpg" aria-hidden="true"><source src="/v/forest.mp4" type="video/mp4"></video>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
   <div class="bar">
     <a class="brand" href="/" aria-label="Hazel &amp; Jasper Books, home"><img src="/logo-sm.png" alt="" width="46" height="46"><span>Hazel &amp; Jasper Books</span></a>
-    <nav aria-label="Main"><a href="#books">Books</a><a href="/stories/">Free stories</a><a href="#free-for-kids">Free for kids</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
+    <nav aria-label="Main"><a href="#books">Books</a><a href="/stories/">Free stories</a><a href="#free-for-kids">Free for kids</a><a href="/vedic-maths-for-kids/">Maths tricks</a><a href="/puzzles/" class="hide-s">Puzzles</a></nav>
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
@@ -367,6 +367,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
     <p class="sub">Try our characters before you buy a book. Everything here is free.</p>
     <div class="fk">
       {fk_stories}
+      <a class="fkc big" href="/vedic-maths-for-kids/" style="--c:var(--sun)"><span class="fki" aria-hidden="true">✋</span><b>Maths tricks</b><small>Finger trick video and easy shortcuts for mums and dads</small><span class="fkgo">Try a trick</span></a>
       <a class="fkc" href="/free-dinosaur-coloring-pages/" style="--c:var(--sun)"><span class="fki" aria-hidden="true">🖨️</span><b>Free printables</b><small>Colouring, mazes, dot-to-dot and a quiz, sorted by age</small><span class="fkgo">Print now</span></a>
       <a class="fkc" href="/puzzles/" style="--c:var(--leaf)"><span class="fki" aria-hidden="true">🧩</span><b>Dino puzzles</b><small>4 puzzles to play online, from easy to tricky</small><span class="fkgo">Play now</span></a>
       <a class="fkc" href="/play/" style="--c:var(--sky)"><span class="fki" aria-hidden="true">🎨</span><b>Colour online</b><small>Colour a T. rex on screen, plus a dino of the week</small><span class="fkgo">Start colouring</span></a>

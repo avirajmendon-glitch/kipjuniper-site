@@ -52,6 +52,15 @@ CLIPS = {'Friends of 10': 'friends-of-10', 'Take away from 100 or 1000': 'take-f
          'Times 11': 'times-11', 'Squaring numbers that end in 5': 'squares-of-5', 'Big times tables near 10': 'near-10'}
 
 
+# trick name -> practice sheets in free/maths/
+SHEETS = {'Friends of 10': 'friends-of-10', 'Take away from 100 or 1000': 'take-from-100-and-1000', 'Times 11': 'times-11',
+          'Squaring numbers that end in 5': 'squares-ending-in-5', 'Big times tables near 10': 'times-tables-near-10'}
+
+
+def sheets(f, label='Print the practice sheets (PDF)'):
+    return f'<p><a class="btn line" href="/free/maths/{f}.pdf" target="_blank" rel="noopener">🖨️ {label}</a></p>'
+
+
 def clip(e, name):
     v = CLIPS.get(name)
     if not v:
@@ -66,11 +75,14 @@ def page_body(e, reviews=()):
         qs = ''.join(f'<details><summary>{e(q)} = ?</summary><p>{e(a)}</p></details>' for q, a in tries)
         cards += (f'<section class="trick"><p class="page-age">{e(age)}</p><h2>{e(name)}</h2>{clip(e, name)}<p>{e(idea)}</p>'
                   f'<p class="ex">{e(example)}</p><p><b>Why it works:</b> {e(why)}</p>'
-                  f'<p><b>Try together</b> (tap to check):</p>{qs}</section>')
+                  f'<p><b>Try together</b> (tap to check):</p>{qs}{sheets(SHEETS[name])}</section>')
     return ('<div class="prose"><h1>Mental maths tricks for mums and dads</h1>'
             '<p>Easy mental-maths shortcuts from Vedic maths that you can try with your child in five minutes. '
             '👇 Read one trick, work the example together, then tap a sum to check the answer.</p>'
             '<p><b>Good to know:</b> Vedic maths is a set of shortcuts popularised by Bharati Krishna Tirtha in a book published in 1965. '
             'They add to what children learn at school and do not replace understanding how numbers work. '
-            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p></div>' + NINES + TICKET + cards
+            'Ages are a rough guide: go at your child\'s pace and stop while it is still fun.</p>'
+            + sheets('all-maths-tricks', 'Print all the practice sheets, free (PDF)') + '</div>'
+            + NINES.replace('</section>', sheets('nine-times-fingers') + '</section>')
+            + TICKET.replace('</section>', sheets('ticket-trick-11-to-19') + '</section>') + cards
             + (('<section class="trick"><h2>What other parents say</h2>' + ''.join(f'<blockquote>{e(r["text"])}<cite>{e(r["name"])}</cite></blockquote>' for r in reviews) + '</section>') if reviews else ''))

@@ -420,20 +420,20 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 #ages h2{font-size:clamp(2rem,4.5vw,3.2rem);color:#FFE29A;margin:0 0 6px}#ages .dhint{color:#DDF3F7;margin-bottom:22px}
 .tree{position:relative;container-type:inline-size;border-radius:32px;overflow:hidden;box-shadow:0 0 0 3px #FFE29A,0 34px 50px -24px #000}
 .tree>img{width:100%;height:auto}
-.tdoor{--c:#FF9DBB;position:absolute;left:calc(var(--x) - 13.5%);width:27%;top:46%;bottom:0;text-decoration:none;border-radius:50% 50% 24px 24px}
-.tdoor.t4-6{--c:#FFD05A}.tdoor.t6-9{--c:#6FE0C0}
+.tdoor{--c:#FF9DBB;position:absolute;left:calc(var(--x) - 9%);width:18%;top:46%;bottom:0;text-decoration:none;border-radius:50% 50% 24px 24px}
+.tdoor.t4-6{--c:#FFD05A}.tdoor.t6-9{--c:#6FE0C0}.tdoor.t10-13{--c:#BBA9FF}
 .tdoor::before{content:"";position:absolute;inset:18% 8% 8%;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;mix-blend-mode:screen;transition:opacity .35s}
 .tdoor:hover::before,.tdoor:focus-visible::before{opacity:.75}
 .tsign{position:absolute;left:0;right:0;top:14.4%;transform:translateY(-50%);font:800 clamp(14px,2cqw,28px) var(--serif);color:#FFF3C4;text-shadow:0 2px 4px #2a1500,0 0 3px #2a1500}
-.tgo{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:var(--c);color:#12262B;border-radius:40px;padding:.6em 1.2em;font-weight:800;font-size:clamp(12px,1.45cqw,20px);box-shadow:0 0 0 3px #FFF3C4,0 0 30px var(--c);transition:transform .25s}
+.tgo{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;background:var(--c);color:#12262B;border-radius:40px;padding:.6em 1.2em;font-weight:800;font-size:clamp(11px,1.25cqw,19px);box-shadow:0 0 0 3px #FFF3C4,0 0 30px var(--c);transition:transform .25s}
 .tdoor:hover .tgo,.tdoor:focus-visible .tgo{transform:translateX(-50%) scale(1.1)}
 .flies{position:absolute;inset:0;pointer-events:none}.flies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFF3A6;box-shadow:0 0 12px 4px #FFE066;animation:fly 9s ease-in-out infinite alternate}
 @keyframes fly{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(34px,-46px);opacity:.35}}
 @media (max-width:700px){
  .tree{overflow:visible;box-shadow:none;border-radius:0;display:grid;gap:18px;justify-items:center}.tree>img,.flies{display:none}
- .tdoor{position:relative;left:auto;top:auto;bottom:auto;width:100%;max-width:360px;aspect-ratio:1;background:url(/ages/tree.jpg) no-repeat;background-size:300% auto;border-radius:180px 180px 24px 24px;box-shadow:0 0 0 4px var(--c),0 20px 30px -18px #000}
- .t2-4{background-position:9% 100%}.t4-6{background-position:50% 100%}.t6-9{background-position:91% 100%}
- .tsign{top:22%;font-size:1.7rem}.tgo{font-size:1.05rem;bottom:5%}}
+ .tdoor{position:relative;left:auto;top:auto;bottom:auto;width:100%;max-width:360px;aspect-ratio:1;background:url(/ages/tree.jpg?v=4doors) no-repeat;background-size:500% auto;border-radius:180px 180px 24px 24px;box-shadow:0 0 0 4px var(--c),0 20px 30px -18px #000}
+ .t2-4{background-position:15.6% 75%}.t4-6{background-position:38.8% 75%}.t6-9{background-position:62.5% 75%}.t10-13{background-position:83.9% 75%}
+ .tsign{top:17%;font-size:1.7rem}.tgo{font-size:1.05rem;bottom:5%}}
 @media (prefers-reduced-motion:reduce){.flies{display:none}.tgo,.tdoor::before{transition:none}}
 /* motion: slide between pages, growing card, gliding age tab */
 @media (prefers-reduced-motion:no-preference){
@@ -481,10 +481,6 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 @keyframes bobm{50%{transform:translateY(-7px)}}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.cue{animation:none}}
 
-.nightdoor{display:flex;gap:22px;align-items:center;margin-top:28px;padding:18px;border-radius:28px;background:linear-gradient(120deg,#0E1B33,#231A45);color:#fff;text-decoration:none;box-shadow:0 0 0 3px #8E7CF0,0 26px 40px -24px #000}
-.nightdoor img{width:45%;max-width:440px;height:auto;border-radius:18px}
-.nightdoor span{display:grid;gap:8px}.nightdoor b{font-size:1.4rem}.nightdoor em{font-style:normal;font-weight:700;color:#FFC53D}
-@media (max-width:560px){.nightdoor{flex-direction:column;text-align:center}.nightdoor img{width:100%}}
 .teencomic{display:block;max-width:430px;margin:10px auto 0;text-align:center;font-weight:700}.teencomic img{width:100%;height:auto;border-radius:18px;margin-bottom:8px}
 .teenlist{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.teenlist li{border:2px solid #8E7CF0;border-radius:18px;padding:16px}.teenlist b{display:block;margin-bottom:6px}
 .story.teen .chpic{display:block;width:100%;height:auto;border-radius:16px;margin:22px 0}.story.teen .msg{margin-left:18px;padding:8px 14px;border-left:4px solid #8E7CF0;font-family:ui-monospace,Consolas,monospace;font-size:.95em}

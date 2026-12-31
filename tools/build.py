@@ -931,13 +931,14 @@ def door_art(a):
     return '/' + f if os.path.exists(os.path.join(ROOT, f)) else f'/c/{a["door"]}.jpg'
 def doors_html():
     # one painted library tree; each door is a link. x = where that door's signboard sits, in % of the picture
-    x = {'2-4': 22.6, '4-6': 50, '6-9': 77.2}
+    x = {'2-4': 22.5, '4-6': 41.1, '6-9': 60, '10-13': 77.1}
+    doorways = AGES + [dict(slug='10-13', label='Ages 10 to 13', name='Mystery seekers')]
     doors = ''.join(
         f'<a class="tdoor t{a["slug"]}" href="/ages/{a["slug"]}/" style="--x:{x[a["slug"]]}%" aria-label="{a["label"]}: {a["name"]}. See books, story and games">'
-        f'<span class="tsign">{a["label"].replace("Ages ", "Ages ").replace(" to ", "–")}</span><span class="tgo">{a["name"]} ▶</span></a>' for a in AGES)
+        f'<span class="tsign">{a["label"].replace("Ages ", "Ages ").replace(" to ", "–")}</span><span class="tgo">{a["name"]} ▶</span></a>' for a in doorways)
     flies = ''.join(f'<i style="left:{l}%;top:{t}%;animation-delay:-{d}s"></i>' for l, t, d in ((8,40,0),(18,22,3),(31,58,6),(44,18,2),(57,66,5),(66,30,1),(81,48,4),(92,26,7),(12,74,8),(73,72,9)))
     size = 'width="1600" height="893"'
-    return (f'<div class="tree"><img src="/ages/tree.jpg?v={V("ages/tree.jpg")}" alt="A giant library tree with three glowing doors, one for each age" {size} loading="lazy">'
+    return (f'<div class="tree"><img src="/ages/tree.jpg?v={V("ages/tree.jpg")}" alt="A giant library tree with four glowing doors, one for each age" {size} loading="lazy">'
             f'<span class="flies" aria-hidden="true">{flies}</span>{doors}</div>')
 
 def age_tabs(on):
@@ -1060,7 +1061,7 @@ extra_page(CH1_URL, 'The Second Needle: Free Chapter 1, Ages 10 to 13', 'Read ch
     '<article class="prose story teen"><p class="page-age">Free chapter · Ages 10 to 13</p><h1>Chapter 1: It Moved</h1>' + ch1_html() +
     f'<p class="tbc">To be continued… Book 1 is coming soon.</p><div class="cta"><a class="btn sun" href="{TEEN_URL}">See the series</a>'
     + (f'<a class="btn line" href="{FORM_NEWS}" target="_blank" rel="noopener">Tell me when it is out</a>' if FORM_NEWS else '') + '</div></article>')
-write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + f'<a class="nightdoor" href="{TEEN_URL}"><img src="/ages/10-13/door.jpg" alt="" width="367" height="130" loading="lazy"><span><b>Ages 10–13: The Fossil Compass Files</b><small>The needle everyone said was broken just moved. Read chapter 1 free.</small><em>Open if you dare ▶</em></span></a></section>\n<section class="freekids"', 1))
+write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + '</section>\n<section class="freekids"', 1))
 
 # ---------------- sitemap, robots, llms ----------------
 urls = ['/', '/ages/10-13/', '/ages/10-13/the-second-needle-chapter-1/'] + ['/9-times-table-finger-trick/', '/dinosaur-chapter-books-for-2nd-and-3rd-graders/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']

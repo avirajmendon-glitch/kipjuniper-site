@@ -480,3 +480,11 @@ body.dq .scard,body.dq .pagebar{background:#0E2A22}
 }
 @keyframes bobm{50%{transform:translateY(-7px)}}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.cue{animation:none}}
+
+.nightdoor{display:flex;gap:22px;align-items:center;margin-top:28px;padding:18px;border-radius:28px;background:linear-gradient(120deg,#0E1B33,#231A45);color:#fff;text-decoration:none;box-shadow:0 0 0 3px #8E7CF0,0 26px 40px -24px #000}
+.nightdoor img{width:45%;max-width:440px;height:auto;border-radius:18px}
+.nightdoor span{display:grid;gap:8px}.nightdoor b{font-size:1.4rem}.nightdoor em{font-style:normal;font-weight:700;color:#FFC53D}
+@media (max-width:560px){.nightdoor{flex-direction:column;text-align:center}.nightdoor img{width:100%}}
+.teencomic{display:block;max-width:430px;margin:10px auto 0;text-align:center;font-weight:700}.teencomic img{width:100%;height:auto;border-radius:18px;margin-bottom:8px}
+.teenlist{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.teenlist li{border:2px solid #8E7CF0;border-radius:18px;padding:16px}.teenlist b{display:block;margin-bottom:6px}
+.story.teen .chpic{display:block;width:100%;height:auto;border-radius:16px;margin:22px 0}.story.teen .msg{margin-left:18px;padding:8px 14px;border-left:4px solid #8E7CF0;font-family:ui-monospace,Consolas,monospace;font-size:.95em}

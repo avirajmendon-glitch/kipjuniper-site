@@ -152,7 +152,7 @@ import hashlib as _h
 def V(f):
     try: return _h.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),'rb').read()).hexdigest()[:8]
     except Exception: return '1'
-import json as _jj
+import json as _jj, re
 STORIES_LIVE = True
 STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
 
@@ -352,7 +352,7 @@ home = head('Dinosaur Coloring & Chapter Books for Kids | Hazel & Jasper',
   </div>
   <div class="copy">
     <h1>Every book is an adventure.</h1>
-    <p>Dinosaur coloring books, activity books and dino chapter books for curious kids 2 to 9.</p>
+    <p>Dinosaur coloring books, activity books and dino chapter books for curious kids 2 to 9. Spooky mysteries for ages 10 to 13 are on the way.</p>
     <div class="cta"><a class="btn sun" href="#books">Shop the books</a><a class="btn line" href="#free-for-kids">Free fun for kids</a></div>
   </div>
   ''' + ('<button class="pause" id="pz" type="button">Pause video</button>' if os.path.exists(os.path.join(ROOT,'v','forest.mp4')) else '') + f'''
@@ -940,6 +940,10 @@ def doors_html():
     return (f'<div class="tree"><img src="/ages/tree.jpg?v={V("ages/tree.jpg")}" alt="A giant library tree with three glowing doors, one for each age" {size} loading="lazy">'
             f'<span class="flies" aria-hidden="true">{flies}</span>{doors}</div>')
 
+def age_tabs(on):
+    tabs = [(x['slug'], x['label']) for x in AGES] + [('10-13', 'Ages 10 to 13')]
+    return '<nav class="agetabs" aria-label="Choose an age">' + ''.join(f'<a href="/ages/{k}/"{" aria-current=page" if k == on else ""}>{t}</a>' for k, t in tabs) + '</nav>'
+
 def age_page(a):
     u = f'/ages/{a["slug"]}/'
     stories = [s for s in STORIES if s['band'] == a['band'] and s.get('live')]
@@ -953,7 +957,7 @@ def age_page(a):
 {bar()}
 <main class="wrap agepage">
   <p class="crumbs"><a href="/">Home</a> / {a['label']}</p>
-  <nav class="agetabs" aria-label="Choose an age">{''.join(f'<a href="/ages/{x["slug"]}/"{" aria-current=page" if x is a else ""}>{x["label"]}</a>' for x in AGES)}</nav>
+  {age_tabs(a['slug'])}
   <h1>{a['name']}: {a['label'].lower()}</h1>
   <h2>1. Read a free story</h2>
   {read}
@@ -1017,10 +1021,49 @@ def age_extras(a):
         out += '<h2>For mums and dads</h2><p><a class="btn sun" href="/vedic-maths-for-kids/">Quick maths tricks to teach at home ▶</a></p>'
     return out
 for _a in AGES: age_page(_a)
-write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + '</section>\n<section class="freekids"', 1))
+
+# ---------------- ages 10 to 13: The Fossil Compass Files (coming soon) ----------------
+TEEN_URL, CH1_URL = '/ages/10-13/', '/ages/10-13/the-second-needle-chapter-1/'
+TEEN_BOOKS = [
+ ('The Second Needle', 'The compass has a needle everyone says is broken. Tonight it moved, and it is pointing to a sea that dried up 80 million years ago.'),
+ ('The Torn Pages', 'A boy went missing in 1922. So why can Maya and Leo hear him calling, in a voice that sounds a bit too much like someone they love?'),
+ ('The Other Compass', 'Ice Age snow, a second compass and two Leos. Only one of them is real.'),
+ ('True North', 'One last jump, and everyone has to be counted home.')]
+def md_line(t):
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', e(t))
+    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+def ch1_html():
+    art = {'kitchen': ('Grandpa at the kitchen table while Maya holds the compass and Leo hugs a cereal box', 618, 462),
+           'page': ('An old notebook page with pencil drawings of a mosasaur skull and teeth', 618, 462)}
+    out = []
+    for block in open(os.path.join(ROOT, 'tools', 'second-needle-ch1.md'), encoding='utf8').read().split('\n\n'):
+        b = block.strip()
+        if not b or b.startswith('#'): continue
+        m = re.match(r'\[PICTURE: (\w+)\]', b)
+        if m:
+            alt, w, h = art[m[1]]
+            out.append(f'<img class="chpic" src="/ages/10-13/{m[1]}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">')
+        else:
+            out.append(f'<p{" class=msg" if b.startswith("**") else ""}>{md_line(b)}</p>')
+    return ''.join(out)
+extra_page(TEEN_URL, 'Spooky Mystery Books for Ages 10 to 13', 'The Fossil Compass Files: a funny, spooky time-travel mystery series for ages 10 to 13. Read chapter 1 free. Books coming soon.', 'Ages 10 to 13',
+    age_tabs('10-13') +
+    '<div class="prose teenhead"><p class="page-age">Ages 10 to 13 · coming soon</p><h1>The Fossil Compass Files</h1>'
+    '<p>Funny, spooky time-travel mysteries with real science inside. Some suspense and a few shivers, but no gore.</p>'
+    f'<div class="cta"><a class="btn sun" href="{CH1_URL}">👉 Read chapter 1 free</a></div></div>'
+    f'<a class="teencomic" href="{CH1_URL}"><img src="/ages/10-13/comic.jpg" alt="Comic page: Grandpa asks which needle moved, while a faint figure watches from the window" width="410" height="523"><span>Look at the window. Then read chapter 1.</span></a>'
+    '<h2>Four books, one mystery</h2><ol class="teenlist">' +
+    ''.join(f'<li><b>Book {i}: {t}</b><span>{d}</span></li>' for i, (t, d) in enumerate(TEEN_BOOKS, 1)) + '</ol>'
+    '<div class="prose"><h2>For mums and dads</h2><p>Each book ends with field notes: the real science behind the story, a few words worth keeping and questions to talk about together.</p>'
+    + (f'<p><a class="btn line" href="{FORM_NEWS}" target="_blank" rel="noopener">Sign up to hear when Book 1 is out</a></p>' if FORM_NEWS else '') + '</div>')
+extra_page(CH1_URL, 'The Second Needle: Free Chapter 1, Ages 10 to 13', 'Read chapter 1 of The Second Needle free: a compass needle that was supposed to be broken starts to move. A spooky, funny mystery for ages 10 to 13.', 'Free chapter',
+    '<article class="prose story teen"><p class="page-age">Free chapter · Ages 10 to 13</p><h1>Chapter 1: It Moved</h1>' + ch1_html() +
+    f'<p class="tbc">To be continued… Book 1 is coming soon.</p><div class="cta"><a class="btn sun" href="{TEEN_URL}">See the series</a>'
+    + (f'<a class="btn line" href="{FORM_NEWS}" target="_blank" rel="noopener">Tell me when it is out</a>' if FORM_NEWS else '') + '</div></article>')
+write('/index.html', home.replace('<section class="freekids"', '<section id="ages" class="wrap"><h2>Choose your reader\'s age</h2>' + '<p class="dhint">👇 Tap a door to open the books, free story and games for that age.</p>' + doors_html() + f'<a class="nightdoor" href="{TEEN_URL}"><img src="/ages/10-13/door.jpg" alt="" width="367" height="130" loading="lazy"><span><b>Ages 10–13: The Fossil Compass Files</b><small>The needle everyone said was broken just moved. Read chapter 1 free.</small><em>Open if you dare ▶</em></span></a></section>\n<section class="freekids"', 1))
 
 # ---------------- sitemap, robots, llms ----------------
-urls = ['/'] + ['/9-times-table-finger-trick/', '/dinosaur-chapter-books-for-2nd-and-3rd-graders/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
+urls = ['/', '/ages/10-13/', '/ages/10-13/the-second-needle-chapter-1/'] + ['/9-times-table-finger-trick/', '/dinosaur-chapter-books-for-2nd-and-3rd-graders/'] + ['/vedic-maths-for-kids/'] + ['/games/' + t[0] + '/' for t in TAP.values()] + ['/ages/' + x['slug'] + '/' for x in AGES] + ((['/stories/'] + ['/stories/' + s['slug'] + '/' for s in STORIES if s.get('live')]) if STORIES_LIVE else []) + ['/free-dinosaur-coloring-pages/', *[f'/printables/{p["slug"]}/' for p in PRINTABLES], '/puzzles/', *[f'/puzzles/{p["slug"]}/' for p in PUZZLES], '/free-story/', '/play/'] + [b['url'] for b in BOOKS] + ['/about/', '/privacy/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in urls:
     img = ''

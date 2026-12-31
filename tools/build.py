@@ -156,7 +156,7 @@ import json as _jj
 STORIES_LIVE = True
 STORIES = _jj.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories.json')))
 
-def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website'):
+def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website', connect=''):
     if len(title) > 70 and title.endswith(' | Hazel & Jasper'): title = title[:-len(' | Hazel & Jasper')]
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (extra_ld or []))
     return f'''<!doctype html>
@@ -164,7 +164,7 @@ def head(title, desc, path, img=SITE + '/thumb.jpg', extra_ld=None, typ='website
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://gc.zgo.at; img-src 'self' data: https://www.facebook.com https://kipjuniper.goatcounter.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://kipjuniper.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://gc.zgo.at; img-src 'self' data: https://www.facebook.com https://kipjuniper.goatcounter.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://kipjuniper.goatcounter.com{connect}; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="facebook-domain-verification" content="1trw04qd1jboz5yyhee8byetghc2jv">
 <title>{e(title)}</title>
@@ -973,7 +973,7 @@ import vedic
 TAP = {'count': ('count-the-dinosaurs', 'Count the dinosaurs', 'Count them together, then tap the number.'),
        'ten': ('friends-of-10', 'Friends of 10', 'Which number makes 10? Tap it.')}
 def extra_page(path, title, desc, crumb, body, script=''):
-    write(path, head(f'{title} | Hazel & Jasper', desc, path, extra_ld=[org_ld(), crumbs_ld([('Home', '/'), (crumb, path)])]) + f"""<body>
+    write(path, head(f'{title} | Hazel & Jasper', desc, path, connect=' https://docs.google.com' if 'feedback.js' in script else '', extra_ld=[org_ld(), crumbs_ld([('Home', '/'), (crumb, path)])]) + f"""<body>
 {bar()}
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> / {crumb}</p>
